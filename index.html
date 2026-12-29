@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<meta name="description" content="لُبّ — منصة المعرفة الذكية">
+<title>لُبّ | منصة المعرفة الذكية</title>
+<style>
+:root{color-scheme:dark;--bg:#071225;--side:#091831;--panel:#0d1e3a;--panel2:#102648;--line:rgba(159,190,235,.13);--txt:#edf4ff;--muted:#91a5c5;--blue:#75b5ff;--cyan:#65e2e7;--purple:#a89bff;--green:#72dfb1;--shadow:0 18px 55px #02091666}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:linear-gradient(180deg,#0a1b36,#08152b);border-left:1px solid var(--line);padding:23px 16px;display:flex;flex-direction:column;gap:25px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 7px}.logo{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#8bc8ff,#4a83ee);color:#07152d;font-size:25px;font-weight:950;box-shadow:0 8px 25px #438cf044}.brand strong{font-size:21px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.nav-label{font-size:10px;color:#7288aa;padding:0 12px;margin-bottom:8px;letter-spacing:1px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#a9bad4;text-align:right;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:11px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#183b68aa,#15315766);border-color:#6ca9ef33;color:#f2f7ff}.nav .ico{width:21px;text-align:center;font-size:16px;color:#8dbfff}.side-bottom{margin-top:auto}.profile{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:12px;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:12px;background:#203e69;display:grid;place-items:center;color:#a9d2ff}.profile b{font-size:12px}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+main{min-width:0;padding:26px clamp(16px,3vw,42px) 45px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:9px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:#dceaff}.hero{position:relative;overflow:hidden;border:1px solid #7bb9ff24;border-radius:24px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#122d53 0%,#102648 52%,#123c54 100%);box-shadow:var(--shadow);margin-bottom:23px}.hero:after{content:"ل";position:absolute;left:5%;top:-50px;font-size:250px;font-weight:950;color:#d6f3ff08;pointer-events:none}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1.3px}.hero h1{font-size:clamp(27px,4vw,40px);margin:10px 0 9px;line-height:1.25}.hero h1 span{background:linear-gradient(90deg,#8fc6ff,#7af0e9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#b3c5df;font-size:13px;line-height:1.9;margin:0;max-width:650px}.hero-chip{display:inline-flex;margin-top:17px;border:1px solid #8edbdf44;background:#70dfe411;color:#a8f3ee;border-radius:99px;padding:7px 11px;font-size:10px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.section-head a{color:#8dc1ff;font-size:11px;text-decoration:none}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tool-card{border:1px solid var(--line);background:linear-gradient(145deg,#102442,#0c1b34);border-radius:17px;padding:17px;min-height:130px;text-align:right;color:var(--txt);transition:.2s;position:relative;overflow:hidden}.tool-card:hover{transform:translateY(-3px);border-color:#79b8ff66;background:#122b4c}.tool-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#69aaff19;color:#9bcaff;font-size:19px;margin-bottom:13px}.tool-card b{font-size:13px;display:block}.tool-card small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:5px}
+.workbench{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.panel{border:1px solid var(--line);background:linear-gradient(155deg,#102342,#0b1a32);border-radius:19px;overflow:hidden;box-shadow:var(--shadow)}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head b{font-size:13px}.panel-head small{color:var(--muted);font-size:10px}.editor{padding:16px}.mode-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.mode{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#ffffff06;color:#aebfd8;font-size:10px}.mode.active{background:#579df32b;color:#dcecff;border-color:#6db0ff77}.editor textarea{width:100%;min-height:210px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#07152a;color:var(--txt);padding:14px;line-height:1.9;outline:none;font-size:12px}.editor textarea:focus{border-color:#6baeff99;box-shadow:0 0 0 3px #6baeff12}.editor textarea::placeholder{color:#667d9f}.editor-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:9px 2px 13px}.btn-row{display:flex;gap:8px}.primary,.ghost{border:0;border-radius:11px;padding:11px 15px;font-size:11px;font-weight:800}.primary{background:linear-gradient(100deg,#8bc4ff,#65e0e5);color:#07172d;flex:1}.ghost{border:1px solid var(--line);background:#ffffff08;color:#d2e2f8}.primary:disabled{opacity:.55;cursor:not-allowed}.output{padding:17px;min-height:294px;color:#d7e5f8;font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}.empty{min-height:255px;display:grid;place-content:center;text-align:center;color:#7e93b5;gap:10px}.empty i{font-style:normal;font-size:30px;color:#79baff}.notice{font-size:10px;color:var(--muted);line-height:1.8;margin:11px 2px 0;min-height:18px}.notice.err{color:#ff9b9b}.notice.ok{color:#82e4bd}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:16px;border:1px solid var(--line);border-radius:15px;background:#0c1c35}.feature b{font-size:12px}.feature p{font-size:10px;color:var(--muted);line-height:1.8;margin:7px 0 0}
+.page{display:none}.page.active{display:block}.coming{border:1px dashed #789bc544;border-radius:18px;padding:28px;text-align:center;color:var(--muted);background:#ffffff05}.coming strong{display:block;color:#dceaff;margin:8px}.mobile-brand{display:none}
+@media(max-width:1050px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{height:auto;position:relative;padding:12px 13px;border-left:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 3px}.brand strong{font-size:18px}.logo{width:37px;height:37px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.nav button .ico{font-size:14px;width:auto}.topbar{margin-bottom:17px}main{padding:17px 12px 32px}.hero{border-radius:18px;margin-bottom:17px}.hero:after{font-size:160px;top:-20px}.quick-grid{gap:8px}.tool-card{padding:13px;min-height:120px}.workbench{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.output{min-height:220px}.section-head{margin-top:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">ل</div><div><strong>لُبّ <span style="color:#86bdff">LUBB</span></strong><small>منصة المعرفة الذكية</small></div></div>
+  <div><div class="nav-label">القائمة الرئيسية</div><nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>الرئيسية</button>
+    <button data-page="assistant"><span class="ico">✧</span>المساعد الذكي</button>
+    <button data-page="study"><span class="ico">▤</span>أدوات الدراسة</button>
+    <button data-page="library"><span class="ico">▣</span>مكتبتي</button>
+  </nav></div>
+  <div><div class="nav-label">مساحة العمل</div><nav class="nav">
+    <button data-page="files"><span class="ico">▧</span>ملفاتي</button>
+    <button data-page="mindmap"><span class="ico">⌘</span>الخرائط الذهنية</button>
+    <button data-page="settings"><span class="ico">⚙</span>الإعدادات</button>
+  </nav></div>
+  <div class="side-bottom"><div class="profile"><div class="avatar">ل</div><div><b>مساحة لُبّ</b><small>نسختك التجريبية</small></div></div></div>
+</aside>
+
+<main>
+  <div class="topbar"><div class="crumb" id="breadcrumb">الرئيسية / لوحة المعرفة</div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تبديل المظهر">☼</button></div></div>
+
+  <section class="page active" id="page-home">
+    <div class="hero"><div class="eyebrow">مساحتك للفهم والإنجاز</div><h1>أهلاً بك في <span>لُبّ</span></h1><p>منصة واحدة تساعدك على فهم المعلومات، تنظيم أفكارك، والتعلّم بطريقة أوضح. ابدأ بأداة من الأدوات أو اكتب نصك مباشرة.</p><div class="hero-chip">✦ معرفة أعمق تبدأ من هنا</div></div>
+    <div class="section-head"><div><h2>أدواتك الذكية</h2><p>اختر الأداة المناسبة لمهمتك</p></div></div>
+    <div class="quick-grid">
+      <button class="tool-card" data-tool="summarize"><span class="tool-icon">▤</span><b>تلخيص ذكي</b><small>اختصر النصوص واستخرج الزبدة.</small></button>
+      <button class="tool-card" data-tool="explain"><span class="tool-icon">✧</span><b>شرح وتبسيط</b><small>افهم المواضيع الصعبة خطوة بخطوة.</small></button>
+      <button class="tool-card" data-tool="points"><span class="tool-icon">☷</span><b>أهم الأفكار</b><small>رتّب النقاط والمعلومات الأساسية.</small></button>
+      <button class="tool-card" data-tool="rewrite"><span class="tool-icon">✎</span><b>إعادة صياغة</b><small>حسّن النص مع الحفاظ على معناه.</small></button>
+      <button class="tool-card" data-tool="translate"><span class="tool-icon">文</span><b>ترجمة ذكية</b><small>ترجم النصوص ووضّح المصطلحات.</small></button>
+      <button class="tool-card" data-tool="quiz"><span class="tool-icon">✓</span><b>إنشاء اختبار</b><small>حوّل الدرس إلى أسئلة للمراجعة.</small></button>
+      <button class="tool-card" data-tool="flashcards"><span class="tool-icon">▣</span><b>بطاقات مراجعة</b><small>جهّز سؤالاً وجواباً لتثبيت المعلومات.</small></button>
+      <button class="tool-card" data-tool="solve"><span class="tool-icon">∑</span><b>شرح المسائل</b><small>افهم طريقة الحل ومراحله.</small></button>
+    </div>
+    <div class="section-head"><div><h2>مساحة العمل السريعة</h2><p>اكتب أو الصق النص وابدأ</p></div><a href="#" data-goto="assistant">فتح المساعد ←</a></div>
+    <div class="workbench">
+      <section class="panel"><div class="panel-head"><b>أدخل النص</b><small>حتى 30,000 حرف</small></div><div class="editor">
+        <div class="mode-row"><button class="mode active" data-mode="summarize">تلخيص</button><button class="mode" data-mode="explain">شرح</button><button class="mode" data-mode="points">أهم الأفكار</button><button class="mode" data-mode="rewrite">إعادة صياغة</button></div>
+        <textarea id="source" maxlength="30000" placeholder="اكتب أو الصق النص الذي تريد فهمه أو تلخيصه..."></textarea>
+        <div class="editor-foot"><span>يدعم العربية والإنجليزية</span><span id="count">0 / 30000</span></div>
+        <div class="btn-row"><button class="primary" id="process">ابدأ المعالجة ←</button><button class="ghost" id="clear">مسح</button></div>
+        <div class="notice" id="notice" role="status"></div>
+      </div></section>
+      <section class="panel"><div class="panel-head"><b>النتيجة</b><button class="ghost" id="copy" disabled>نسخ</button></div><div class="output" id="output"><div class="empty"><i>✧</i><span>نتيجتك تظهر هنا<br>بعد معالجة النص</span></div></div></section>
+    </div>
+    <div class="section-head"><div><h2>مصمّم حتى يساعدك</h2><p>أدوات منظمة وتجربة استخدام هادئة</p></div></div>
+    <div class="feature-grid"><div class="feature"><b>فهم أوضح</b><p>حوّل المحتوى المعقد إلى شرح منظم وسهل المتابعة.</p></div><div class="feature"><b>تعلّم نشط</b><p>راجع معلوماتك بالأسئلة والبطاقات بدل القراءة فقط.</p></div><div class="feature"><b>مساحة مرتبة</b><p>اجمع أدواتك ونتائجك في مكان واحد قابل للتطوير.</p></div></div>
+  </section>
+
+  <section class="page" id="page-assistant"><div class="hero"><div class="eyebrow">LUBB AI</div><h1>المساعد <span>الذكي</span></h1><p>اكتب سؤالك أو الصق محتوى تريد العمل عليه. اختر نوع المساعدة من مساحة العمل.</p></div><div class="workbench">
+    <section class="panel"><div class="panel-head"><b>رسالتك</b><small>مساعد لُبّ</small></div><div class="editor"><div class="mode-row"><button class="mode active" data-mode="summarize">تلخيص</button><button class="mode" data-mode="explain">شرح</button><button class="mode" data-mode="points">أفكار</button><button class="mode" data-mode="rewrite">صياغة</button><button class="mode" data-mode="translate">ترجمة</button></div><textarea id="assistantSource" placeholder="اكتب سؤالك أو الصق النص هنا..."></textarea><div class="btn-row"><button class="primary" id="assistantProcess">إرسال إلى لُبّ ←</button></div><div class="notice" id="assistantNotice"></div></div></section>
+    <section class="panel"><div class="panel-head"><b>رد لُبّ</b></div><div class="output" id="assistantOutput"><div class="empty"><i>✧</i><span>أنا جاهز لمساعدتك<br>اكتب رسالتك للبدء</span></div></div></section></div></section>
+
+  <section class="page" id="page-study"><div class="hero"><div class="eyebrow">LEARNING STUDIO</div><h1>أدوات <span>الدراسة</span></h1><p>حوّل الدروس إلى أنشطة تساعدك على الفهم والمراجعة.</p></div><div class="quick-grid">
+    <button class="tool-card" data-tool="quiz"><span class="tool-icon">✓</span><b>اختبارات ذكية</b><small>إنشاء أسئلة من محتوى الدرس.</small></button>
+    <button class="tool-card" data-tool="flashcards"><span class="tool-icon">▣</span><b>بطاقات المراجعة</b><small>سؤال وجواب لتثبيت المعلومات.</small></button>
+    <button class="tool-card" data-tool="solve"><span class="tool-icon">∑</span><b>شرح المسائل</b><small>شرح خطوات الحل بوضوح.</small></button>
+    <button class="tool-card" data-tool="mindmap"><span class="tool-icon">⌘</span><b>خريطة ذهنية</b><small>تنظيم الأفكار والعلاقات.</small></button>
+  </div><div class="section-head"><div><h2>قريباً ضمن مساحة الدراسة</h2><p>هذه الوحدات تحتاج ربط خدمات الذكاء الاصطناعي قبل تشغيلها.</p></div></div><div class="coming">✦<strong>مساحة الدراسة قيد التجهيز</strong>سنفعّل الأدوات بالتدريج ونختبر نتائجها قبل اعتمادها.</div></section>
+
+  <section class="page" id="page-library"><div class="hero"><div class="eyebrow">YOUR KNOWLEDGE</div><h1>مكتبتي <span>الشخصية</span></h1><p>مكان واحد لتنظيم الملخصات والملاحظات التي تريد الرجوع إليها.</p></div><div class="coming">▣<strong>مكتبتك ستظهر هنا</strong>حفظ النتائج ومزامنتها يحتاجان إلى إضافة التخزين والحسابات في مرحلة لاحقة.</div></section>
+  <section class="page" id="page-files"><div class="hero"><div class="eyebrow">DOCUMENTS</div><h1>ملفاتي <span>ومستنداتي</span></h1><p>سنضيف رفع ملفات PDF وتحليل محتواها والسؤال عنها.</p></div><div class="coming">▧<strong>رفع الملفات قيد التجهيز</strong>لن نعرض رفعاً شكلياً قبل تجهيز معالجة الملفات على الخادم.</div></section>
+  <section class="page" id="page-mindmap"><div class="hero"><div class="eyebrow">VISUAL THINKING</div><h1>الخرائط <span>الذهنية</span></h1><p>حوّل الأفكار الرئيسية إلى مخطط بصري مترابط.</p></div><div class="coming">⌘<strong>مولّد الخرائط الذهنية قيد التجهيز</strong>سيُفعّل بعد ربط خدمة الذكاء الاصطناعي.</div></section>
+  <section class="page" id="page-settings"><div class="hero"><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>تفضيلات المنصة وتجربة الاستخدام.</p></div><div class="panel"><div class="panel-head"><b>الاتصال</b><small>حالة الربط</small></div><div class="editor"><p style="font-size:12px;color:var(--muted);line-height:2">واجهة الموقع منشورة، لكن الاتصال بخادم الذكاء الاصطناعي لم يُضبط بعد. سنضيف عنوان Cloudflare Worker بعد تجهيز الخادم واختباره.</p><div class="notice">لا تضع مفتاح Gemini السري داخل هذا الملف أو في GitHub.</div></div></div></section>
+</main>
+</div>
+<script>
+"use strict";
+// يُضاف رابط Cloudflare Worker بعد إعداد الخادم. لا تضع مفتاح API هنا.
+const API_URL = "ADD_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const labels={home:"الرئيسية",assistant:"المساعد الذكي",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
+let selectedMode="summarize",latest="";
+const $=id=>document.getElementById(id);
+function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setPage(a.dataset.goto)}));
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;if(["summarize","explain","points","rewrite","translate"].includes(mode)){setPage("assistant");selectMode(mode);$("assistantSource").focus()}else{setPage(mode==="mindmap"?"mindmap":"study")}}));
+function selectMode(mode){selectedMode=mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
+$("source").addEventListener("input",()=>$("count").textContent=$("source").value.length.toLocaleString("ar")+" / 30000");
+function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice "+type;}
+async function send(text,outputId,noticeId,button){
+  if(!text.trim()){message(noticeId,"اكتب النص أولاً حتى نبدأ.","err");return;}
+  if(API_URL==="ADD_YOUR_CLOUDFLARE_WORKER_URL_HERE"){message(noticeId,"الواجهة جاهزة. بقي إعداد Cloudflare Worker وربطه قبل تفعيل الذكاء الاصطناعي.","err");return;}
+  const old=button.textContent;button.disabled=true;button.textContent="جاري العمل...";
+  $(outputId).textContent="جاري إرسال النص واستلام النتيجة...";message(noticeId,"لحظات، لُبّ يعالج طلبك.");
+  try{
+    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text.trim(),mode:selectedMode})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+res.status+").");
+    const result=data.result||data.summary||data.text;
+    if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
+    latest=result.trim();$(outputId).textContent=latest;message(noticeId,"اكتملت العملية بنجاح.","ok");
+  }catch(err){$(outputId).textContent="ما كدرنا نحصل على نتيجة هالمرة.";message(noticeId,err.message||"صار خطأ بالاتصال.","err");}
+  finally{button.disabled=false;button.textContent=old;}
+}
+$("process").addEventListener("click",()=>send($("source").value,"output","notice",$("process")));
+$("assistantProcess").addEventListener("click",()=>send($("assistantSource").value,"assistantOutput","assistantNotice",$("assistantProcess")));
+$("clear").addEventListener("click",()=>{$("source").value="";$("count").textContent="0 / 30000";$("output").innerHTML='<div class="empty"><i>✧</i><span>نتيجتك تظهر هنا<br>بعد معالجة النص</span></div>';message("notice","");latest="";});
+$("copy").addEventListener("click",async()=>{if(!latest)return;try{await navigator.clipboard.writeText(latest);message("notice","تم نسخ النتيجة.","ok")}catch{message("notice","تعذّر النسخ التلقائي.","err")}});
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");document.documentElement.style.colorScheme=light?"light":"dark";document.body.style.background=light?"#eef4fc":"radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),#071225";document.body.style.color=light?"#10213b":"#edf4ff";});
+</script>
+</body>
+</html>
