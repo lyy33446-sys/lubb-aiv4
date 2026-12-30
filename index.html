@@ -89,41 +89,219 @@ main{min-width:0;padding:26px clamp(16px,3vw,42px) 45px;max-width:1500px;width:1
   <section class="page" id="page-settings"><div class="hero"><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>تفضيلات المنصة وتجربة الاستخدام.</p></div><div class="panel"><div class="panel-head"><b>الاتصال</b><small>حالة الربط</small></div><div class="editor"><p style="font-size:12px;color:var(--muted);line-height:2">واجهة الموقع منشورة، لكن الاتصال بخادم الذكاء الاصطناعي لم يُضبط بعد. سنضيف عنوان Cloudflare Worker بعد تجهيز الخادم واختباره.</p><div class="notice">لا تضع مفتاح Gemini السري داخل هذا الملف أو في GitHub.</div></div></div></section>
 </main>
 </div>
-<script>
+
 "use strict";
-// يُضاف رابط Cloudflare Worker بعد إعداد الخادم. لا تضع مفتاح API هنا
+
 const API_URL = "https://lubb-api.lyy33446.workers.dev";
-const labels={home:"الرئيسية",assistant:"المساعد الذكي",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
-let selectedMode="summarize",latest="";
-const $=id=>document.getElementById(id);
-function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
-document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setPage(a.dataset.goto)}));
-document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;if(["summarize","explain","points","rewrite","translate"].includes(mode)){setPage("assistant");selectMode(mode);$("assistantSource").focus()}else{setPage(mode==="mindmap"?"mindmap":"study")}}));
-function selectMode(mode){selectedMode=mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));}
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
-$("source").addEventListener("input",()=>$("count").textContent=$("source").value.length.toLocaleString("ar")+" / 30000");
-function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice "+type;}
-async function send(text,outputId,noticeId,button){
-  if(!text.trim()){message(noticeId,"اكتب النص أولاً حتى نبدأ.","err");return;}
-  if(API_URL==="ADD_YOUR_CLOUDFLARE_WORKER_URL_HERE"){message(noticeId,"الواجهة جاهزة. بقي إعداد Cloudflare Worker وربطه قبل تفعيل الذكاء الاصطناعي.","err");return;}
-  const old=button.textContent;button.disabled=true;button.textContent="جاري العمل...";
-  $(outputId).textContent="جاري إرسال النص واستلام النتيجة...";message(noticeId,"لحظات، لُبّ يعالج طلبك.");
-  try{
-    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text.trim(),mode:selectedMode})});
-    const data=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+res.status+").");
-    const result=data.result||data.summary||data.text;
-    if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
-    latest=result.trim();$(outputId).textContent=latest;message(noticeId,"اكتملت العملية بنجاح.","ok");
-  }catch(err){$(outputId).textContent="ما كدرنا نحصل على نتيجة هالمرة.";message(noticeId,err.message||"صار خطأ بالاتصال.","err");}
-  finally{button.disabled=false;button.textContent=old;}
+
+const labels = {
+  home: "الرئيسية",
+  assistant: "المساعد الذكي",
+  study: "أدوات الدراسة",
+  library: "مكتبتي",
+  files: "ملفاتي",
+  mindmap: "الخرائط الذهنية",
+  settings: "الإعدادات"
+};
+
+let selectedMode = "chat";
+let latest = "";
+
+const $ = id => document.getElementById(id);
+
+function setPage(name) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.toggle("active", p.id === "page-" + name)
+  );
+
+  document.querySelectorAll("[data-page]").forEach(b =>
+    b.classList.toggle("active", b.dataset.page === name)
+  );
+
+  $("breadcrumb").textContent =
+    (labels[name] || "لُبّ") + " / منصة المعرفة";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
-$("process").addEventListener("click",()=>send($("source").value,"output","notice",$("process")));
-$("assistantProcess").addEventListener("click",()=>send($("assistantSource").value,"assistantOutput","assistantNotice",$("assistantProcess")));
-$("clear").addEventListener("click",()=>{$("source").value="";$("count").textContent="0 / 30000";$("output").innerHTML='<div class="empty"><i>✧</i><span>نتيجتك تظهر هنا<br>بعد معالجة النص</span></div>';message("notice","");latest="";});
-$("copy").addEventListener("click",async()=>{if(!latest)return;try{await navigator.clipboard.writeText(latest);message("notice","تم نسخ النتيجة.","ok")}catch{message("notice","تعذّر النسخ التلقائي.","err")}});
-$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");document.documentElement.style.colorScheme=light?"light":"dark";document.body.style.background=light?"#eef4fc":"radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),#071225";document.body.style.color=light?"#10213b":"#edf4ff";});
-</script>
-</body>
-</html>
+
+document.querySelectorAll("[data-page]").forEach(b =>
+  b.addEventListener("click", () => setPage(b.dataset.page))
+);
+
+document.querySelectorAll("[data-goto]").forEach(a =>
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    setPage(a.dataset.goto);
+  })
+);
+
+document.querySelectorAll("[data-tool]").forEach(b =>
+  b.addEventListener("click", () => {
+    const mode = b.dataset.tool;
+
+    if (["summarize", "explain", "points", "rewrite", "translate"].includes(mode)) {
+      setPage("assistant");
+      selectMode(mode);
+      $("assistantSource").focus();
+    } else {
+      setPage(mode === "mindmap" ? "mindmap" : "study");
+    }
+  })
+);
+
+function selectMode(mode) {
+  selectedMode = mode;
+
+  document.querySelectorAll("[data-mode]").forEach(b =>
+    b.classList.toggle("active", b.dataset.mode === mode)
+  );
+}
+
+document.querySelectorAll("[data-mode]").forEach(b =>
+  b.addEventListener("click", () => selectMode(b.dataset.mode))
+);
+
+$("source").addEventListener("input", () => {
+  $("count").textContent =
+    $("source").value.length.toLocaleString("ar") + " / 30000";
+});
+
+function message(id, text, type = "") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "notice " + type;
+}
+
+async function send(text, outputId, noticeId, button) {
+  if (!text.trim()) {
+    message(noticeId, "اكتب رسالتك أولاً حتى نبدأ.", "err");
+    return;
+  }
+
+  if (!API_URL.startsWith("https://")) {
+    message(noticeId, "عنوان الخادم غير مضبوط.", "err");
+    return;
+  }
+
+  const old = button.textContent;
+  button.disabled = true;
+  button.textContent = "لُبّ يفكر...";
+
+  $(outputId).textContent = "جاري معالجة طلبك...";
+  message(noticeId, "لحظات، لُبّ يعمل على طلبك.");
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+
+    let res;
+
+    try {
+      res = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          text: text.trim(),
+          mode: selectedMode
+        }),
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    const data = await res.json().catch(() => ({}));
+
+    if (!res.ok) {
+      throw new Error(
+        data.error || "تعذّر إكمال الطلب. رمز الخطأ: " + res.status
+      );
+    }
+
+    const result =
+      data.result ||
+      data.summary ||
+      data.text ||
+      data.response;
+
+    if (typeof result !== "string" || !result.trim()) {
+      throw new Error("الخادم لم يرجع إجابة مفهومة.");
+    }
+
+    latest = result.trim();
+    $(outputId).textContent = latest;
+
+    message(noticeId, "اكتملت العملية بنجاح.", "ok");
+
+  } catch (err) {
+    $(outputId).textContent = "تعذّر الحصول على الإجابة.";
+
+    const reason = err.name === "AbortError"
+      ? "استغرق الطلب وقتاً طويلاً. حاول مرة أخرى."
+      : err.message || "تحقق من اتصال الإنترنت والخادم.";
+
+    message(noticeId, reason, "err");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = old;
+  }
+}
+
+$("process").addEventListener("click", () =>
+  send(
+    $("source").value,
+    "output",
+    "notice",
+    $("process")
+  )
+);
+
+$("assistantProcess").addEventListener("click", () =>
+  send(
+    $("assistantSource").value,
+    "assistantOutput",
+    "assistantNotice",
+    $("assistantProcess")
+  )
+);
+
+$("clear").addEventListener("click", () => {
+  $("source").value = "";
+  $("count").textContent = "0 / 30000";
+
+  $("output").innerHTML =
+    '<div class="empty"><i>✧</i><span>نتيجتك تظهر هنا<br>بعد معالجة النص</span></div>';
+
+  message("notice", "");
+  latest = "";
+});
+
+$("copy").addEventListener("click", async () => {
+  if (!latest) return;
+
+  try {
+    await navigator.clipboard.writeText(latest);
+    message("notice", "تم نسخ النتيجة.", "ok");
+  } catch {
+    message("notice", "تعذّر النسخ التلقائي.", "err");
+  }
+});
+
+$("themeBtn").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  const light = document.body.classList.contains("light");
+
+  document.documentElement.style.colorScheme =
+    light ? "light" : "dark";
+
+  document.body.style.background = light
+    ? "#eef4fc"
+    : "radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),#071225";
+
+  document.body.style.color =
+    light ? "#10213b" : "#edf4ff";
+});
