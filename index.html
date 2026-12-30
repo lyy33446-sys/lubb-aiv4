@@ -89,7 +89,7 @@ main{min-width:0;padding:26px clamp(16px,3vw,42px) 45px;max-width:1500px;width:1
   <section class="page" id="page-settings"><div class="hero"><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>تفضيلات المنصة وتجربة الاستخدام.</p></div><div class="panel"><div class="panel-head"><b>الاتصال</b><small>حالة الربط</small></div><div class="editor"><p style="font-size:12px;color:var(--muted);line-height:2">واجهة الموقع منشورة، لكن الاتصال بخادم الذكاء الاصطناعي لم يُضبط بعد. سنضيف عنوان Cloudflare Worker بعد تجهيز الخادم واختباره.</p><div class="notice">لا تضع مفتاح Gemini السري داخل هذا الملف أو في GitHub.</div></div></div></section>
 </main>
 </div>
-
+<script>
 "use strict";
 
 const API_URL = "https://lubb-api.lyy33446.workers.dev";
@@ -305,3 +305,4 @@ $("themeBtn").addEventListener("click", () => {
   document.body.style.color =
     light ? "#10213b" : "#edf4ff";
 });
+</script>
