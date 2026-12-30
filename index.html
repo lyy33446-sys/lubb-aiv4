@@ -1,473 +1,252 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071225">
-<meta name="description" content="لُبّ — منصة المعرفة الذكية">
-<title>لُبّ | منصة المعرفة الذكية</title>
-
+<meta name="theme-color" content="#06132d">
+<meta name="description" content="لُبّ — مساعدك الذكي للفهم والتعلّم">
+<title>لُبّ | LUBB — ذكاء يفهمك</title>
 <style>
 :root{
-color-scheme:dark;
---bg:#071225;
---panel:#102342;
---line:rgba(159,190,235,.15);
---txt:#edf4ff;
---muted:#91a5c5;
---blue:#8bc4ff;
---cyan:#65e0e5;
+ --bg:#06132d;--bg2:#081a38;--panel:#0b2042;--panel2:#102a53;
+ --line:rgba(144,185,255,.16);--text:#eff6ff;--muted:#9bb0d1;
+ --blue:#3988ff;--cyan:#53e0ed;--purple:#a89bff;--good:#7be2b2;
+ --shadow:0 18px 55px rgba(0,0,0,.28);--radius:22px
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-background:radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),var(--bg);
-color:var(--txt);
-font-family:system-ui,Tahoma,Arial,sans-serif
-}
-button,textarea{font:inherit}
-button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
-.sidebar{
-background:linear-gradient(180deg,#0a1b36,#08152b);
-border-left:1px solid var(--line);
-padding:22px 15px;
-display:flex;
-flex-direction:column;
-gap:24px;
-position:sticky;
-top:0;
-height:100vh
-}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{
-width:43px;height:43px;border-radius:15px;
-display:grid;place-items:center;
-background:linear-gradient(145deg,#8bc8ff,#4a83ee);
-color:#07152d;font-size:25px;font-weight:950
-}
-.brand strong{font-size:20px}
-.brand small{display:block;color:var(--muted);font-size:11px}
-.nav-label{font-size:10px;color:#7288aa;margin-bottom:8px}
-.nav{display:grid;gap:6px}
-.nav button{
-border:1px solid transparent;background:transparent;
-color:#a9bad4;text-align:right;border-radius:12px;
-padding:11px;display:flex;gap:10px
-}
-.nav button.active,.nav button:hover{
-background:#183b68aa;border-color:#6ca9ef33;color:white
-}
-.side-bottom{margin-top:auto}
-.profile{border:1px solid var(--line);border-radius:14px;padding:12px}
-main{min-width:0;padding:25px clamp(15px,3vw,40px);max-width:1450px;width:100%;margin:auto}
-.topbar{display:flex;justify-content:space-between;margin-bottom:22px}
-.crumb{font-size:12px;color:var(--muted)}
-.icon-btn,.ghost{
-border:1px solid var(--line);background:#ffffff08;
-color:#d2e2f8;border-radius:11px;padding:9px 13px
-}
-.hero{
-border:1px solid #7bb9ff24;border-radius:22px;
-padding:30px;background:linear-gradient(115deg,#122d53,#102648 52%,#123c54);
-margin-bottom:22px
-}
-.eyebrow{font-size:11px;color:var(--cyan);font-weight:bold}
-.hero h1{font-size:34px;margin:10px 0}
-.hero h1 span{
-background:linear-gradient(90deg,#8fc6ff,#7af0e9);
--webkit-background-clip:text;color:transparent
-}
-.hero p{color:#b3c5df;font-size:13px;line-height:1.9}
-.section-head{margin:25px 0 13px}
-.section-head h2{font-size:17px;margin:0}
-.section-head p{font-size:11px;color:var(--muted)}
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-.tool-card{
-border:1px solid var(--line);
-background:linear-gradient(145deg,#102442,#0c1b34);
-border-radius:16px;padding:16px;min-height:120px;
-text-align:right;color:var(--txt)
-}
-.tool-card:hover{border-color:#79b8ff66}
-.tool-icon{font-size:22px;display:block;margin-bottom:10px}
-.tool-card b{font-size:13px;display:block}
-.tool-card small{font-size:10px;color:var(--muted)}
-.workbench{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.panel{
-border:1px solid var(--line);
-background:linear-gradient(155deg,#102342,#0b1a32);
-border-radius:18px;overflow:hidden
-}
-.panel-head{
-padding:16px;border-bottom:1px solid var(--line);
-display:flex;justify-content:space-between;align-items:center
-}
-.panel-head b{font-size:13px}
-.editor{padding:15px}
-.mode-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
-.mode{
-padding:8px 11px;border:1px solid var(--line);
-border-radius:9px;background:#ffffff06;color:#aebfd8;font-size:11px
-}
-.mode.active{background:#579df32b;color:#dcecff;border-color:#6db0ff77}
-textarea{
-width:100%;min-height:190px;resize:vertical;
-border:1px solid var(--line);border-radius:13px;
-background:#07152a;color:var(--txt);
-padding:14px;line-height:1.9;outline:none;font-size:13px
-}
-textarea:focus{border-color:#6baeff99}
-.btn-row{display:flex;gap:8px;margin-top:12px}
-.primary{
-border:0;border-radius:11px;padding:12px 15px;
-font-size:12px;font-weight:bold;
-background:linear-gradient(100deg,#8bc4ff,#65e0e5);
-color:#07172d;flex:1
-}
-.primary:disabled{opacity:.55;cursor:wait}
-.output{
-padding:17px;min-height:240px;color:#d7e5f8;
-font-size:13px;line-height:2;white-space:pre-wrap;
-overflow-wrap:anywhere
-}
-.empty{display:grid;place-content:center;text-align:center;color:#7e93b5;min-height:200px}
-.empty i{font-style:normal;font-size:30px;color:#79baff}
-.notice{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.8}
-.notice.err{color:#ff9b9b}
-.notice.ok{color:#82e4bd}
-.page{display:none}
-.page.active{display:block}
-.coming{
-border:1px dashed #789bc544;border-radius:18px;
-padding:28px;text-align:center;color:var(--muted)
-}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.feature{padding:16px;border:1px solid var(--line);border-radius:15px;background:#0c1c35}
-.feature p{font-size:11px;color:var(--muted);line-height:1.8}
-@media(max-width:1050px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){
-.app{display:block}
-.sidebar{height:auto;position:relative;padding:12px;gap:12px}
-.nav-label,.side-bottom{display:none}
-.nav{display:flex;overflow:auto}
-.nav button{white-space:nowrap;font-size:11px;padding:9px}
-main{padding:15px 12px}
-.hero{padding:22px}
-.hero h1{font-size:28px}
-.workbench{grid-template-columns:1fr}
-.feature-grid{grid-template-columns:1fr}
-}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -10%,#174b8a55,transparent 38%),radial-gradient(ellipse at 5% 70%,#123d7150,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+button,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:22px 15px;background:linear-gradient(180deg,#081a38f5,#06142cf5);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:20px;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 7px}
+.brand-mark{width:48px;height:48px;flex:none;filter:drop-shadow(0 5px 15px #2e8dff55)}
+.brand-name{font-size:22px;font-weight:900;letter-spacing:.2px}.brand-name span{color:var(--cyan);font-size:15px;direction:ltr;display:inline-block;margin-right:4px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.new-chat{border:0;border-radius:14px;padding:13px 14px;color:white;font-weight:800;background:linear-gradient(110deg,#2469e8,#168fc5);box-shadow:0 9px 24px #176bd344}
+.nav-title{font-size:10px;color:#718bb4;padding:0 10px;margin:0 0 7px}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#b4c5df;text-align:right;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.18s}
+.nav button:hover,.nav button.active{background:#173660aa;border-color:#6aaeff2b;color:#fff}
+.nav-icon{width:22px;text-align:center;color:#83c5ff;font-size:17px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;padding:8px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 12px #7be2b2}
+main{min-width:0;width:100%;max-width:1600px;margin:auto;padding:22px clamp(14px,3vw,42px) 38px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.breadcrumb{font-size:11px;color:var(--muted)}
+.top-actions{display:flex;gap:8px}
+.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:#dceaff}
+.hero{position:relative;overflow:hidden;min-height:230px;border:1px solid #66b8ff2d;border-radius:26px;padding:25px clamp(20px,3vw,36px);display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:12px;background:linear-gradient(112deg,#102d58 0%,#0d2449 55%,#0c3a57 100%);box-shadow:var(--shadow);margin-bottom:18px}
+.hero:after{content:"✦";position:absolute;left:5%;top:12px;font-size:150px;color:#b9e8ff0b;pointer-events:none}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.3px;color:var(--cyan)}
+.hero h1{font-size:clamp(27px,3.5vw,43px);line-height:1.25;margin:9px 0}
+.hero h1 span{color:var(--cyan)}
+.hero p{font-size:13px;line-height:1.9;color:#b7cbe8;max-width:570px;margin:0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+.chip{border:1px solid #8ecfff32;background:#061b3b66;border-radius:99px;padding:7px 10px;font-size:10px;color:#d6edff}
+.mascot-wrap{display:flex;justify-content:center;align-items:center;min-height:175px;position:relative}
+.orbit{width:180px;height:180px;border:1px solid #52cfff45;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 45px #168bff20,inset 0 0 35px #168bff18;position:relative}
+.robot{width:125px;height:125px;border-radius:38px 38px 34px 34px;background:linear-gradient(145deg,#f4fbff,#9db9d7);box-shadow:inset -9px -10px 17px #54799a66,0 18px 32px #0007;position:relative;display:grid;place-items:center;transform:rotate(-3deg)}
+.robot:before{content:"";position:absolute;top:-13px;width:7px;height:17px;border-radius:8px;background:#9dc8ed}
+.robot:after{content:"";position:absolute;top:-23px;width:13px;height:13px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.robot-face{width:91px;height:68px;border-radius:23px;background:linear-gradient(145deg,#07152e,#102e57);display:flex;justify-content:center;align-items:center;gap:15px;box-shadow:inset 0 0 15px #3baaff35}
+.eye{width:12px;height:17px;border-radius:50%;background:#50eaff;box-shadow:0 0 12px #50eaff}
+.smile{position:absolute;bottom:31px;width:25px;height:12px;border-bottom:3px solid #55e8f4;border-radius:0 0 20px 20px}
+.robot-ear{position:absolute;width:12px;height:30px;top:43px;border-radius:8px;background:#75a9d9}.robot-ear.left{left:-8px}.robot-ear.right{right:-8px}
+.robot-badge{position:absolute;bottom:-13px;background:#0a2d57;border:2px solid #8ccfff;border-radius:50%;width:35px;height:35px;display:grid;place-items:center;color:#75edff;font-size:16px}
+.float-icon{position:absolute;border:1px solid #6abfff55;background:#0c2a50;border-radius:12px;padding:7px;color:#9eeeff;box-shadow:0 0 20px #158bff22}
+.float-icon.one{top:16px;right:5px}.float-icon.two{bottom:14px;left:5px}.float-icon.three{top:30px;left:10px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px;gap:10px}
+.section-head h2{font-size:16px;margin:0}.section-head p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.quick-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tool{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#10294d,#0b1d39);padding:14px;text-align:right;color:var(--text);min-height:112px;transition:.2s}
+.tool:hover{transform:translateY(-3px);border-color:#68c9ff77;background:#15345c}
+.tool-icon{width:34px;height:34px;border-radius:11px;background:#4d9dff20;color:#9bd6ff;display:grid;place-items:center;font-size:17px;margin-bottom:10px}
+.tool b{font-size:12px;display:block}.tool small{font-size:9px;color:var(--muted);display:block;margin-top:4px;line-height:1.6}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:13px;align-items:start}
+.chat-panel,.right-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,#102648,#0a1a34);box-shadow:var(--shadow);overflow:hidden}
+.chat-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px}
+.mini-robot{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#e9f8ff,#8ab6df);display:grid;place-items:center;color:#0b2850;font-size:21px;flex:none}
+.chat-head b{font-size:13px}.chat-head small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.chat-head .online{margin-right:auto;color:var(--good);font-size:10px}
+.mode-row{display:flex;gap:6px;flex-wrap:wrap;padding:12px 15px 0}
+.mode{border:1px solid var(--line);border-radius:9px;background:#ffffff07;color:#b9cbe4;padding:7px 10px;font-size:10px}
+.mode.active{background:#2677db3b;color:#eaf6ff;border-color:#63b8ff77}
+.messages{padding:16px;min-height:260px;max-height:480px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.welcome{margin:auto;text-align:center;color:var(--muted);padding:24px 10px}
+.welcome .welcome-icon{font-size:35px;margin-bottom:9px}.welcome b{display:block;color:#eaf5ff;font-size:15px;margin-bottom:5px}.welcome p{font-size:11px;line-height:1.8;margin:0}
+.msg{max-width:88%;border-radius:16px;padding:12px 14px;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.user{align-self:flex-start;background:linear-gradient(120deg,#1767cb,#1555a8);color:white;border-bottom-right-radius:5px}
+.msg.bot{align-self:flex-end;background:#142d52;border:1px solid #7ebaff26;color:#e3efff;border-bottom-left-radius:5px}
+.msg-meta{font-size:9px;color:#91acd0;margin-top:5px}
+.typing{display:inline-flex;gap:4px;align-items:center;color:#a9dfff;font-size:11px;padding:10px}
+.typing i{width:5px;height:5px;background:#67ddeb;border-radius:50%;animation:pulse 1s infinite alternate}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
+.composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:8px;align-items:end}
+.composer textarea{flex:1;min-height:46px;max-height:130px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#06152d;color:var(--text);padding:12px;outline:none;font-size:12px;line-height:1.7}
+.composer textarea:focus{border-color:#60b8ff88}.composer textarea::placeholder{color:#6e85a8}
+.send-btn{width:46px;height:46px;border:0;border-radius:13px;background:linear-gradient(145deg,#55bfff,#2470ec);color:white;font-size:19px;box-shadow:0 8px 20px #176ee344}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.right-column{display:grid;gap:12px}
+.right-card{padding:15px}
+.right-card h3{font-size:13px;margin:0 0 12px}
+.side-tools{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.side-tools button{border:1px solid var(--line);border-radius:11px;background:#ffffff07;color:#d8e9ff;padding:11px 6px;font-size:10px}
+.side-tools button span{display:block;font-size:18px;color:#8edaff;margin-bottom:5px}
+.tip{font-size:11px;line-height:1.9;color:#b8cbe5;margin:0}
+.tip strong{color:#74dff0}
+.footer-note{text-align:center;color:#7790b3;font-size:9px;padding:18px 5px}
+.page{display:none}.page.active{display:block}
+.toast{position:fixed;bottom:18px;left:18px;background:#12365a;border:1px solid #6bbdff55;color:#eaf8ff;padding:10px 14px;border-radius:12px;font-size:11px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1100px){.quick-grid{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:minmax(0,1fr) 220px}}
+@media(max-width:800px){.app{display:block}.sidebar{position:relative;height:auto;padding:10px 12px;gap:10px;border-left:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:38px;height:38px}.brand-name{font-size:18px}.new-chat{padding:9px 12px;margin-right:auto}.sidebar-top{display:flex;align-items:center;gap:10px}.nav-title,.side-bottom{display:none}.nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:2px}.nav button{white-space:nowrap;padding:8px 10px;font-size:10px}.nav-icon{width:auto}.hero{grid-template-columns:1fr;padding:20px;min-height:0}.mascot-wrap{min-height:140px}.orbit{width:140px;height:140px}.robot{transform:scale(.78)}.float-icon.one{right:15%}.float-icon.two{left:15%}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.right-column{grid-template-columns:1fr 1fr}main{padding:14px 11px 25px}.topbar{margin-bottom:12px}}
+@media(max-width:480px){.right-column{grid-template-columns:1fr}.quick-grid{gap:7px}.tool{padding:11px;min-height:105px}.hero h1{font-size:28px}.messages{min-height:230px;padding:12px}.msg{max-width:95%}.chat-head{padding:12px}.composer{padding:9px}.brand small{font-size:9px}}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <aside class="sidebar">
-<div class="brand">
-<div class="logo">ل</div>
-<div><strong>لُبّ LUBB</strong><small>منصة المعرفة الذكية</small></div>
-</div>
-
-<div>
-<div class="nav-label">القائمة الرئيسية</div>
-<nav class="nav">
-<button class="active" data-page="home">⌂ الرئيسية</button>
-<button data-page="assistant">✧ المساعد الذكي</button>
-<button data-page="study">▤ أدوات الدراسة</button>
-<button data-page="library">▣ مكتبتي</button>
-</nav>
-</div>
-
-<div>
-<div class="nav-label">مساحة العمل</div>
-<nav class="nav">
-<button data-page="files">▧ ملفاتي</button>
-<button data-page="mindmap">⌘ الخرائط الذهنية</button>
-<button data-page="settings">⚙ الإعدادات</button>
-</nav>
-</div>
-
-<div class="side-bottom">
-<div class="profile">لُبّ — مساحة المعرفة الخاصة بك</div>
-</div>
+ <div class="sidebar-top">
+  <div class="brand">
+   <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="شعار لُبّ">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5fbff"/><stop offset=".52" stop-color="#74c5ff"/><stop offset="1" stop-color="#36e2e9"/></linearGradient></defs>
+    <path d="M50 84C39 75 13 57 13 34 13 17 33 10 50 29 67 10 87 17 87 34 87 57 61 75 50 84Z" fill="none" stroke="url(#g)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M50 27V80M23 35h14l7 8-7 8H23m54-16H63l-7 8 7 8h14M31 61h12m14 0h12" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M76 9l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#67e8f4"/>
+   </svg>
+   <div><div class="brand-name">لُــبّ <span>LUBB</span></div><small>تلخيص أذكى.. معرفة أعمق</small></div>
+  </div>
+  <button class="new-chat" id="newChat">＋ محادثة جديدة</button>
+ </div>
+ <div><div class="nav-title">مساحة لُبّ</div><nav class="nav">
+  <button class="active" data-page="home"><span class="nav-icon">⌂</span>الرئيسية</button>
+  <button data-page="library"><span class="nav-icon">▣</span>المحادثات</button>
+  <button data-page="study"><span class="nav-icon">✧</span>أدوات الدراسة</button>
+  <button data-page="notes"><span class="nav-icon">▤</span>ملاحظاتي</button>
+  <button data-page="settings"><span class="nav-icon">⚙</span>الإعدادات</button>
+ </nav></div>
+ <div class="side-bottom"><div class="status"><span class="status-dot"></span>خدمة لُبّ متصلة</div></div>
 </aside>
 
 <main>
-<div class="topbar">
-<div class="crumb" id="breadcrumb">الرئيسية / لوحة المعرفة</div>
-<button class="icon-btn" id="themeBtn">☼</button>
-</div>
+ <div class="topbar"><div class="breadcrumb" id="breadcrumb">الرئيسية / مساعدك الذكي</div><div class="top-actions"><button class="icon-btn" id="clearChat" title="مسح المحادثة">⌫</button></div></div>
 
-<section class="page active" id="page-home">
-<div class="hero">
-<div class="eyebrow">مساحتك للفهم والإنجاز</div>
-<h1>أهلاً بك في <span>لُبّ</span></h1>
-<p>منصة واحدة تساعدك على فهم المعلومات وتنظيم أفكارك والتعلّم بطريقة أوضح.</p>
-</div>
+ <section class="page active" id="page-home">
+  <section class="hero">
+   <div>
+    <div class="eyebrow">✦ مساعدك الدراسي الذكي</div>
+    <h1>لُبّ، <span>ذكاء يفهمك</span></h1>
+    <p>مساعدك الذكي للفهم والتلخيص والشرح. اسأل، تعلّم، واكتشف الأفكار بطريقة أوضح وأسهل.</p>
+    <div class="chips"><span class="chip">◎ إجابات دقيقة</span><span class="chip">▤ تلخيص ذكي</span><span class="chip">⌑ شرح مبسّط</span><span class="chip">∑ شرح المسائل</span></div>
+   </div>
+   <div class="mascot-wrap" aria-label="روبوت لُبّ">
+    <div class="orbit"><span class="float-icon one">▤</span><span class="float-icon two">✧</span><span class="float-icon three">☏</span>
+     <div class="robot"><span class="robot-ear left"></span><span class="robot-ear right"></span><div class="robot-face"><i class="eye"></i><i class="eye"></i><span class="smile"></span></div><span class="robot-badge">ل</span></div>
+    </div>
+   </div>
+  </section>
 
-<div class="section-head">
-<h2>أدواتك الذكية</h2>
-<p>اختر الأداة المناسبة لمهمتك</p>
-</div>
+  <div class="section-head"><div><h2>أدواتك السريعة</h2><p>اختار شنو تحتاج، ولُبّ يساعدك</p></div></div>
+  <div class="quick-grid">
+   <button class="tool" data-mode="summarize"><span class="tool-icon">▤</span><b>تلخيص نص</b><small>اختصر الدروس والمقالات</small></button>
+   <button class="tool" data-mode="explain"><span class="tool-icon">✧</span><b>شرح وتبسيط</b><small>افهم المواضيع خطوة بخطوة</small></button>
+   <button class="tool" data-mode="points"><span class="tool-icon">☷</span><b>أهم الأفكار</b><small>استخرج النقاط الأساسية</small></button>
+   <button class="tool" data-mode="rewrite"><span class="tool-icon">✎</span><b>إعادة صياغة</b><small>رتّب النص وحسّن أسلوبه</small></button>
+   <button class="tool" data-mode="translate"><span class="tool-icon">文</span><b>ترجمة ذكية</b><small>ترجم النصوص بوضوح</small></button>
+  </div>
 
-<div class="quick-grid">
-<button class="tool-card" data-tool="summarize"><span class="tool-icon">▤</span><b>تلخيص ذكي</b><small>اختصر النصوص</small></button>
-<button class="tool-card" data-tool="explain"><span class="tool-icon">✧</span><b>شرح وتبسيط</b><small>افهم المواضيع</small></button>
-<button class="tool-card" data-tool="points"><span class="tool-icon">☷</span><b>أهم الأفكار</b><small>استخرج النقاط</small></button>
-<button class="tool-card" data-tool="rewrite"><span class="tool-icon">✎</span><b>إعادة صياغة</b><small>حسّن النص</small></button>
-<button class="tool-card" data-tool="translate"><span class="tool-icon">文</span><b>ترجمة ذكية</b><small>ترجم النصوص</small></button>
-<button class="tool-card" data-tool="chat"><span class="tool-icon">✦</span><b>محادثة ذكية</b><small>اسأل لُبّ</small></button>
-<button class="tool-card" data-tool="quiz"><span class="tool-icon">✓</span><b>إنشاء اختبار</b><small>راجع معلوماتك</small></button>
-<button class="tool-card" data-tool="solve"><span class="tool-icon">∑</span><b>شرح المسائل</b><small>افهم خطوات الحل</small></button>
-</div>
+  <div class="section-head"><div><h2>تحدّث مع لُبّ</h2><p>اكتب سؤالك أو الصق محتوى درسك وابدأ</p></div></div>
+  <div class="workspace">
+   <section class="chat-panel">
+    <div class="chat-head"><div class="mini-robot">◉</div><div><b>لُبّ — مساعدك الذكي</b><small>جاهز لمساعدتك بالتعلّم</small></div><span class="online">● متصل</span></div>
+    <div class="mode-row" id="modeRow">
+     <button class="mode active" data-mode="chat">محادثة</button><button class="mode" data-mode="summarize">تلخيص</button><button class="mode" data-mode="explain">شرح</button><button class="mode" data-mode="points">أفكار</button><button class="mode" data-mode="rewrite">صياغة</button><button class="mode" data-mode="translate">ترجمة</button>
+    </div>
+    <div class="messages" id="messages" aria-live="polite">
+     <div class="welcome" id="welcome"><div class="welcome-icon">🤖</div><b>مرحباً! أنا لُبّ</b><p>شلون أگدر أساعدك اليوم؟<br>اكتب سؤالك أو اختار أداة من الأدوات أعلاه.</p></div>
+    </div>
+    <div class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك هنا..."></textarea><button class="send-btn" id="send" title="إرسال">➤</button></div>
+   </section>
+   <aside class="right-column">
+    <section class="right-card"><h3>أدوات سريعة</h3><div class="side-tools">
+     <button data-mode="summarize"><span>▤</span>تلخيص نص</button><button data-mode="explain"><span>☼</span>شرح مفهوم</button>
+     <button data-mode="translate"><span>文</span>ترجمة</button><button data-mode="points"><span>☷</span>أهم الأفكار</button>
+     <button data-mode="rewrite"><span>✎</span>صياغة</button><button data-mode="chat"><span>✧</span>محادثة</button>
+    </div></section>
+    <section class="right-card"><h3>نصيحة اليوم</h3><p class="tip"><strong>✦</strong> التعلّم رحلة، مو سباق. خذ كل فكرة بهدوء، واسأل إلى أن توصل للفهم.</p></section>
+   </aside>
+  </div>
+  <div class="footer-note">آمن وموثوق · مدعوم بالذكاء الاصطناعي · خصوصيتك تهمنا</div>
+ </section>
 
-<div class="section-head"><h2>مساحة العمل السريعة</h2></div>
-<div class="workbench">
-<section class="panel">
-<div class="panel-head"><b>أدخل النص أو السؤال</b><small>لُبّ AI</small></div>
-<div class="editor">
-<div class="mode-row">
-<button class="mode active" data-mode="summarize">تلخيص</button>
-<button class="mode" data-mode="explain">شرح</button>
-<button class="mode" data-mode="points">أهم الأفكار</button>
-<button class="mode" data-mode="rewrite">إعادة صياغة</button>
-</div>
-<textarea id="source" maxlength="30000" placeholder="اكتب أو الصق النص هنا..."></textarea>
-<div class="notice" id="count">0 / 30000</div>
-<div class="btn-row">
-<button class="primary" id="process">ابدأ المعالجة ←</button>
-<button class="ghost" id="clear">مسح</button>
-</div>
-<div class="notice" id="notice" role="status"></div>
-</div>
-</section>
-<section class="panel">
-<div class="panel-head"><b>النتيجة</b><button class="ghost" id="copy">نسخ</button></div>
-<div class="output" id="output"><div class="empty"><i>✧</i>نتيجتك تظهر هنا</div></div>
-</section>
-</div>
-
-<div class="section-head"><h2>مصمّم حتى يساعدك</h2></div>
-<div class="feature-grid">
-<div class="feature"><b>فهم أوضح</b><p>حوّل المحتوى المعقد إلى شرح منظم.</p></div>
-<div class="feature"><b>تعلّم نشط</b><p>راجع معلوماتك بالأسئلة والبطاقات.</p></div>
-<div class="feature"><b>مساحة مرتبة</b><p>اجمع أدواتك ونتائجك بمكان واحد.</p></div>
-</div>
-</section>
-
-<section class="page" id="page-assistant">
-<div class="hero">
-<div class="eyebrow">LUBB AI</div>
-<h1>المساعد <span>الذكي</span></h1>
-<p>اسأل لُبّ أو اطلب منه شرحاً أو تلخيصاً أو ترجمة.</p>
-</div>
-<div class="workbench">
-<section class="panel">
-<div class="panel-head"><b>رسالتك</b><small>مساعد لُبّ</small></div>
-<div class="editor">
-<div class="mode-row">
-<button class="mode active" data-mode="chat">محادثة</button>
-<button class="mode" data-mode="summarize">تلخيص</button>
-<button class="mode" data-mode="explain">شرح</button>
-<button class="mode" data-mode="points">أفكار</button>
-<button class="mode" data-mode="rewrite">صياغة</button>
-<button class="mode" data-mode="translate">ترجمة</button>
-</div>
-<textarea id="assistantSource" placeholder="اكتب سؤالك أو الصق النص هنا..."></textarea>
-<div class="btn-row"><button class="primary" id="assistantProcess">إرسال إلى لُبّ ←</button></div>
-<div class="notice" id="assistantNotice"></div>
-</div>
-</section>
-<section class="panel">
-<div class="panel-head"><b>رد لُبّ</b></div>
-<div class="output" id="assistantOutput"><div class="empty"><i>✧</i>أنا جاهز لمساعدتك</div></div>
-</section>
-</div>
-</section>
-
-<section class="page" id="page-study">
-<div class="hero"><h1>أدوات <span>الدراسة</span></h1><p>مساحة المراجعة والتعلّم.</p></div>
-<div class="coming">أدوات الدراسة الإضافية قيد التجهيز.</div>
-</section>
-
-<section class="page" id="page-library">
-<div class="hero"><h1>مكتبتي <span>الشخصية</span></h1></div>
-<div class="coming">حفظ النتائج سيضاف في مرحلة لاحقة.</div>
-</section>
-
-<section class="page" id="page-files">
-<div class="hero"><h1>ملفاتي <span>ومستنداتي</span></h1></div>
-<div class="coming">رفع الملفات وتحليلها قيد التجهيز.</div>
-</section>
-
-<section class="page" id="page-mindmap">
-<div class="hero"><h1>الخرائط <span>الذهنية</span></h1></div>
-<div class="coming">مولّد الخرائط الذهنية قيد التجهيز.</div>
-</section>
-
-<section class="page" id="page-settings">
-<div class="hero"><h1>إعدادات <span>لُبّ</span></h1></div>
-<div class="panel">
-<div class="panel-head"><b>الاتصال بالخادم</b><small id="serverStatus">جارٍ الفحص</small></div>
-<div class="editor">
-<p class="notice">مفتاح Gemini محفوظ على Cloudflare ولا تضعه داخل الموقع.</p>
-<button class="ghost" id="checkServer">فحص الاتصال</button>
-<div class="notice" id="serverNotice"></div>
-</div>
-</div>
-</section>
-
+ <section class="page" id="page-library"><section class="hero"><div><div class="eyebrow">LUBB HISTORY</div><h1>محادثات <span>لُبّ</span></h1><p>محادثتك الحالية تظهر في الصفحة الرئيسية. نقدر نضيف حفظاً دائماً للمحادثات في مرحلة لاحقة.</p></div><div class="mascot-wrap"><div class="orbit"><div class="robot"><div class="robot-face"><i class="eye"></i><i class="eye"></i><span class="smile"></span></div></div></div></div></section></section>
+ <section class="page" id="page-study"><section class="hero"><div><div class="eyebrow">LEARNING STUDIO</div><h1>أدوات <span>الدراسة</span></h1><p>استخدم أدوات لُبّ لفهم دروسك وتنظيم أفكارك.</p></div></section><div class="quick-grid">
+  <button class="tool" data-mode="summarize"><span class="tool-icon">▤</span><b>تلخيص الدروس</b><small>اختصار المحتوى</small></button><button class="tool" data-mode="explain"><span class="tool-icon">✧</span><b>شرح الدروس</b><small>تبسيط المفاهيم</small></button><button class="tool" data-mode="points"><span class="tool-icon">☷</span><b>النقاط المهمة</b><small>استخراج الأفكار</small></button><button class="tool" data-mode="chat"><span class="tool-icon">🤖</span><b>اسأل لُبّ</b><small>اسأل عن أي موضوع</small></button>
+ </div></section>
+ <section class="page" id="page-notes"><section class="hero"><div><div class="eyebrow">YOUR NOTES</div><h1>ملاحظاتي <span>الشخصية</span></h1><p>يمكنك تدوين ملاحظاتك هنا مؤقتاً على هذا الجهاز.</p></div></section><section class="chat-panel"><div class="composer"><textarea id="notesText" placeholder="اكتب ملاحظاتك هنا..." rows="5"></textarea><button class="send-btn" id="saveNotes" title="حفظ">✓</button></div></section></section>
+ <section class="page" id="page-settings"><section class="hero"><div><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>إعدادات الاتصال والخصوصية.</p></div></section><section class="right-card"><h3>حالة الاتصال</h3><p class="tip">عنوان خدمة لُبّ مضبوط داخل الموقع. لا تضع مفتاح Gemini السري في هذا الملف أو في GitHub.</p></section></section>
 </main>
 </div>
-
+<div class="toast" id="toast"></div>
 <script>
 "use strict";
-
 const API_URL = "https://lubb-api.lyy33446.workers.dev";
-
-const labels = {
-home:"الرئيسية",
-assistant:"المساعد الذكي",
-study:"أدوات الدراسة",
-library:"مكتبتي",
-files:"ملفاتي",
-mindmap:"الخرائط الذهنية",
-settings:"الإعدادات"
-};
-
-let selectedMode = "summarize";
-let latest = "";
 const $ = id => document.getElementById(id);
-
+let selectedMode = "chat";
+let busy = false;
+const labels = {home:"الرئيسية",library:"المحادثات",study:"أدوات الدراسة",notes:"ملاحظاتي",settings:"الإعدادات"};
+function toast(text){const el=$("toast");el.textContent=text;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300);}
 function setPage(name){
-document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-$("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";
-window.scrollTo({top:0,behavior:"smooth"});
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ $("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
-
-function selectMode(mode){
-selectedMode=mode;
-document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+function setMode(mode){
+ selectedMode=mode;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+ $("prompt").placeholder=mode==="chat"?"اكتب رسالتك هنا...": "اكتب النص الذي تريد "+({summarize:"تلخيصه",explain:"شرحه",points:"استخراج أهم أفكاره",rewrite:"إعادة صياغته",translate:"ترجمته"}[mode]||"معالجته")+"...";
+ $("prompt").focus();
 }
-
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>selectMode(b.dataset.mode)));
-
-document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{
-const mode=b.dataset.tool;
-if(["summarize","explain","points","rewrite","translate","chat"].includes(mode)){
-setPage("assistant");
-selectMode(mode);
-$("assistantSource").focus();
-}else setPage("study");
-}));
-
-document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",e=>{
-e.preventDefault();
-setPage(a.dataset.goto);
-}));
-
-$("source").addEventListener("input",()=>$("count").textContent=$("source").value.length+" / 30000");
-
-function message(id,text,type=""){
-const el=$(id);
-if(!el)return;
-el.textContent=text;
-el.className="notice "+type;
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);setPage("home")}));
+function addMessage(text,kind){
+ const welcome=$("welcome");if(welcome)welcome.remove();
+ const el=document.createElement("div");el.className="msg "+kind;el.textContent=text;
+ $("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;return el;
 }
-
-async function send(text,outputId,noticeId,button){
-if(!text.trim()){
-message(noticeId,"اكتب رسالتك أولاً.","err");
-return;
+function clearChat(){ $("messages").innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">🤖</div><b>مرحباً! أنا لُبّ</b><p>شلون أگدر أساعدك اليوم؟<br>اكتب سؤالك أو اختار أداة من الأدوات أعلاه.</p></div>'; }
+async function sendMessage(){
+ if(busy)return;
+ const text=$("prompt").value.trim();
+ if(!text){toast("اكتب رسالتك أولاً");return;}
+ busy=true;$("send").disabled=true;
+ $("prompt").value="";
+ addMessage(text,"user");
+ const pending=addMessage("لُبّ يفكر...","bot");
+ pending.classList.add("typing");
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text,mode:selectedMode})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||data.success===false)throw new Error(data.error||"تعذّر إكمال الطلب.");
+  const answer=data.result||data.summary||data.text||data.response;
+  if(typeof answer!=="string"||!answer.trim())throw new Error("وصل رد فارغ من الخادم.");
+  pending.classList.remove("typing");pending.textContent=answer.trim();
+ }catch(error){
+  pending.classList.remove("typing");
+  pending.textContent="عذراً، ما كدرت أكمل الطلب. "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");
+ }
+ $("messages").scrollTop=$("messages").scrollHeight;
+ busy=false;$("send").disabled=false;$("prompt").focus();
 }
-
-const old=button.textContent;
-button.disabled=true;
-button.textContent="لُبّ يفكر...";
-$(outputId).textContent="جاري معالجة طلبك...";
-message(noticeId,"لحظات، لُبّ يعمل على طلبك.");
-
-try{
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),60000);
-let res;
-try{
-res=await fetch(API_URL,{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({text:text.trim(),mode:selectedMode}),
-signal:controller.signal
-});
-}finally{clearTimeout(timer);}
-
-const data=await res.json().catch(()=>({}));
-if(!res.ok)throw new Error(data.error||"خطأ في الخادم: "+res.status);
-
-const result=data.result||data.summary||data.text||data.response;
-if(typeof result!=="string"||!result.trim())throw new Error("لم تصل إجابة مفهومة من الخادم.");
-
-latest=result.trim();
-$(outputId).textContent=latest;
-message(noticeId,"اكتملت العملية بنجاح.","ok");
-
-}catch(err){
-$(outputId).textContent="تعذّر الحصول على الإجابة.";
-message(noticeId,err.name==="AbortError"?"انتهت مهلة الطلب. حاول مرة أخرى.":err.message||"تحقق من الاتصال بالخادم.","err");
-}finally{
-button.disabled=false;
-button.textContent=old;
-}
-}
-
-$("process").addEventListener("click",()=>send($("source").value,"output","notice",$("process")));
-$("assistantProcess").addEventListener("click",()=>send($("assistantSource").value,"assistantOutput","assistantNotice",$("assistantProcess")));
-
-$("clear").addEventListener("click",()=>{
-$("source").value="";
-$("count").textContent="0 / 30000";
-$("output").textContent="نتيجتك تظهر هنا";
-message("notice","");
-latest="";
-});
-
-$("copy").addEventListener("click",async()=>{
-if(!latest)return;
-try{
-await navigator.clipboard.writeText(latest);
-message("notice","تم نسخ النتيجة.","ok");
-}catch{
-message("notice","تعذّر النسخ التلقائي.","err");
-}
-});
-
-async function checkServer(){
-$("serverStatus").textContent="جارٍ الفحص...";
-message("serverNotice","جاري فحص الخادم...");
-try{
-const res=await fetch(API_URL,{method:"GET"});
-const data=await res.json();
-if(!res.ok||!data.success)throw new Error("الخادم لم يؤكد جاهزيته.");
-$("serverStatus").textContent="متصل";
-message("serverNotice","الخادم يعمل. هذا لا يؤكد بعد نجاح طلب Gemini.","ok");
-}catch(err){
-$("serverStatus").textContent="تعذّر الفحص";
-message("serverNotice","تعذّر فحص الخادم: "+err.message,"err");
-}
-}
-$("checkServer").addEventListener("click",checkServer);
-
-$("themeBtn").addEventListener("click",()=>{
-const light=document.body.classList.toggle("light");
-document.documentElement.style.colorScheme=light?"light":"dark";
-document.body.style.background=light?"#eef4fc":"radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),#071225";
-document.body.style.color=light?"#10213b":"#edf4ff";
-});
+$("send").addEventListener("click",sendMessage);
+$("prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}});
+$("newChat").addEventListener("click",()=>{clearChat();setMode("chat");setPage("home");$("prompt").focus();});
+$("clearChat").addEventListener("click",()=>{clearChat();toast("تم مسح المحادثة الحالية");});
+$("saveNotes").addEventListener("click",()=>{try{localStorage.setItem("lubb_notes",$("notesText").value);toast("انحفظت الملاحظات على هذا الجهاز");}catch{toast("تعذّر حفظ الملاحظات");}});
+try{$("notesText").value=localStorage.getItem("lubb_notes")||"";}catch{}
 </script>
 </body>
 </html>
