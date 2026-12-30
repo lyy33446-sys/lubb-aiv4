@@ -1,7 +1,10 @@
-LUBB 2.0 assets
-- lubb-logo.png: crystal symbol crop (no text)
-- lubb-robot.png: robot artwork
-- illustrations/robot-welcome.png: welcome hero artwork
-- icons/: six 3D tool illustrations
-Upload this folder structure into the repository root.
-The icons are PNG illustrations; they are not SVG files.
+# LUBB | لُــبّ
+تلخيص أذكى.. معرفة أعمق
+
+## Assets
+- assets/lubb-logo.png — الشعار الرسمي
+- assets/lubb-robot.png — شخصية الروبوت
+- assets/icons/ — أيقونات الموقع
+- assets/illustrations/ — الرسومات التوضيحية
+
+مشروع مساعد دراسي ذكي يدعم العربية والإنجليزية.
