@@ -549,6 +549,7 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
 </main></div>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { dialectInstructions } from "./dialects.js";
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
 const IMAGE_API_URL="https://lubb-image-ai.lyy33446.workers.dev";
@@ -712,15 +713,7 @@ $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme=
 const SETTINGS_KEY="lubb_user_preferences_v1";
 const defaultPreferences={theme:"dark",font:"normal",motion:false,dialect:"iraqi"};
 let preferences={...defaultPreferences};
-const dialectInstructions={
- iraqi:"جاوب باللهجة العراقية الطبيعية مثل كلام العراقيين بالحياة اليومية، مو فصحى متحوّلة ولا كلمات عراقية محشورة. استخدم تعابير عراقية بسلاسة مثل شلون، شنو، هسه، لأن، إذا تحتاج، وخلي الشرح واضح ومفهوم. لا تبالغ بالمفردات المحلية، ولا تخلط اللهجات. إذا الموضوع دراسي، حافظ على المصطلحات العلمية الصحيحة واشرحها بعراقي بسيط.",
- formal:"أجب باللغة العربية الفصحى الواضحة.",
- egyptian:"أجب باللغة العربية باللهجة المصرية الواضحة.",
- saudi:"أجب باللغة العربية باللهجة السعودية الواضحة.",
- lebanese:"أجب باللغة العربية باللهجة اللبنانية الواضحة.",
- palestinian:"أجب باللغة العربية باللهجة الفلسطينية الواضحة.",
- english:"Answer in clear, natural English."
-};
+
 function applyPreferences(){
  document.body.classList.toggle("light",preferences.theme==="light");
  document.body.classList.toggle("large-text",preferences.font==="large");
