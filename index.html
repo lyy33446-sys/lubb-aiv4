@@ -141,50 +141,45 @@ body.light .coming{background:#fff;color:#61748f}
   </section>
 </main></div>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
 const labels={home:"الرئيسية",assistant:"المساعد الذكي",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
 let selectedMode="chat",latest="";
 const $=id=>document.getElementById(id);
-const firebaseConfig={
-  // الصق قيمة apiKey من Firebase > Project settings > Your apps > Config
-  apiKey:"AIzaSyBHKeJ0K1JozrfkNkMqhk1jfP8D9NPkI2g",
-  authDomain:"lubb-ai-e9af3.firebaseapp.com",
-  projectId:"lubb-ai-e9af3",
-  storageBucket:"lubb-ai-e9af3.firebasestorage.app",
-  messagingSenderId:"811415141971",
-  appId:"1:811415141971:web:34edcf3b88c3c391e0d0a6"
-};
-const firebaseApp=initializeApp(firebaseConfig);
-const auth=getAuth(firebaseApp);
-const db=getFirestore(firebaseApp);
+const SUPABASE_URL="https://srjwuobkhnfemgsrejpq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a5AKTIzNw-fM9LiGqpuYHA_qptSPdb2";
+const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,restoringCloud=false;
 function authMessage(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9b9b":"var(--muted)";}}
-function firebaseErrorMessage(error,action){
- const code=error?.code||"unknown";
+function supabaseErrorMessage(error,action){
+ const message=error?.message||"خطأ غير معروف";
  const friendly={
-  "auth/email-already-in-use":"هذا البريد مسجّل مسبقاً.",
-  "auth/invalid-email":"صيغة البريد الإلكتروني غير صحيحة.",
-  "auth/weak-password":"كلمة المرور ضعيفة؛ استخدم 6 أحرف أو أكثر.",
-  "auth/operation-not-allowed":"تسجيل البريد وكلمة المرور غير مفعّل في Firebase Authentication.",
-  "auth/network-request-failed":"تعذّر الاتصال. تحقق من الإنترنت وحاول مرة ثانية.",
-  "auth/invalid-api-key":"مفتاح Firebase API غير صحيح؛ راجع إعدادات تطبيق الويب.",
-  "auth/too-many-requests":"محاولات كثيرة. انتظر قليلاً ثم حاول مرة ثانية.",
-  "auth/user-not-found":"ماكو حساب بهذا البريد.",
-  "auth/wrong-password":"كلمة المرور غير صحيحة.",
-  "auth/invalid-credential":"البريد أو كلمة المرور غير صحيحة.",
-  "auth/unauthorized-domain":"نطاق الموقع غير مسموح في Authorized domains داخل Firebase.",
-  "permission-denied":"تم تسجيل الحساب، لكن صلاحيات Firestore تمنع الوصول للبيانات.",
-  "unavailable":"خدمة Firebase غير متاحة حالياً؛ حاول لاحقاً."
+  "Invalid login credentials":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "User already registered":"هذا البريد مسجّل مسبقاً.",
+  "Password should be at least 6 characters":"كلمة المرور لازم تكون 6 أحرف على الأقل.",
+  "Email not confirmed":"أكد بريدك الإلكتروني من الرسالة التي وصلتك أولاً.",
+  "Invalid email":"صيغة البريد الإلكتروني غير صحيحة."
  };
- const message=friendly[code]||error?.message||"خطأ غير معروف";
- return `تعذّر ${action}. ${message} (رمز الخطأ: ${code})`;
+ return `تعذّر ${action}. ${friendly[message]||message}`;
 }
-async function saveCloudMessage(text,role,mode){if(!currentUser)return;try{await addDoc(collection(db,"users",currentUser.uid,"messages"),{text,role,mode:mode||"chat",createdAt:serverTimestamp()});}catch(e){authMessage("تعذّر حفظ المحادثة. تأكد من إنشاء Firestore وتطبيق قواعد الأمان.",true);}}
-async function restoreCloudData(user){restoringCloud=true;try{const pref=await getDoc(doc(db,"users",user.uid,"settings","preferences"));if(pref.exists()){preferences={...defaultPreferences,...pref.data()};applyPreferences();}const q=query(collection(db,"users",user.uid,"messages"),orderBy("createdAt","asc"),limit(100));const snap=await getDocs(q);if(snap.size){$("chatMessages").innerHTML="";snap.forEach(item=>{const m=item.data();if(typeof m.text==="string"&&["user","bot"].includes(m.role))addBubble(m.text,m.role);});}}catch(e){authMessage("تم تسجيل الدخول، لكن مزامنة البيانات تحتاج إعداد Firestore وقواعد الأمان.",true);}finally{restoringCloud=false;}}
+async function saveCloudMessage(text,role,mode){
+ if(!currentUser)return;
+ const {error}=await supabase.from("chat_messages").insert({user_id:currentUser.id,text,role,mode:mode||"chat"});
+ if(error)authMessage("تم تسجيل الدخول، لكن تعذّر حفظ المحادثة. تأكد من إعداد جداول Supabase.",true);
+}
+async function restoreCloudData(user){
+ restoringCloud=true;
+ try{
+  const pref=await supabase.from("user_settings").select("preferences").eq("user_id",user.id).maybeSingle();
+  if(pref.error)throw pref.error;
+  if(pref.data?.preferences){preferences={...defaultPreferences,...pref.data.preferences};applyPreferences();}
+  const result=await supabase.from("chat_messages").select("text,role,mode,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(100);
+  if(result.error)throw result.error;
+  if(result.data?.length){$("chatMessages").innerHTML="";result.data.forEach(m=>{if(typeof m.text==="string"&&["user","bot"].includes(m.role))addBubble(m.text,m.role);});}
+ }catch(e){console.error("LUBB Supabase restore error:",e);authMessage("تم تسجيل الدخول، لكن مزامنة البيانات تحتاج إنشاء جداول Supabase. راجع خطوات الإعداد.",true);}
+ finally{restoringCloud=false;}
+}
 
 function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
@@ -241,7 +236,7 @@ function applyPreferences(){
 }
 function savePreferences(){
  try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(preferences));}catch(e){}
- if(currentUser&&!restoringCloud){setDoc(doc(db,"users",currentUser.uid,"settings","preferences"),preferences,{merge:true}).catch(()=>authMessage("تعذّر مزامنة الإعدادات. راجع إعداد Firestore.",true));}
+ if(currentUser&&!restoringCloud){supabase.from("user_settings").upsert({user_id:currentUser.id,preferences},{onConflict:"user_id"}).then(({error})=>{if(error)authMessage("تعذّر مزامنة الإعدادات. تأكد من إعداد جداول Supabase.",true);});}
  applyPreferences();
  const notice=$("settingsNotice");if(notice)notice.textContent="✓ تم حفظ تفضيلاتك على هذا الجهاز.";
 }
@@ -256,32 +251,29 @@ $("resetSettings").addEventListener("click",()=>{preferences={...defaultPreferen
 $("signInBtn").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password)return authMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);
- try{await signInWithEmailAndPassword(auth,email,password);}
- catch(e){console.error("LUBB sign-in error:",e);authMessage(firebaseErrorMessage(e,"تسجيل الدخول"),true);}
+ try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;}
+ catch(e){console.error("LUBB Supabase sign-in error:",e);authMessage(supabaseErrorMessage(e,"تسجيل الدخول"),true);}
 });
 $("signUpBtn").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim(),password=$("authPassword").value;
  if(!email||!password)return authMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);
  if(password.length<6)return authMessage("كلمة المرور لازم تكون 6 أحرف على الأقل.",true);
  try{
-  const credential=await createUserWithEmailAndPassword(auth,email,password);
-  authMessage("تم إنشاء حسابك بنجاح!");
-  try{
-   await setDoc(doc(db,"users",credential.user.uid,"settings","preferences"),preferences,{merge:true});
-  }catch(syncError){
-   console.error("LUBB initial preferences sync error:",syncError);
-   authMessage("تم إنشاء الحساب وتسجيل الدخول، لكن مزامنة الإعدادات تحتاج مراجعة قواعد Firestore.",true);
-  }
- }catch(e){console.error("LUBB sign-up error:",e);authMessage(firebaseErrorMessage(e,"إنشاء الحساب"),true);}
+  const {data,error}=await supabase.auth.signUp({email,password});
+  if(error)throw error;
+  if(data.session)authMessage("تم إنشاء حسابك وتسجيل الدخول بنجاح.");
+  else authMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.");
+ }catch(e){console.error("LUBB Supabase sign-up error:",e);authMessage(supabaseErrorMessage(e,"إنشاء الحساب"),true);}
 });
 $("resetPassBtn").addEventListener("click",async()=>{
  const email=$("authEmail").value.trim();
  if(!email)return authMessage("اكتب بريدك الإلكتروني أولاً حتى نرسل رابط الاستعادة.",true);
- try{await sendPasswordResetEmail(auth,email);authMessage("إذا كان البريد مسجلاً، ستصلك رسالة لإعادة تعيين كلمة المرور.");}
- catch(e){console.error("LUBB password reset error:",e);authMessage(firebaseErrorMessage(e,"إرسال رسالة الاستعادة"),true);}
+ try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error)throw error;authMessage("إذا كان البريد مسجلاً، ستصلك رسالة لإعادة تعيين كلمة المرور.");}
+ catch(e){console.error("LUBB Supabase password reset error:",e);authMessage(supabaseErrorMessage(e,"إرسال رسالة الاستعادة"),true);}
 });
-$("signOutBtn").addEventListener("click",()=>signOut(auth).catch(e=>{console.error("LUBB sign-out error:",e);authMessage(firebaseErrorMessage(e,"تسجيل الخروج"),true);}));
-onAuthStateChanged(auth,async user=>{
+$("signOutBtn").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){console.error("LUBB Supabase sign-out error:",error);authMessage(supabaseErrorMessage(error,"تسجيل الخروج"),true);}});
+supabase.auth.onAuthStateChange(async(_event,session)=>{
+ const user=session?.user||null;
  currentUser=user;
  $("signInBtn").hidden=!!user;$("signUpBtn").hidden=!!user;$("resetPassBtn").hidden=!!user;
  $("authEmail").hidden=!!user;$("authPassword").hidden=!!user;$("signOutBtn").hidden=!user;
@@ -290,7 +282,8 @@ onAuthStateChanged(auth,async user=>{
   await restoreCloudData(user);
   if($("authStatus").textContent.includes("جارٍ"))authMessage("تم تسجيل الدخول. بياناتك محفوظة ضمن حسابك.");
  }else{authMessage("سجّل الدخول حتى تتمكن من مزامنة محادثاتك وإعداداتك.");}
-},error=>{console.error("LUBB auth state error:",error);authMessage(firebaseErrorMessage(error,"التحقق من حالة الحساب"),true);});
+});
+
 
 </script>
 </body></html>
