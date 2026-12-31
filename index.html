@@ -432,6 +432,13 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
  #page-assistant.active{display:block!important;min-height:0!important}
  #page-assistant.active .chat-wrap{height:calc(100dvh - 235px)!important;height:calc(100vh - 235px)!important;min-height:460px!important;max-height:none!important}
 }
+
+/* LUBB image generation */
+.image-studio{margin:22px auto 0;max-width:980px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--panel,rgba(12,27,49,.82));box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.image-studio h3{margin:0 0 7px;font-size:19px}.image-studio p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.8}
+.image-studio textarea{display:block;width:100%;min-height:88px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:var(--field,#07152a);color:var(--txt);padding:13px;line-height:1.8;font:inherit;outline:none}
+.image-studio .image-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.image-studio button{border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(135deg,#368cff,#745cf5);color:white;font:inherit;font-weight:700;cursor:pointer}.image-studio button:disabled{opacity:.55;cursor:wait}.image-studio .image-status{font-size:12px;color:var(--muted)}
+.image-result{display:none;margin-top:16px}.image-result img{display:block;max-width:100%;max-height:560px;border-radius:15px;border:1px solid var(--line);margin:auto}.image-result a{display:inline-block;margin-top:10px;color:var(--accent,#73aaff);font-size:13px}
 </style>
 </head>
 <body>
@@ -500,6 +507,13 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
 </div></div>
       <div class="chat-compose"><div class="compose-tools"><span class="tools-label">جرّب وضعاً:</span><button class="active" data-chatmode="chat">محادثة</button><button data-chatmode="summarize">تلخيص</button><button data-chatmode="explain">شرح</button><button data-chatmode="translate">ترجمة</button><button data-chatmode="points">استخراج الأفكار</button></div><div class="compose-row"><textarea id="chatInput" rows="1" placeholder="اكتب رسالتك إلى لُبّ..."></textarea><button class="send-btn" id="chatSend" aria-label="إرسال">➤</button></div><div class="chat-hint">قد يخطئ الذكاء الاصطناعي أحياناً؛ راجع المعلومات المهمة.</div><div class="notice" id="chatNotice"></div></div>
     </div>
+    <div class="image-studio" aria-label="مولّد الصور">
+      <h3>🎨 مولّد الصور الذكي</h3>
+      <p>اكتب وصف الصورة التي تريدها، وسيقوم لُبّ بإنشائها باستخدام FLUX.1 Schnell.</p>
+      <textarea id="imagePrompt" maxlength="2048" placeholder="مثال: مدينة مستقبلية هادئة عند الغروب، أضواء زرقاء وبنفسجية، أسلوب فني سينمائي..."></textarea>
+      <div class="image-actions"><button type="button" id="generateImageBtn">✦ أنشئ الصورة</button><span class="image-status" id="imageStatus" aria-live="polite">اكتب وصفاً واضحاً للصورة.</span></div>
+      <div class="image-result" id="imageResult"><img id="generatedImage" alt="الصورة التي أنشأها لُبّ"><a id="downloadGeneratedImage" download="lubb-image.jpg">تنزيل الصورة</a></div>
+    </div>
   </section>
   <section class="page" id="page-study"><div class="hero"><div class="eyebrow">LEARNING STUDIO</div><h1>أدوات <span>الدراسة</span></h1><p>حوّل الدروس إلى أنشطة تساعدك على الفهم والمراجعة.</p></div><div class="quick-grid"><button class="tool-card" data-tool="quiz"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span><b>اختبارات ذكية</b><small>إنشاء أسئلة من محتوى الدرس.</small></button><button class="tool-card" data-tool="flashcards"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>بطاقات المراجعة</b><small>سؤال وجواب لتثبيت المعلومات.</small></button><button class="tool-card" data-tool="solve"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l8 8-8 8h12"/></svg></span><b>شرح المسائل</b><small>شرح خطوات الحل بوضوح.</small></button><button class="tool-card" data-tool="mindmap"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M6 8v8m12-8v8M8 18h8"/></svg></span><b>خريطة ذهنية</b><small>تنظيم الأفكار والعلاقات.</small></button></div><div class="section-head"><div><h2>مساحة الدراسة</h2><p>الأدوات الإضافية قيد التجهيز</p></div></div><div class="coming">✦<strong>مساحة الدراسة قيد التطوير</strong>يمكنك حالياً استخدام المحادثة لطلب أسئلة مراجعة أو بطاقات من أي درس.</div></section>
   <section class="page" id="page-library"><div class="hero"><div class="eyebrow">YOUR KNOWLEDGE</div><h1>مكتبتي <span>الشخصية</span></h1><p>مكان واحد لتنظيم الملخصات والملاحظات التي تريد الرجوع إليها.</p></div><div class="coming">▣<strong>مكتبتك قيد التجهيز</strong>سيُضاف حفظ النتائج ومزامنتها في تحديث لاحق.</div></section>
@@ -530,6 +544,7 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
+const IMAGE_API_URL="https://lubb-image-ai.lyy33446.workers.dev";
 const labels={home:"الرئيسية",assistant:"المساعد الذكي",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
 let selectedMode="chat",latest="";
 const $=id=>document.getElementById(id);
@@ -596,6 +611,24 @@ $("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chat
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
 $("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value;if(!v.trim())return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage("assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}));
+
+// Image generation uses its own Cloudflare Worker; the existing chat connection remains unchanged.
+const imageButton=$("generateImageBtn");
+imageButton.addEventListener("click",async()=>{
+ const prompt=$("imagePrompt").value.trim();
+ const status=$("imageStatus"),resultBox=$("imageResult"),preview=$("generatedImage"),download=$("downloadGeneratedImage");
+ if(!prompt){status.textContent="اكتب وصف الصورة أولاً.";return;}
+ imageButton.disabled=true;imageButton.textContent="جارٍ إنشاء الصورة...";status.textContent="قد يستغرق إنشاء الصورة بضع لحظات.";resultBox.style.display="none";
+ try{
+  const response=await fetch(IMAGE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الصورة (HTTP "+response.status+").");
+  if(!data.success||typeof data.image!=="string"||!data.image.startsWith("data:image/"))throw new Error(data.error||"وصلت استجابة غير متوقعة من خادم الصور.");
+  preview.src=data.image;download.href=data.image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";
+ }catch(error){status.textContent="تعذّر إنشاء الصورة: "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");}
+ finally{imageButton.disabled=false;imageButton.textContent="✦ أنشئ الصورة";}
+});
+
 $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme==="light"?"dark":"light";savePreferences();});
 
 // User preferences: stored locally; no API secrets are stored here.
