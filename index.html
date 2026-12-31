@@ -57,6 +57,60 @@ body.light .setting-select{background:#f4f8fd;color:#172b45}
 body.light .coming{background:#fff;color:#61748f}
 @media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-panel:last-child{grid-column:auto}.setting-select{min-width:125px}}
 
+
+/* LUBB Studio refresh — responsive desktop + mobile */
+:root{--bg:#080b18;--side:#0b1021;--panel:#11182d;--panel2:#171f3a;--line:rgba(177,190,255,.15);--txt:#f5f6ff;--muted:#a2abc8;--blue:#9c8cff;--cyan:#68e1d2;--purple:#b49aff;--green:#83e7bf;--shadow:0 22px 70px rgba(0,0,0,.32)}
+body{background:radial-gradient(ellipse at 78% -12%,rgba(115,91,221,.24),transparent 38%),radial-gradient(ellipse at 2% 55%,rgba(48,185,177,.10),transparent 30%),var(--bg);letter-spacing:.05px}
+.app{grid-template-columns:258px minmax(0,1fr);max-width:1920px;margin:0 auto}
+.sidebar{background:linear-gradient(180deg,rgba(16,20,42,.97),rgba(9,14,29,.98));border-left:1px solid rgba(177,190,255,.13);padding:20px 15px;backdrop-filter:blur(18px)}
+.brand{min-height:82px;justify-content:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.brand-art{width:132px;height:78px;filter:drop-shadow(0 0 18px rgba(137,116,255,.32))}
+.nav-label{color:#858eb4;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.nav button{border-radius:13px;padding:12px 13px;color:#b8bfd9;transition:background .2s,border-color .2s,transform .2s}
+.nav button:hover{transform:translateX(-2px);background:rgba(148,131,255,.10);border-color:rgba(148,131,255,.18)}
+.nav button.active{background:linear-gradient(100deg,rgba(143,120,255,.22),rgba(74,207,194,.09));border-color:rgba(165,145,255,.32);color:#fff;box-shadow:inset -3px 0 0 #a99aff}
+.ico{color:#a99aff}
+main{padding:25px clamp(16px,3.2vw,54px) 52px;max-width:1580px}
+.topbar{margin-bottom:23px}.crumb{font-size:12px;color:#aab2d1}
+.icon-btn{border-radius:14px;background:rgba(255,255,255,.045);transition:.2s}.icon-btn:hover{border-color:#a99aff;color:#fff}
+.hero{border:1px solid rgba(174,158,255,.23);border-radius:27px;background:radial-gradient(circle at 12% 15%,rgba(99,224,207,.15),transparent 28%),linear-gradient(120deg,#191b3a 0%,#172342 55%,#12343e 100%);box-shadow:0 24px 70px rgba(0,0,0,.24);padding:clamp(24px,4vw,46px)}
+.hero:after{color:rgba(206,199,255,.045);font-size:300px}.eyebrow{color:#83e8dc;font-weight:850;letter-spacing:1.7px}.hero h1 span{background:linear-gradient(90deg,#c2b4ff,#72e8d8);-webkit-background-clip:text;background-clip:text}
+.hero-chip{border-color:rgba(111,226,211,.28);background:rgba(111,226,211,.08);color:#a8f5e9}
+.hero-robot{filter:drop-shadow(0 0 28px rgba(125,112,255,.4))}
+.section-head{margin-top:30px}.section-head h2{font-size:18px;letter-spacing:-.3px}
+.quick-grid{gap:13px}.tool-card{border-color:rgba(178,190,255,.14);background:linear-gradient(145deg,rgba(24,32,61,.96),rgba(14,22,43,.98));border-radius:19px;min-height:138px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tool-card:hover{transform:translateY(-4px);border-color:rgba(164,146,255,.55);background:linear-gradient(145deg,#24264b,#132c3d);box-shadow:0 16px 34px rgba(0,0,0,.24)}
+.tool-icon{background:linear-gradient(135deg,rgba(165,145,255,.2),rgba(104,225,210,.12));color:#c0b4ff;border:1px solid rgba(180,164,255,.16);width:42px;height:42px;border-radius:14px}
+.panel,.chat-wrap{border-color:rgba(177,190,255,.16);background:linear-gradient(155deg,rgba(20,29,54,.98),rgba(10,17,34,.98));border-radius:22px;box-shadow:0 18px 48px rgba(0,0,0,.18)}
+.panel-head,.chat-head{border-color:var(--line)}.editor textarea,.compose-row textarea{background:rgba(7,12,27,.82);border-color:rgba(177,190,255,.18);border-radius:15px}.editor textarea:focus,.compose-row textarea:focus{border-color:rgba(164,146,255,.75);box-shadow:0 0 0 4px rgba(164,146,255,.10)}
+.primary,.send-btn{background:linear-gradient(105deg,#b3a2ff,#6ce1d2);color:#11152b;box-shadow:0 8px 22px rgba(126,113,255,.18);transition:transform .2s,filter .2s}.primary:hover,.send-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ghost,.mode,.compose-tools button{border-color:rgba(177,190,255,.16);background:rgba(255,255,255,.045);border-radius:11px}.mode.active{background:rgba(165,145,255,.17);color:#e6e0ff;border-color:rgba(165,145,255,.5)}
+.chat-wrap{min-height:min(720px,calc(100vh - 150px))}.chat-messages{min-height:430px}.chat-head img,.welcome img{filter:drop-shadow(0 0 25px rgba(125,112,255,.35))}.welcome h2{letter-spacing:-.5px}.bubble{font-size:13px;border-radius:18px}.bubble.user{background:linear-gradient(120deg,rgba(92,90,171,.38),rgba(38,111,123,.25));border-color:rgba(165,145,255,.22)}.bubble.bot{background:rgba(255,255,255,.045);border-color:rgba(177,190,255,.13)}
+.chat-compose{background:rgba(7,12,27,.78);border-color:var(--line)}.send-btn{border-radius:15px}
+.feature{border-color:rgba(177,190,255,.14);background:linear-gradient(145deg,#171f3a,#10182e);border-radius:18px}.coming{border-color:rgba(177,190,255,.25);background:rgba(255,255,255,.025);border-radius:20px}
+#accountPanel{border-radius:18px!important;background:linear-gradient(120deg,rgba(26,34,63,.95),rgba(14,29,42,.95))!important;border-color:rgba(177,190,255,.17)!important}
+#authEmail,#authPassword{background:rgba(7,12,27,.82)!important;border-color:rgba(177,190,255,.18)!important;border-radius:12px!important}
+.profile{background:rgba(255,255,255,.04);border-color:rgba(177,190,255,.15);border-radius:16px}.avatar{background:linear-gradient(135deg,#8875ed,#3d9f9a);color:white}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #9e91ff;outline-offset:2px}
+@media(min-width:1400px){.app{grid-template-columns:278px minmax(0,1fr)}.sidebar{padding:24px 17px}main{padding-top:30px}.quick-grid{gap:16px}}
+@media(max-width:760px){
+ .app{display:block;max-width:100%}
+ .sidebar{position:sticky;top:0;height:auto;padding:8px 12px 9px;gap:7px;z-index:20;background:rgba(10,15,32,.94);backdrop-filter:blur(18px);border-left:0;border-bottom:1px solid rgba(177,190,255,.18);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+ .brand{min-height:44px;height:44px;justify-content:flex-start;border:0;padding:0 4px 3px}.brand-art{width:84px;height:45px;object-position:right center}
+ .sidebar>div:nth-of-type(2){width:100%}.sidebar>div:nth-of-type(3){display:none}
+ .nav{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:1px 0 3px}.nav::-webkit-scrollbar{display:none}
+ .nav button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:11px;border-radius:11px}.nav .ico{font-size:14px}
+ main{padding:13px 12px calc(28px + env(safe-area-inset-bottom));}
+ .topbar{margin-bottom:13px}.crumb{font-size:11px}
+ .hero{padding:19px 17px;border-radius:21px;margin-bottom:15px}.hero:after{font-size:130px;top:-18px;left:2%}.hero-inner{gap:4px}.hero-copy{min-width:0}.hero h1{font-size:26px}.hero p{font-size:12px;line-height:1.85}.hero-robot{width:78px;height:100px;flex:0 0 78px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool-card{min-height:119px;padding:13px;border-radius:16px}.tool-card b{font-size:12px}.tool-card small{font-size:10px}.tool-icon{width:36px;height:36px;margin-bottom:9px}
+ .workbench,.feature-grid{grid-template-columns:1fr}.panel,.chat-wrap{border-radius:18px}.chat-wrap{min-height:calc(100dvh - 190px);min-height:calc(100vh - 190px)}.chat-messages{padding:14px;min-height:300px}.bubble{max-width:94%;font-size:12px;padding:11px 13px}.welcome img{width:96px;height:96px}.welcome h2{font-size:22px}
+ .chat-compose{padding:10px}.compose-tools{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:3px}.compose-tools::-webkit-scrollbar{display:none}.compose-tools button{flex:0 0 auto}.compose-row{gap:7px}.compose-row textarea{min-height:46px;padding:11px;font-size:13px}.send-btn{height:46px;width:46px;flex:0 0 46px}
+ #accountPanel{padding:12px!important}.section-head{margin:22px 0 11px}.section-head h2{font-size:16px}
+}
+@media(max-width:390px){.brand-art{width:72px}.hero-robot{width:65px;flex-basis:65px}.hero h1{font-size:23px}.nav button{padding:7px 9px}.quick-grid{gap:7px}.tool-card{padding:11px;min-height:112px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
