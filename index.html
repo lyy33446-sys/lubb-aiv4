@@ -1,398 +1,317 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<meta name="color-scheme" content="dark">
-<link rel="icon" type="image/webp" href="assets/images/lubb-brand.webp">
-<meta name="description" content="لُبّ — مساعدك الذكي للتعلّم والفهم">
-<title>لُبّ | LUBB — تجربة معرفة أذكى</title>
+<meta name="theme-color" content="#071521">
+<meta name="description" content="لُبّ — تلخيص أذكى، معرفة أعمق. مساعدك الذكي للتعلم والكتابة والتحليل.">
+<title>LUBB | لُــبّ — تلخيص أذكى.. معرفة أعمق</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <style>
-:root{color-scheme:dark;--bg:#071225;--side:#091831;--panel:#0d1e3a;--panel2:#102748;--line:rgba(159,190,235,.14);--txt:#edf5ff;--muted:#91a5c5;--blue:#78baff;--cyan:#65e2e7;--purple:#a99bff;--green:#72dfb1;--shadow:0 18px 55px #02091666}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#174b7a55,transparent 42%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:270px minmax(0,1fr)}
-.sidebar{background:linear-gradient(180deg,#0a1b36,#08152b);border-left:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;z-index:5}
-.brand{display:flex;align-items:center;gap:8px;padding:0 2px;min-height:76px}.brand-art{width:116px;height:72px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 13px #49bfff55)}.brand-copy{display:none}.brand-copy strong{font-size:18px}.brand-copy small{display:block;color:var(--muted);font-size:10px}
-.nav-label{font-size:10px;color:#7288aa;padding:0 12px;margin-bottom:7px;letter-spacing:1px}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#a9bad4;text-align:right;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:11px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#183b68aa,#15315766);border-color:#6ca9ef33;color:#f2f7ff}.ico{width:21px;text-align:center;font-size:16px;color:#8dbfff}.side-bottom{margin-top:auto}.profile{border:1px solid var(--line);background:#ffffff08;border-radius:15px;padding:11px;display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:12px;background:#203e69;display:grid;place-items:center;color:#a9d2ff;font-weight:900}.profile b{font-size:12px}.profile small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
-main{min-width:0;padding:22px clamp(14px,3vw,40px) 42px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:8px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:#dceaff}.mobile-menu{display:none}
-.hero{position:relative;overflow:hidden;border:1px solid #7bb9ff24;border-radius:24px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#122d53 0%,#102648 52%,#123c54 100%);box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"ل";position:absolute;left:5%;top:-50px;font-size:250px;font-weight:950;color:#d6f3ff08;pointer-events:none}.hero-inner{position:relative;z-index:1;display:flex;align-items:center;gap:20px}.hero-copy{flex:1}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1.3px}.hero h1{font-size:clamp(27px,4vw,40px);margin:10px 0 9px;line-height:1.25}.hero h1 span{background:linear-gradient(90deg,#8fc6ff,#7af0e9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#b3c5df;font-size:13px;line-height:1.9;margin:0;max-width:650px}.hero-chip{display:inline-flex;margin-top:15px;border:1px solid #8edbdf44;background:#70dfe411;color:#a8f3ee;border-radius:99px;padding:7px 11px;font-size:10px}.hero-robot{width:145px;height:160px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 22px #36baff66);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px)}}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:17px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.section-head a{color:#8dc1ff;font-size:11px;text-decoration:none}
-.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.tool-card{border:1px solid var(--line);background:linear-gradient(145deg,#102442,#0c1b34);border-radius:17px;padding:16px;min-height:128px;text-align:right;color:var(--txt);transition:.2s;position:relative;overflow:hidden}.tool-card:hover{transform:translateY(-3px);border-color:#79b8ff66;background:#122b4c}.tool-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#69aaff19;color:#9bcaff;font-size:19px;margin-bottom:12px}.tool-card b{font-size:13px;display:block}.tool-card small{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:5px}
-.workbench{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}.panel{border:1px solid var(--line);background:linear-gradient(155deg,#102342,#0b1a32);border-radius:19px;overflow:hidden;box-shadow:var(--shadow)}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-head b{font-size:13px}.panel-head small{color:var(--muted);font-size:10px}.editor{padding:15px}.mode-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.mode{padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:#ffffff06;color:#aebfd8;font-size:10px}.mode.active{background:#579df32b;color:#dcecff;border-color:#6db0ff77}.editor textarea{width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#07152a;color:var(--txt);padding:14px;line-height:1.9;outline:none;font-size:12px}.editor textarea:focus{border-color:#6baeff99;box-shadow:0 0 0 3px #6baeff12}.editor textarea::placeholder{color:#667d9f}.editor-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:9px 2px 13px}.btn-row{display:flex;gap:8px}.primary,.ghost{border:0;border-radius:11px;padding:11px 15px;font-size:11px;font-weight:800}.primary{background:linear-gradient(100deg,#8bc4ff,#65e0e5);color:#07172d;flex:1}.ghost{border:1px solid var(--line);background:#ffffff08;color:#d2e2f8}.primary:disabled{opacity:.55;cursor:not-allowed}.output{padding:17px;min-height:260px;color:#d7e5f8;font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}.empty{min-height:220px;display:grid;place-content:center;text-align:center;color:#7e93b5;gap:10px}.empty i{font-style:normal;font-size:30px;color:#79baff}.notice{font-size:10px;color:var(--muted);line-height:1.8;margin:11px 2px 0;min-height:18px}.notice.err{color:#ff9b9b}.notice.ok{color:#82e4bd}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.feature{padding:16px;border:1px solid var(--line);border-radius:15px;background:#0c1c35}.feature b{font-size:12px}.feature p{font-size:10px;color:var(--muted);line-height:1.8;margin:7px 0 0}.page{display:none}.page.active{display:block}.coming{border:1px dashed #789bc544;border-radius:18px;padding:28px;text-align:center;color:var(--muted);background:#ffffff05}.coming strong{display:block;color:#dceaff;margin:8px}
-.chat-wrap{border:1px solid var(--line);background:linear-gradient(155deg,#0e203c,#09182e);border-radius:22px;overflow:hidden;min-height:600px;display:flex;flex-direction:column}.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.chat-head img{width:46px;height:46px;object-fit:contain;mix-blend-mode:screen}.chat-head b{font-size:13px}.chat-head small{display:block;color:var(--green);font-size:10px;margin-top:3px}.chat-messages{padding:22px;display:flex;flex-direction:column;gap:16px;flex:1;min-height:390px}.welcome{margin:auto;text-align:center;max-width:460px}.welcome img{width:126px;height:126px;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 24px #39bfff66)}.welcome h2{font-size:25px;margin:4px 0 7px}.welcome p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}.bubble{max-width:min(82%,720px);padding:13px 15px;border-radius:16px;font-size:12px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.user{align-self:flex-start;background:#1b3d67;border:1px solid #76baff35;border-bottom-right-radius:5px}.bubble.bot{align-self:flex-end;background:#102744;border:1px solid var(--line);border-bottom-left-radius:5px}.chat-compose{padding:14px;border-top:1px solid var(--line);background:#07152a}.compose-tools{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap}.compose-tools button{border:1px solid var(--line);background:#ffffff07;color:#b9cbe4;border-radius:9px;padding:6px 10px;font-size:10px}.compose-row{display:flex;gap:9px;align-items:end}.compose-row textarea{flex:1;min-height:48px;max-height:150px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#0c1d35;color:var(--txt);padding:12px;outline:none;font-size:12px}.send-btn{height:47px;width:48px;border:0;border-radius:13px;background:linear-gradient(135deg,#8bc4ff,#65e0e5);color:#07172d;font-size:19px}.chat-hint{text-align:center;color:#7187a8;font-size:9px;margin-top:8px}
-@media(max-width:1050px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.app{display:block}.sidebar{height:auto;position:relative;padding:9px 12px;border-left:0;border-bottom:1px solid var(--line);gap:8px}.brand{min-height:52px}.brand-art{width:95px;height:52px}.nav-label,.side-bottom{display:none}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:11px}.nav .ico{font-size:14px;width:auto}.topbar{margin-bottom:14px}main{padding:14px 11px 28px}.hero{border-radius:18px;margin-bottom:16px}.hero:after{font-size:150px;top:-20px}.hero-robot{width:90px;height:110px}.hero-inner{gap:5px}.hero h1{font-size:27px}.quick-grid{gap:8px}.tool-card{padding:12px;min-height:116px}.workbench{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}.output{min-height:190px}.section-head{margin-top:20px}.chat-wrap{min-height:calc(100vh - 210px)}.chat-messages{padding:14px;min-height:340px}.bubble{max-width:92%}.chat-compose{padding:10px}.welcome img{width:100px;height:100px}}
-@media(max-width:390px){.hero-robot{width:72px}.brand-art{width:82px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* LUBB settings upgrade */
-.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
-.settings-panel:last-child{grid-column:1/-1}
-.settings-body{padding:7px 17px 16px}
-.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.setting-row:last-of-type{border-bottom:0}
-.setting-row span:first-child{min-width:0}
-.setting-row b{display:block;font-size:12px;color:var(--txt)}
-.setting-row small{display:block;font-size:10px;color:var(--muted);margin-top:5px;line-height:1.7}
-.setting-select{min-width:145px;max-width:48%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#0a1930;color:var(--txt);font-size:11px;outline:none}
-.setting-select:focus{border-color:#78baff}
-.setting-check{width:19px;height:19px;accent-color:#70c9e8;cursor:pointer;flex:none}
-.setting-note{font-size:10px;color:var(--muted);line-height:1.9;padding:12px 2px}
-.connection-pill{white-space:nowrap;border:1px solid #72dfb144;background:#72dfb111;color:#8ce8c3;border-radius:99px;padding:7px 10px;font-size:10px}
-.connection-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#72dfb1;margin-left:5px}
-.settings-reset{margin-top:7px}
-body.large-text .hero p,body.large-text .tool-card small,body.large-text .feature p,body.large-text .bubble,body.large-text .output,body.large-text .editor textarea,body.large-text .setting-row small{font-size:calc(1em + 2px)!important}
-body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-body.light{--bg:#edf4fc;--side:#e5eef9;--panel:#fff;--panel2:#f3f7fd;--line:rgba(43,78,120,.16);--txt:#14243b;--muted:#61748f;--shadow:0 14px 35px #233d5c18;background:linear-gradient(145deg,#f4f8ff,#eaf2fc);color:var(--txt)}
-body.light .sidebar{background:linear-gradient(180deg,#f7faff,#e8f1fc)}
-body.light .nav button{color:#526783}
-body.light .nav button:hover,body.light .nav button.active{background:#dceaff;border-color:#a9c9ee;color:#17365c}
-body.light .panel,body.light .feature,body.light .tool-card,body.light .chat-wrap{background:#fff;color:var(--txt)}
-body.light .hero{background:linear-gradient(115deg,#dcecff,#e5f2ff 55%,#d9f4f2)}
-body.light .hero p{color:#526783}
-body.light .editor textarea,body.light .chat-compose{background:#f5f8fd;color:#172b45}
-body.light .compose-row textarea{background:#fff;color:#172b45}
-body.light .bubble.bot{background:#edf4fc;color:#172b45}
-body.light .bubble.user{background:#dcecff;color:#17365c}
-body.light .setting-select{background:#f4f8fd;color:#172b45}
-body.light .coming{background:#fff;color:#61748f}
-@media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-panel:last-child{grid-column:auto}.setting-select{min-width:125px}}
-
-
-/* LUBB Studio refresh — responsive desktop + mobile */
-:root{--bg:#080b18;--side:#0b1021;--panel:#11182d;--panel2:#171f3a;--line:rgba(177,190,255,.15);--txt:#f5f6ff;--muted:#a2abc8;--blue:#9c8cff;--cyan:#68e1d2;--purple:#b49aff;--green:#83e7bf;--shadow:0 22px 70px rgba(0,0,0,.32)}
-body{background:radial-gradient(ellipse at 78% -12%,rgba(115,91,221,.24),transparent 38%),radial-gradient(ellipse at 2% 55%,rgba(48,185,177,.10),transparent 30%),var(--bg);letter-spacing:.05px}
-.app{grid-template-columns:258px minmax(0,1fr);max-width:1920px;margin:0 auto}
-.sidebar{background:linear-gradient(180deg,rgba(16,20,42,.97),rgba(9,14,29,.98));border-left:1px solid rgba(177,190,255,.13);padding:20px 15px;backdrop-filter:blur(18px)}
-.brand{min-height:82px;justify-content:center;border-bottom:1px solid var(--line);padding-bottom:12px}
-.brand-art{width:132px;height:78px;filter:drop-shadow(0 0 18px rgba(137,116,255,.32))}
-.nav-label{color:#858eb4;font-size:10px;font-weight:800;letter-spacing:1.5px}
-.nav button{border-radius:13px;padding:12px 13px;color:#b8bfd9;transition:background .2s,border-color .2s,transform .2s}
-.nav button:hover{transform:translateX(-2px);background:rgba(148,131,255,.10);border-color:rgba(148,131,255,.18)}
-.nav button.active{background:linear-gradient(100deg,rgba(143,120,255,.22),rgba(74,207,194,.09));border-color:rgba(165,145,255,.32);color:#fff;box-shadow:inset -3px 0 0 #a99aff}
-.ico{color:#a99aff}
-main{padding:25px clamp(16px,3.2vw,54px) 52px;max-width:1580px}
-.topbar{margin-bottom:23px}.crumb{font-size:12px;color:#aab2d1}
-.icon-btn{border-radius:14px;background:rgba(255,255,255,.045);transition:.2s}.icon-btn:hover{border-color:#a99aff;color:#fff}
-.hero{border:1px solid rgba(174,158,255,.23);border-radius:27px;background:radial-gradient(circle at 12% 15%,rgba(99,224,207,.15),transparent 28%),linear-gradient(120deg,#191b3a 0%,#172342 55%,#12343e 100%);box-shadow:0 24px 70px rgba(0,0,0,.24);padding:clamp(24px,4vw,46px)}
-.hero:after{color:rgba(206,199,255,.045);font-size:300px}.eyebrow{color:#83e8dc;font-weight:850;letter-spacing:1.7px}.hero h1 span{background:linear-gradient(90deg,#c2b4ff,#72e8d8);-webkit-background-clip:text;background-clip:text}
-.hero-chip{border-color:rgba(111,226,211,.28);background:rgba(111,226,211,.08);color:#a8f5e9}
-.hero-robot{filter:drop-shadow(0 0 28px rgba(125,112,255,.4))}
-.section-head{margin-top:30px}.section-head h2{font-size:18px;letter-spacing:-.3px}
-.quick-grid{gap:13px}.tool-card{border-color:rgba(178,190,255,.14);background:linear-gradient(145deg,rgba(24,32,61,.96),rgba(14,22,43,.98));border-radius:19px;min-height:138px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.tool-card:hover{transform:translateY(-4px);border-color:rgba(164,146,255,.55);background:linear-gradient(145deg,#24264b,#132c3d);box-shadow:0 16px 34px rgba(0,0,0,.24)}
-.tool-icon{background:linear-gradient(135deg,rgba(165,145,255,.2),rgba(104,225,210,.12));color:#c0b4ff;border:1px solid rgba(180,164,255,.16);width:42px;height:42px;border-radius:14px}
-.panel,.chat-wrap{border-color:rgba(177,190,255,.16);background:linear-gradient(155deg,rgba(20,29,54,.98),rgba(10,17,34,.98));border-radius:22px;box-shadow:0 18px 48px rgba(0,0,0,.18)}
-.panel-head,.chat-head{border-color:var(--line)}.editor textarea,.compose-row textarea{background:rgba(7,12,27,.82);border-color:rgba(177,190,255,.18);border-radius:15px}.editor textarea:focus,.compose-row textarea:focus{border-color:rgba(164,146,255,.75);box-shadow:0 0 0 4px rgba(164,146,255,.10)}
-.primary,.send-btn{background:linear-gradient(105deg,#b3a2ff,#6ce1d2);color:#11152b;box-shadow:0 8px 22px rgba(126,113,255,.18);transition:transform .2s,filter .2s}.primary:hover,.send-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.ghost,.mode,.compose-tools button{border-color:rgba(177,190,255,.16);background:rgba(255,255,255,.045);border-radius:11px}.mode.active{background:rgba(165,145,255,.17);color:#e6e0ff;border-color:rgba(165,145,255,.5)}
-.chat-wrap{min-height:min(720px,calc(100vh - 150px))}.chat-messages{min-height:430px}.chat-head img,.welcome img{filter:drop-shadow(0 0 25px rgba(125,112,255,.35))}.welcome h2{letter-spacing:-.5px}.bubble{font-size:13px;border-radius:18px}.bubble.user{background:linear-gradient(120deg,rgba(92,90,171,.38),rgba(38,111,123,.25));border-color:rgba(165,145,255,.22)}.bubble.bot{background:rgba(255,255,255,.045);border-color:rgba(177,190,255,.13)}
-.chat-compose{background:rgba(7,12,27,.78);border-color:var(--line)}.send-btn{border-radius:15px}
-.feature{border-color:rgba(177,190,255,.14);background:linear-gradient(145deg,#171f3a,#10182e);border-radius:18px}.coming{border-color:rgba(177,190,255,.25);background:rgba(255,255,255,.025);border-radius:20px}
-#accountPanel{border-radius:18px!important;background:linear-gradient(120deg,rgba(26,34,63,.95),rgba(14,29,42,.95))!important;border-color:rgba(177,190,255,.17)!important}
-#authEmail,#authPassword{background:rgba(7,12,27,.82)!important;border-color:rgba(177,190,255,.18)!important;border-radius:12px!important}
-.profile{background:rgba(255,255,255,.04);border-color:rgba(177,190,255,.15);border-radius:16px}.avatar{background:linear-gradient(135deg,#8875ed,#3d9f9a);color:white}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #9e91ff;outline-offset:2px}
-@media(min-width:1400px){.app{grid-template-columns:278px minmax(0,1fr)}.sidebar{padding:24px 17px}main{padding-top:30px}.quick-grid{gap:16px}}
-@media(max-width:760px){
- .app{display:block;max-width:100%}
- .sidebar{position:sticky;top:0;height:auto;padding:8px 12px 9px;gap:7px;z-index:20;background:rgba(10,15,32,.94);backdrop-filter:blur(18px);border-left:0;border-bottom:1px solid rgba(177,190,255,.18);box-shadow:0 8px 25px rgba(0,0,0,.2)}
- .brand{min-height:44px;height:44px;justify-content:flex-start;border:0;padding:0 4px 3px}.brand-art{width:84px;height:45px;object-position:right center}
- .sidebar>div:nth-of-type(2){width:100%}.sidebar>div:nth-of-type(3){display:none}
- .nav{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:1px 0 3px}.nav::-webkit-scrollbar{display:none}
- .nav button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:11px;border-radius:11px}.nav .ico{font-size:14px}
- main{padding:13px 12px calc(28px + env(safe-area-inset-bottom));}
- .topbar{margin-bottom:13px}.crumb{font-size:11px}
- .hero{padding:19px 17px;border-radius:21px;margin-bottom:15px}.hero:after{font-size:130px;top:-18px;left:2%}.hero-inner{gap:4px}.hero-copy{min-width:0}.hero h1{font-size:26px}.hero p{font-size:12px;line-height:1.85}.hero-robot{width:78px;height:100px;flex:0 0 78px}
- .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tool-card{min-height:119px;padding:13px;border-radius:16px}.tool-card b{font-size:12px}.tool-card small{font-size:10px}.tool-icon{width:36px;height:36px;margin-bottom:9px}
- .workbench,.feature-grid{grid-template-columns:1fr}.panel,.chat-wrap{border-radius:18px}.chat-wrap{min-height:calc(100dvh - 190px);min-height:calc(100vh - 190px)}.chat-messages{padding:14px;min-height:300px}.bubble{max-width:94%;font-size:12px;padding:11px 13px}.welcome img{width:96px;height:96px}.welcome h2{font-size:22px}
- .chat-compose{padding:10px}.compose-tools{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:3px}.compose-tools::-webkit-scrollbar{display:none}.compose-tools button{flex:0 0 auto}.compose-row{gap:7px}.compose-row textarea{min-height:46px;padding:11px;font-size:13px}.send-btn{height:46px;width:46px;flex:0 0 46px}
- #accountPanel{padding:12px!important}.section-head{margin:22px 0 11px}.section-head h2{font-size:16px}
+:root{
+ --bg:#07131f;--panel:#0d1d2b;--panel2:#102638;--line:#203b4d;
+ --blue:#3998d8;--cyan:#43d4d0;--gold:#e7c47d;
+ --white:#f2f8fc;--muted:#9bb0bf;--shadow:0 18px 55px #020b1280;
 }
-@media(max-width:390px){.brand-art{width:72px}.hero-robot{width:65px;flex-basis:65px}.hero h1{font-size:23px}.nav button{padding:7px 9px}.quick-grid{gap:7px}.tool-card{padding:11px;min-height:112px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--white);font-family:Tahoma,Arial,sans-serif;
+ background:radial-gradient(ellipse at 80% 0%,#17476755,transparent 36%),
+ radial-gradient(ellipse at 5% 75%,#0b777044,transparent 32%),var(--bg)}
+button,textarea,select,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex-shrink:0;background:#081724f2;border-left:1px solid var(--line);
+ padding:18px 14px;display:flex;flex-direction:column;position:relative;z-index:10}
+.brand{text-align:center;padding:9px 5px 24px}
+.brand-logo{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 8px;
+ filter:drop-shadow(0 0 18px #35b9c777)}
+.brand-fallback{width:67px;height:67px;margin:0 auto 12px;border:1px solid #49c8d488;
+ border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#174b65,#0b2334);
+ box-shadow:0 0 30px #32b8c633;font-size:35px;color:var(--cyan)}
+.brand h1{font-size:29px;letter-spacing:5px;margin:5px 0;color:#e8f7ff}
+.brand small{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.side-label{font-size:10px;color:#6f91a5;padding:13px 10px 7px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:12px 11px;margin:3px 0;
+ border:1px solid transparent;border-radius:12px;background:transparent;color:#c4d4df;text-align:right;transition:.2s}
+.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+.nav:hover,.nav.active{color:#fff;border-color:#287d9b;background:linear-gradient(100deg,#1a668033,#16354b)}
+.nav.active svg{color:var(--cyan)}
+.side-bottom{margin-top:auto}
+.profile{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;color:#d9e8ef;font-size:12px}
+.profile-orb{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b6ffff,#2487a8 48%,#0b1c2b);border:1px solid #5ad7d2;box-shadow:0 0 15px #32bfc477}
+.main{flex:1;min-width:0}
+.topbar{height:72px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ border-bottom:1px solid #1e394b;background:#071521d9;position:sticky;top:0;z-index:4;backdrop-filter:blur(14px)}
+.search{width:230px;border:1px solid var(--line);border-radius:30px;background:#0d2030;padding:10px 15px;color:var(--white);font-size:12px}
+.top-slogan{font-size:14px;color:#d7e9f2;text-align:center}.top-slogan span{color:var(--cyan);padding:0 7px}
+.top-actions{display:flex;gap:8px}
+.circle-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:#102536;color:#dffaff}
+.mobile-menu{display:none}
+.page{max-width:1540px;margin:auto;padding:20px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:15px}
+.hero{min-height:430px;position:relative;overflow:hidden;border:1px solid #28566c;border-radius:24px;
+ background:radial-gradient(ellipse at 77% 55%,#126c8055,transparent 38%),radial-gradient(ellipse at 20% 10%,#15508b55,transparent 45%),linear-gradient(125deg,#0b1c2b,#0d2638 60%,#081b2a);
+ display:flex;align-items:center;padding:35px;box-shadow:var(--shadow)}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 15% 20%,#fff,transparent),radial-gradient(2px 2px at 40% 70%,#6ce5e0,transparent),radial-gradient(1px 1px at 80% 25%,#fff,transparent),radial-gradient(2px 2px at 90% 80%,#e7c47d,transparent);background-size:190px 170px;opacity:.55}
+.hero-copy{position:relative;z-index:2;max-width:57%}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1.5px}
+.hero h2{font-size:clamp(30px,4vw,47px);line-height:1.4;margin:15px 0}
+.hero h2 span{background:linear-gradient(90deg,#fff,#6fe3df,#d9f5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b5cbd8;line-height:2;font-size:14px}
+.primary-btn{border:1px solid #5edbd3;border-radius:30px;color:#fff;padding:13px 22px;margin-top:16px;background:linear-gradient(100deg,#167c91,#205c91);box-shadow:0 0 24px #24aeb633}
+.primary-btn:hover{filter:brightness(1.15)}
+.hero-art{position:absolute;left:2%;top:7%;width:43%;height:86%;display:grid;place-items:center}
+.hero-robot{position:relative;z-index:3;width:min(74%,260px);max-height:85%;object-fit:contain;filter:drop-shadow(0 12px 28px #2cc5cf55)}
+.orbit{width:245px;height:245px;border-radius:50%;border:1px solid #4dd6d088;position:absolute;transform:rotateX(65deg) rotateZ(-25deg);box-shadow:0 0 25px #36b9c522}
+.orbit.two{width:305px;height:305px;transform:rotateX(72deg) rotateZ(30deg);border-color:#e7c47d66}
+.orbit.three{width:185px;height:185px;transform:rotateY(65deg) rotateZ(50deg);border-color:#438cff77}
+.orbit-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold);top:22%;right:20%}
+.art-caption{position:absolute;bottom:3%;font-size:10px;color:#86aabd;letter-spacing:3px}
+.chat-panel{min-height:430px;border:1px solid #285268;border-radius:24px;background:linear-gradient(150deg,#102536,#0a1a28);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow)}
+.panel-heading{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel-heading strong{font-size:15px}.panel-heading small{color:var(--cyan)}
+.chat-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.mini-orb{width:83px;height:83px;border-radius:50%;margin-bottom:12px;background:radial-gradient(circle at 40% 40%,#c4ffff,#258aa2 38%,#102337 72%);border:1px solid #63ded8;box-shadow:0 0 30px #26b8c577;position:relative}
+.mini-orb:after{content:"";position:absolute;inset:-11px;border:1px solid #4bcac888;border-radius:50%;transform:rotateX(65deg)}
+.chat-center h3{font-size:17px;margin:7px}.chat-center p{font-size:12px;color:var(--muted)}
+.suggestions{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.suggestion{background:#122b3d;border:1px solid #2d5368;color:#cce4ee;border-radius:20px;padding:8px 11px;font-size:11px}
+.suggestion:hover{border-color:var(--cyan)}
+.composer{margin:0 13px 13px;border:1px solid #35677b;background:#10283a;border-radius:17px;padding:9px}
+.composer textarea{width:100%;min-height:55px;max-height:150px;resize:vertical;color:white;background:transparent;border:0;outline:0;padding:8px;font-size:13px}
+.composer-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.composer select{background:#17364a;border:1px solid #31566a;color:#e1f1f7;border-radius:9px;padding:7px;font-size:11px}
+.send{background:linear-gradient(130deg,#1b9ba5,#2677b5);border:1px solid #70e1db;border-radius:50%;width:39px;height:39px;color:white;font-size:19px;box-shadow:0 0 15px #29bfc055}
+.send:disabled{opacity:.5;cursor:wait}
+.messages{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow:auto;padding:12px}
+.message{max-width:92%;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.message.user{align-self:flex-start;background:#164c68;border:1px solid #287d9b}
+.message.bot{align-self:flex-end;background:#122b3c;border:1px solid #2b5267}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 4px 13px}
+.section-head h3{font-size:18px;margin:0}.section-head h3 span{color:var(--gold);margin-right:8px}
+.tool-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.tool-card{min-width:0;min-height:218px;padding:16px 12px;border:1px solid #25485c;border-radius:19px;background:linear-gradient(155deg,#122a3b,#0a1b29);text-align:center;transition:.25s;position:relative;overflow:hidden;color:white}
+.tool-card:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#31c8c51a;filter:blur(30px);top:-40px;right:-30px}
+.tool-card:hover{transform:translateY(-5px);border-color:#48c9c9;box-shadow:0 12px 30px #0c82902c}
+.tool-icon{width:61px;height:61px;border-radius:19px;margin:0 auto 13px;display:grid;place-items:center;font-size:28px;border:1px solid #378da0;background:radial-gradient(circle at 30% 20%,#267f91,#142d42 70%);box-shadow:0 0 20px #25b7bd24}
+.tool-card h4{font-size:14px;margin:7px 0}.tool-card p{font-size:11px;color:#a9c0cc;line-height:1.8;min-height:39px}
+.tool-arrow{display:inline-grid;place-items:center;width:39px;height:28px;border:1px solid #397e91;border-radius:20px;color:#c7f4f0;margin-top:5px}
+.stats{margin-top:17px;padding:17px 20px;border:1px solid #285064;border-radius:20px;background:linear-gradient(90deg,#0e2636,#123044,#0b2030);display:flex;align-items:center;justify-content:space-around;gap:10px}
+.stat{text-align:center}.stat strong{font-size:19px;color:var(--gold);display:block}.stat small{font-size:10px;color:var(--muted)}
+.stats-slogan{font-size:15px;color:#e7f4f8}.stats-slogan span{color:var(--cyan)}
+.footer{text-align:center;padding:20px;color:#718e9f;font-size:10px}
+@media(max-width:1120px){.tool-grid{grid-template-columns:repeat(3,1fr)}.hero-grid{grid-template-columns:1fr}.hero-art{left:2%;width:40%}}
+@media(max-width:650px){
+ .sidebar{position:fixed;right:-260px;top:0;bottom:0;width:245px;transition:.25s;box-shadow:0 0 50px #0009}
+ .sidebar.open{right:0}.mobile-menu{display:inline-block}.topbar{height:62px;padding:0 12px}
+ .search{display:none}.top-slogan{font-size:11px}.top-actions .circle-btn{width:34px;height:34px}
+ .page{padding:11px}.hero{min-height:340px;padding:22px}.hero-copy{max-width:70%}
+ .hero h2{font-size:29px}.hero p{font-size:12px}.hero-art{width:42%;left:-4%;top:14%;transform:scale(.75)}
+ .hero-robot{width:95%}.chat-panel{min-height:420px}.tool-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .tool-card{min-height:200px;padding:13px 8px}.tool-card h4{font-size:12px}.stats{flex-wrap:wrap}.stats-slogan{width:100%;text-align:center}
+}
+
+/* LUBB visual refresh — clean, product-first interface */
+:root{--bg:#f4f7fb;--panel:#fff;--panel2:#f8fbff;--line:#e4eaf2;--blue:#5268e8;--cyan:#20b9c4;--gold:#e7a83e;--white:#17233b;--muted:#71809a;--shadow:0 14px 40px rgba(31,48,82,.08)}
+body{background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+.app{max-width:1800px;margin:auto;background:var(--bg)}
+.sidebar{width:258px;background:#111b32;border:0;border-left:1px solid #25314b;padding:22px 16px;color:#eef3ff}
+.brand{padding:7px 5px 26px}.brand h1{font-size:31px;letter-spacing:1px;color:#fff}.brand small{color:#9eacc8;letter-spacing:1px}
+.brand-fallback{background:linear-gradient(145deg,#6178ff,#21bec6);border:0;box-shadow:0 10px 28px #536be955;color:white}
+.side-label{color:#8392b2;font-size:10px;letter-spacing:.5px;padding:18px 12px 8px}
+.nav{color:#b9c5dd;border-radius:12px;padding:12px 13px;margin:3px 0}.nav:hover,.nav.active{background:linear-gradient(100deg,#5368e8,#475bd0);border-color:transparent;color:white;box-shadow:0 8px 20px #4058cf38}.nav.active svg{color:white}
+.profile{background:#1a2743;border-color:#2c3a59;color:#fff}.profile-orb{background:linear-gradient(145deg,#7b8cff,#24c4c7);border:2px solid #a6b2ff;box-shadow:0 0 0 4px #6175e522}
+.main{background:radial-gradient(ellipse at 78% 0%,#e4eaff 0,transparent 32%),var(--bg)}
+.topbar{height:76px;padding:0 clamp(16px,3vw,42px);background:#ffffffdc;border:0;border-bottom:1px solid #e7ecf4;box-shadow:0 3px 18px #25385c08}
+.search{background:#f5f7fb;border-color:#e6ebf3;color:#263451;width:min(290px,28vw);padding:12px 17px}.top-slogan{font-size:13px;color:#66738c}.top-slogan span{color:var(--blue)}
+.circle-btn{background:#fff;color:#5368d9;border-color:#e4e9f3;box-shadow:0 3px 12px #26385c0a}.circle-btn:hover{background:#eef1ff}
+.page{max-width:1500px;padding:clamp(14px,2.3vw,32px)}
+.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);gap:20px}
+.hero{min-height:390px;border:1px solid #e4e9fa;border-radius:27px;background:radial-gradient(ellipse at 12% 90%,#7bdde522,transparent 38%),radial-gradient(ellipse at 83% 8%,#8a9bff33,transparent 38%),linear-gradient(125deg,#fff,#f1f4ff 68%,#eafaff);box-shadow:0 18px 50px #344b8010;padding:clamp(24px,3vw,42px)}
+.stars{opacity:.22}.hero-copy{max-width:59%}.eyebrow{color:#6676d9;font-size:11px;font-weight:bold;letter-spacing:1.4px}.hero h2{font-size:clamp(29px,3.5vw,43px);line-height:1.45;color:#182642;margin:13px 0}.hero h2 span{background:linear-gradient(90deg,#5268e8,#20aebb);-webkit-background-clip:text;background-clip:text}.hero p{color:#6d7a92;font-size:13px;line-height:2.1}.primary-btn{background:linear-gradient(105deg,#596de9,#26b9c2);border:0;border-radius:13px;padding:13px 21px;box-shadow:0 9px 22px #536be933;font-weight:bold}.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.hero-art{left:0;width:43%;top:5%;height:90%}.hero-robot{width:min(78%,270px);filter:drop-shadow(0 16px 25px #5a70bf38)}.orbit{border-color:#6178e455;box-shadow:0 0 25px #6178e41a}.orbit.two{border-color:#22b8c455}.orbit.three{border-color:#8c9bdb66}.orbit-dot{background:#f0b64e;box-shadow:0 0 16px #f0b64e}.art-caption{color:#8995b3;font-size:9px}
+.chat-panel{min-height:390px;border:1px solid #e5eaf3;border-radius:25px;background:#fff;box-shadow:0 18px 50px #344b800d}.panel-heading{padding:17px 20px;border-color:#edf0f6}.panel-heading strong{color:#1d2a46;font-size:14px}.panel-heading small{color:#6878e5;font-weight:bold}.mini-orb{background:radial-gradient(circle at 40% 35%,#fff,#83dfe5 28%,#6278ed 70%);border:0;box-shadow:0 12px 30px #6379e444}.mini-orb:after{border-color:#7386ed66}.chat-center h3{color:#253451}.chat-center p{color:#8490a6}.suggestion{background:#f6f8ff;border:1px solid #e6eafd;color:#5869c8;border-radius:11px;padding:9px 12px}.suggestion:hover{background:#eef1ff;border-color:#b9c4ff}
+.composer{border:1px solid #dfe6f2;background:#fbfcff;border-radius:17px;box-shadow:0 5px 18px #26385c08}.composer textarea{color:#1e2b46}.composer textarea::placeholder{color:#a0abc0}.composer select{background:#f0f3fb;border:1px solid #e2e7f1;color:#596782;border-radius:9px}.send{background:linear-gradient(135deg,#596de9,#20b9c4);border:0;box-shadow:0 6px 15px #536be944}.messages{scrollbar-width:thin}.message{font-size:13px;border-radius:16px}.message.user{background:#edf1ff;border:1px solid #dfe5ff;color:#3448a8}.message.bot{background:#f5f8fc;border:1px solid #e7edf5;color:#263550}
+.section-head{margin:31px 4px 15px}.section-head h3{font-size:19px;color:#1d2a46}.section-head h3 span{color:#6979e8}.section-head small{color:#8792a8!important}
+.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool-card{min-height:156px;padding:18px 18px 16px;border:1px solid #e6ebf3;border-radius:19px;background:#fff;text-align:right;box-shadow:0 8px 25px #26385c08;display:grid;grid-template-columns:54px 1fr 24px;grid-template-rows:auto auto;column-gap:13px;align-items:center}.tool-card:before{background:#e9edff;opacity:.8}.tool-card:hover{transform:translateY(-4px);border-color:#c5cdfb;box-shadow:0 14px 30px #536be91a}.tool-icon{grid-row:1/3;width:52px;height:52px;border-radius:15px;margin:0;background:linear-gradient(145deg,#eef0ff,#e6fbfc);border:1px solid #e1e7ff;color:#5a6de0;box-shadow:none;font-size:24px}.tool-card h4{font-size:14px;color:#253451;margin:0;align-self:end}.tool-card p{font-size:11px;color:#8490a6;line-height:1.8;min-height:0;margin:5px 0 0;align-self:start}.tool-arrow{grid-column:3;grid-row:1/3;width:27px;height:27px;margin:0;border:0;background:#f0f3ff;color:#6678e7;border-radius:9px}
+.stats{margin-top:20px;padding:19px 22px;border:1px solid #e4eaf4;border-radius:19px;background:linear-gradient(100deg,#fff,#f1f5ff);box-shadow:0 8px 24px #26385c08}.stats-slogan{color:#283754}.stats-slogan span{color:#6174e6}.stat strong{color:#596de5}.stat small{color:#8390a7}.footer{color:#9aa5b8;padding:24px}
+@media(max-width:1120px){.hero-grid{grid-template-columns:1fr}.hero{min-height:350px}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sidebar{right:-270px;width:258px;background:#111b32;box-shadow:-15px 0 35px #15213b22}.sidebar.open{right:0}.topbar{height:64px;padding:0 12px}.search{width:min(48vw,210px);font-size:11px}.top-slogan{display:none}.page{padding:13px}.hero{min-height:340px;padding:23px 20px;align-items:flex-start}.hero-copy{max-width:100%;padding-top:7px}.hero h2{font-size:30px;max-width:70%}.hero p{max-width:68%;font-size:12px}.hero-art{left:-7%;top:29%;width:55%;height:68%;opacity:.92}.hero-robot{width:78%}.orbit{width:175px;height:175px}.orbit.two{width:215px;height:215px}.orbit.three{width:140px;height:140px}.art-caption{bottom:0;font-size:7px}.primary-btn{font-size:12px;padding:11px 15px}.chat-panel{min-height:400px}.tool-grid{grid-template-columns:1fr;gap:10px}.tool-card{min-height:112px;padding:14px;grid-template-columns:48px 1fr 24px}.tool-icon{width:46px;height:46px;font-size:21px}.section-head{margin-top:24px}.section-head h3{font-size:17px}.stats{padding:15px 10px;flex-wrap:wrap}.stats-slogan{width:100%;text-align:center}.stat{min-width:26%}.stat strong{font-size:17px}.stat small{font-size:9px}.messages{max-height:260px}}
 
 
-/* LUBB signature visual layer */
-:root{--neon:#78f3d1;--violet:#a78bfa;--electric:#69b8ff}
-body{background:radial-gradient(ellipse at 12% 12%,#5737a522,transparent 30%),radial-gradient(ellipse at 88% 4%,#00d6c522,transparent 32%),var(--bg)}
-.sidebar{background:linear-gradient(180deg,#0b1832f5,#070f22f8);backdrop-filter:blur(18px);box-shadow:inset -1px 0 #8dbaff12}
-.brand-art{filter:drop-shadow(0 0 16px #48e5d777) drop-shadow(0 0 28px #8b5cf633)}
-.nav button{position:relative;overflow:hidden}.nav button.active{box-shadow:inset 0 0 22px #55baff12,0 0 18px #42d9c40b}.nav button.active:before{content:"";position:absolute;right:0;top:22%;height:56%;width:3px;border-radius:9px;background:linear-gradient(var(--neon),var(--electric));box-shadow:0 0 12px var(--neon)}
-.ico,.tool-icon{display:grid;place-items:center}.ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tool-icon{position:relative;width:46px;height:46px;border:1px solid #79dfff2b;background:linear-gradient(145deg,#68dfff22,#a78bfa16);box-shadow:inset 0 1px #ffffff16,0 8px 22px #0002;color:#9ce9ff}.tool-icon:after{content:"";position:absolute;inset:-1px;border-radius:13px;background:linear-gradient(135deg,#73e6df44,transparent 48%,#a78bfa33);pointer-events:none}.tool-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hero{background:radial-gradient(circle at 8% 10%,#70f4d51b,transparent 28%),linear-gradient(118deg,#132d55 0%,#102544 48%,#123c50 100%);border-color:#75e8df38;box-shadow:0 18px 60px #02091688,inset 0 1px #ffffff12}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#6ce9df09 50%,transparent 65%);transform:translateX(-100%);animation:scan 9s ease-in-out infinite;pointer-events:none}@keyframes scan{55%,100%{transform:translateX(100%)}}
-.tool-card{background:linear-gradient(145deg,#122b4b,#0b1a32 72%);box-shadow:inset 0 1px #ffffff0a,0 10px 26px #0002}.tool-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,#6ce9df12,transparent 42%);opacity:.7;pointer-events:none}.tool-card:hover{transform:translateY(-5px) scale(1.012);border-color:#70e9d988;box-shadow:0 14px 34px #0005,0 0 24px #54e4d51a}.tool-card:hover .tool-icon{transform:translateY(-2px) rotate(-4deg);box-shadow:0 0 24px #56dcca2c}.tool-icon{transition:.25s}
-.panel,.chat-wrap{box-shadow:0 18px 55px #02091655,inset 0 1px #ffffff0a}.primary,.send-btn{background:linear-gradient(110deg,#9bf4d5,#70dff0 52%,#a5a0ff);box-shadow:0 7px 22px #51d9c52a}.icon-btn{transition:.2s}.icon-btn:hover{border-color:#70e9d9;color:#9ff5e3;box-shadow:0 0 18px #50ddc52a}
-@media(max-width:760px){.sidebar{background:linear-gradient(180deg,#0b1832f7,#081429f7);backdrop-filter:blur(18px)}.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{border-radius:12px}.hero{box-shadow:0 12px 32px #02091666}.tool-card{min-height:118px;padding:13px}.tool-icon{width:40px;height:40px}.tool-icon svg{width:21px;height:21px}}
-@media(prefers-reduced-motion:reduce){.hero:before{animation:none}}
-
-
-/* LUBB 2026 visual refresh — presentation only; core app logic remains unchanged */
-:root{--lubb-aqua:#54f0d0;--lubb-lilac:#b59cff;--lubb-blue:#72baff}
-.brand-art{width:112px;height:70px;object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 0 15px #5bead766)}
-.hero-robot{mix-blend-mode:normal;filter:drop-shadow(0 0 25px #4bd9d977)}
-.chat-head img,.welcome img{mix-blend-mode:normal;object-fit:contain}
-.welcome{padding:18px 20px;border:1px solid #91aaff1c;border-radius:24px;background:radial-gradient(circle at 50% 0%,#6b72ff16,transparent 60%),#ffffff04;box-shadow:inset 0 1px #ffffff0b,0 18px 50px #02091644}
-.welcome:after{content:"✦  مساعدك الذكي للدراسة والإبداع  ✦";display:block;margin-top:17px;color:#a9b9df;font-size:10px;letter-spacing:.4px}
-.welcome h2{font-size:clamp(23px,3vw,30px);background:linear-gradient(90deg,#e8f7ff,#9cebdc,#c4b2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.welcome p{max-width:380px;margin:auto;line-height:2}
-.ico svg{width:20px;height:20px;filter:drop-shadow(0 0 5px #71cfff30)}
-.tool-icon{border-radius:15px;background:linear-gradient(145deg,#63e9d522,#9b8aff22);border-color:#8cefe033}
-.tool-card b{letter-spacing:.1px}
-.icon-btn,.send-btn,.primary,.ghost,.compose-tools button{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
-.icon-btn:active,.send-btn:active,.primary:active,.ghost:active{transform:scale(.96)}
-@media(max-width:760px){.brand-art{width:86px;height:48px}.welcome{padding:15px 12px}.welcome img{width:92px;height:92px}}
-
-/* LUBB refined interface — one final visual system */
-:root{--bg:#080d1b;--side:#0d1428;--panel:#111c33;--panel2:#172541;--line:rgba(165,185,226,.13);--txt:#f4f7ff;--muted:#9aa9c5;--blue:#8ba8ff;--cyan:#68e4d2;--purple:#a995ff;--shadow:0 22px 65px rgba(0,0,0,.28)}
-body{background:radial-gradient(ellipse at 78% 0%,rgba(88,83,190,.18),transparent 34%),radial-gradient(ellipse at 8% 65%,rgba(38,152,159,.10),transparent 30%),var(--bg);letter-spacing:.05px}
-.app{grid-template-columns:258px minmax(0,1fr);max-width:1800px;margin:auto}
-.sidebar{background:rgba(10,17,34,.94);border-left:1px solid rgba(173,188,235,.12);backdrop-filter:blur(22px);padding:22px 16px;gap:22px}
-.brand{justify-content:center;min-height:94px;border-bottom:1px solid var(--line);padding-bottom:14px}.brand-art{width:148px;height:84px;filter:drop-shadow(0 10px 25px rgba(80,220,216,.18))}
-.nav-label{font-size:10px;font-weight:800;color:#7585a7;letter-spacing:1.2px;margin:0 9px 9px}
-.nav{gap:7px}.nav button{min-height:45px;border:1px solid transparent;border-radius:13px;padding:10px 12px;color:#aebbd4;font-size:12px;gap:12px}.nav button:hover{background:rgba(137,160,255,.08);border-color:rgba(137,160,255,.12);transform:translateX(-2px)}
-.nav button.active{color:#f7f8ff;background:linear-gradient(100deg,rgba(105,126,242,.2),rgba(79,206,195,.09));border-color:rgba(143,158,255,.25);box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 25px rgba(65,84,170,.10)}
-.ico{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(153,174,255,.13);border-radius:11px;background:rgba(140,157,255,.09);color:#a9baff}.nav button.active .ico{color:#83eadc;background:rgba(104,228,210,.12);border-color:rgba(104,228,210,.22)}.ico svg{width:18px;height:18px;stroke-width:1.8}
-main{padding:28px clamp(18px,3vw,48px) 52px}.topbar{margin-bottom:25px}.crumb{font-size:12px;color:#a6b4d0}.icon-btn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.035);border-color:var(--line);transition:.2s}.icon-btn:hover{border-color:#8da4ff66;background:#8da4ff12;transform:translateY(-2px)}
-.hero{border:1px solid rgba(147,161,255,.19);border-radius:28px;padding:clamp(26px,4vw,48px);background:radial-gradient(ellipse at 82% 50%,rgba(105,93,207,.23),transparent 40%),linear-gradient(120deg,#17213e 0%,#132440 55%,#123b48 100%);box-shadow:var(--shadow);margin-bottom:28px;isolation:isolate}.hero:after{color:rgba(211,221,255,.035);font-size:300px}.hero-inner{gap:32px}.hero h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.8px}.hero p{font-size:14px;line-height:2;color:#c0cce2}.eyebrow{color:#8ce8da;font-weight:800}.hero-chip{font-size:11px;padding:9px 14px;background:rgba(104,228,210,.08);border-color:rgba(104,228,210,.2)}.hero-robot{width:190px;height:190px;filter:drop-shadow(0 15px 30px rgba(78,181,255,.24))}
-.section-head{margin:30px 0 16px}.section-head h2{font-size:19px;letter-spacing:-.2px}.section-head p{font-size:12px}.section-head a{font-size:12px}
-.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tool-card{min-height:150px;padding:19px;border-radius:19px;background:linear-gradient(145deg,rgba(23,36,64,.96),rgba(14,25,46,.96));border-color:rgba(166,184,232,.13);box-shadow:0 12px 30px rgba(0,0,0,.10)}.tool-card:hover{transform:translateY(-5px);border-color:rgba(112,224,213,.38);box-shadow:0 18px 38px rgba(0,0,0,.2),0 0 28px rgba(104,228,210,.05)}.tool-icon{width:48px;height:48px;margin-bottom:15px;border-radius:15px;background:linear-gradient(145deg,rgba(104,228,210,.15),rgba(169,149,255,.13));border:1px solid rgba(132,221,220,.2);color:#9ce9e1;box-shadow:inset 0 1px rgba(255,255,255,.09)}.tool-icon svg{width:23px;height:23px;stroke-width:1.75}.tool-card b{font-size:14px}.tool-card small{font-size:11px;line-height:1.8;margin-top:7px}
-.panel,.chat-wrap{border-radius:22px;background:linear-gradient(155deg,rgba(19,31,56,.98),rgba(12,21,40,.98));border-color:rgba(165,185,226,.14);box-shadow:var(--shadow)}.panel-head,.chat-head{padding:17px 20px}.panel-head b,.chat-head b{font-size:14px}.panel-head small,.chat-head small{font-size:11px}.editor{padding:18px}.editor textarea{font-size:13px;min-height:210px;background:#0a1428;border-color:rgba(165,185,226,.16);border-radius:15px}.mode{font-size:11px;padding:8px 13px}.primary,.ghost{font-size:12px;padding:12px 17px;border-radius:12px}.primary{background:linear-gradient(105deg,#8fa9ff,#6ce1d1);box-shadow:0 8px 24px rgba(103,193,218,.15)}.output{font-size:13px;padding:20px}.feature-grid{gap:14px}.feature{border-radius:18px;padding:19px;background:rgba(17,29,53,.8);border-color:var(--line)}.feature b{font-size:13px}.feature p{font-size:11px}
-.chat-wrap{min-height:650px}.chat-head img{width:50px;height:50px}.chat-messages{padding:28px;gap:18px}.welcome{max-width:500px;padding:24px;border:1px solid rgba(160,177,255,.14);border-radius:26px;background:radial-gradient(circle at 50% 0%,rgba(112,125,255,.13),transparent 62%),rgba(255,255,255,.025)}.welcome img{width:140px;height:140px}.welcome h2{font-size:28px}.welcome p{font-size:13px}.bubble{font-size:13px;padding:14px 17px;border-radius:18px}.bubble.user{background:linear-gradient(130deg,#273e70,#1a4560);border-color:rgba(134,171,255,.22)}.bubble.bot{background:#172640;border-color:rgba(160,180,225,.14)}.chat-compose{padding:17px;background:rgba(7,14,29,.86)}.compose-row textarea{font-size:13px;min-height:52px;background:#111e36;border-color:rgba(165,185,226,.17)}.compose-tools button{font-size:11px;padding:8px 12px;border-radius:10px}.send-btn{height:50px;width:52px;border-radius:14px;box-shadow:0 8px 22px rgba(103,193,218,.15)}
-.profile{border-radius:16px;background:rgba(255,255,255,.035)}.avatar{border-radius:13px;background:linear-gradient(145deg,#5968a9,#247d83);color:white}
-@media(max-width:1050px){.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:225px minmax(0,1fr)}.hero-robot{width:150px;height:160px}}
-@media(max-width:760px){.app{display:block}.sidebar{position:sticky;top:0;height:auto;padding:8px 12px;gap:8px;border-bottom:1px solid var(--line);z-index:20;background:rgba(9,15,30,.96)}.brand{min-height:48px;height:48px;padding:0;border:0;justify-content:flex-start}.brand-art{width:95px;height:48px}.sidebar>div:nth-of-type(2){width:100%}.nav-label,.side-bottom{display:none}.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 3px;scrollbar-width:none}.nav button{flex:0 0 auto;min-height:39px;padding:6px 10px;font-size:11px;gap:7px}.nav .ico{width:27px;height:27px;flex-basis:27px;border-radius:9px}.nav .ico svg{width:15px;height:15px}main{padding:14px 12px 32px}.topbar{margin-bottom:15px}.hero{padding:21px 17px;border-radius:20px;margin-bottom:20px}.hero-inner{gap:6px}.hero h1{font-size:27px}.hero p{font-size:12px}.hero-robot{width:88px;height:100px;flex:0 0 88px}.hero:after{font-size:160px;top:-10px}.section-head{margin:23px 0 12px}.section-head h2{font-size:17px}.quick-grid{gap:9px}.tool-card{padding:13px;min-height:132px;border-radius:16px}.tool-icon{width:40px;height:40px;margin-bottom:11px;border-radius:12px}.tool-icon svg{width:20px;height:20px}.tool-card b{font-size:12px}.tool-card small{font-size:10px}.workbench,.feature-grid{grid-template-columns:1fr}.chat-wrap{min-height:calc(100dvh - 185px);min-height:calc(100vh - 185px);border-radius:18px}.chat-messages{padding:13px;min-height:320px}.welcome{padding:16px 12px}.welcome img{width:98px;height:98px}.welcome h2{font-size:22px}.bubble{max-width:94%;font-size:12px}.chat-compose{padding:10px}.panel{border-radius:17px}.editor{padding:12px}.editor textarea{min-height:170px}}
-@media(max-width:390px){.hero-robot{width:68px;height:82px;flex-basis:68px}.hero h1{font-size:23px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-card{padding:11px;min-height:124px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== LUBB premium interface v2 ===== */
+:root{--bg:#080b18;--panel:#11162a;--panel2:#171e36;--line:#293252;--blue:#8b7cff;--cyan:#50d8df;--gold:#f0c77a;--white:#f4f5ff;--muted:#a1a9c4;--shadow:0 24px 70px #02040c99}
+body{background:radial-gradient(ellipse at 15% 8%,#4e3a9a35,transparent 34%),radial-gradient(ellipse at 88% 70%,#087f9140,transparent 32%),#080b18;color:var(--white)}
+.app{background:transparent;max-width:1900px}
+.sidebar{background:linear-gradient(180deg,#11152aee,#0b1020f5);border-left:1px solid #343052;width:270px;padding:24px 17px;backdrop-filter:blur(18px)}
+.brand{padding-bottom:30px}.brand h1{font-size:34px;background:linear-gradient(100deg,#fff,#b8b0ff 55%,#6fe3e3);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}.brand small{color:#a6acc9}.brand-logo{filter:drop-shadow(0 0 22px #8b7cff77)}
+.brand-fallback{background:linear-gradient(145deg,#8b70ff,#25c7d0);box-shadow:0 12px 35px #7865ed55}
+.side-label{color:#777fa7;letter-spacing:1px}.nav{color:#b9bfd9;border-radius:13px;padding:13px 14px}.nav:hover,.nav.active{background:linear-gradient(100deg,#6555d8,#237e91);box-shadow:0 9px 24px #6555d844;border-color:#8b7cff55}.profile{background:#171d34;border-color:#343b5d}.profile-orb{background:radial-gradient(circle at 30% 25%,#fff,#50d8df 27%,#6555d8 70%);border:1px solid #b9b0ff;box-shadow:0 0 22px #7565e977}
+.main{background:transparent}.topbar{height:78px;background:#0b1020cc;border-bottom:1px solid #252b48;box-shadow:0 8px 35px #02040c55;backdrop-filter:blur(18px)}
+.search{background:#141a30;border-color:#303757;color:#fff}.search::placeholder{color:#8992b3}.top-slogan{color:#c9cbe0}.top-slogan span{color:var(--gold)}.circle-btn{background:#171e36;color:#c8c0ff;border-color:#343b60;box-shadow:none}.circle-btn:hover{background:#252d4d;color:#fff}
+.page{max-width:1580px;padding:clamp(16px,2.5vw,38px)}.hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);gap:22px}
+.hero{min-height:420px;border:1px solid #554c8b;border-radius:30px;background:radial-gradient(ellipse at 78% 50%,#6652c044,transparent 42%),radial-gradient(ellipse at 15% 100%,#087f9140,transparent 42%),linear-gradient(130deg,#17172f,#101a30 58%,#102b38);box-shadow:0 24px 70px #02040c88;padding:clamp(25px,3.5vw,48px)}
+.stars{opacity:.42;background-image:radial-gradient(2px 2px at 15% 20%,#fff,transparent),radial-gradient(2px 2px at 40% 70%,#a99cff,transparent),radial-gradient(1px 1px at 80% 25%,#fff,transparent),radial-gradient(2px 2px at 90% 80%,#f0c77a,transparent);background-size:190px 170px}
+.hero-copy{max-width:58%}.eyebrow{color:#f0c77a;font-size:11px;font-weight:700;letter-spacing:1.8px}.hero h2{color:#fff;font-size:clamp(32px,4vw,50px);line-height:1.45}.hero h2 span{background:linear-gradient(100deg,#b9aaff,#61e1e0 85%);-webkit-background-clip:text;background-clip:text}.hero p{color:#c0c7df;font-size:14px;line-height:2.15}.primary-btn{background:linear-gradient(105deg,#7562e9,#238e9e);border:1px solid #a69bff66;border-radius:14px;padding:14px 23px;box-shadow:0 12px 30px #6555d855;font-weight:700}.primary-btn:hover{box-shadow:0 16px 35px #6555d877}
+.hero-art{left:0;width:45%}.hero-robot{width:min(84%,300px);filter:drop-shadow(0 18px 30px #38d2d866)}.orbit{border-color:#9a8cff99;box-shadow:0 0 32px #7565e933}.orbit.two{border-color:#f0c77a88}.orbit.three{border-color:#50d8df99}.orbit-dot{background:var(--gold);box-shadow:0 0 22px var(--gold)}.art-caption{color:#b4b4d0}
+.chat-panel{min-height:420px;border:1px solid #343b60;border-radius:28px;background:linear-gradient(155deg,#171d35,#0f172b);box-shadow:var(--shadow)}.panel-heading{border-color:#2a3150}.panel-heading strong{color:#f4f5ff}.panel-heading small{color:#6fe0df}.mini-orb{background:radial-gradient(circle at 35% 28%,#fff,#79e6e6 22%,#7665e9 57%,#151d39 78%);box-shadow:0 12px 38px #6555d877}.mini-orb:after{border-color:#8c80f899}.chat-center h3{color:#f5f4ff}.chat-center p{color:#a8b0cb}.suggestion{background:#1c2541;border-color:#3a4269;color:#d8d5ff;border-radius:12px}.suggestion:hover{background:#292e54;border-color:#8c80f8}
+.composer{background:#0d1528;border-color:#465078;box-shadow:0 8px 30px #02040c55}.composer textarea{color:#fff}.composer textarea::placeholder{color:#818bab}.composer select{background:#1a2340;border-color:#3b456d;color:#dce1f8}.send{background:linear-gradient(135deg,#806cf2,#1da6ad);box-shadow:0 7px 22px #6256d966}.message.user{background:#28315a;border-color:#655bd0;color:#f4f2ff}.message.bot{background:#17243a;border-color:#31546a;color:#e4eff9}
+.section-head{margin:34px 4px 17px}.section-head h3{color:#f5f3ff;font-size:21px}.section-head h3 span{color:var(--gold)}.section-head small{color:#969fbd!important}.tool-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tool-card{min-height:150px;background:linear-gradient(145deg,#171e35,#10182b);border:1px solid #303a5e;border-radius:21px;box-shadow:0 12px 32px #02040c55}.tool-card:before{background:#7565e9;opacity:.16}.tool-card:hover{border-color:#8b7cff;box-shadow:0 18px 38px #6555d833}.tool-icon{background:linear-gradient(145deg,#30285c,#123d50);border:1px solid #6259a2;color:#c6c0ff;box-shadow:inset 0 1px #ffffff22,0 8px 20px #05081788}.tool-card h4{color:#f3f2ff}.tool-card p{color:#aab2ce}.tool-arrow{background:#25294b;color:#bcb4ff}
+.stats{border-color:#343b60;background:linear-gradient(100deg,#171d35,#1c2441,#102b38);box-shadow:var(--shadow)}.stats-slogan{color:#f0efff}.stats-slogan span{color:var(--gold)}.stat strong{color:#70dfe0}.stat small{color:#a5aec9}.footer{color:#7e88a8}
+@keyframes floatLubb{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.hero-robot{animation:floatLubb 5s ease-in-out infinite}.mini-orb{animation:floatLubb 4s ease-in-out infinite}
+@media(max-width:1120px){.hero-grid{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.sidebar{background:#10162bee}.topbar{background:#0b1020ee}.top-slogan{display:none}.hero{min-height:365px;padding:22px 19px}.hero-copy{max-width:100%;padding-top:8px}.hero h2{font-size:30px;max-width:70%}.hero p{max-width:68%;font-size:12px}.hero-art{left:-5%;top:29%;width:57%;height:68%;opacity:.95}.hero-robot{width:82%}.chat-panel{min-height:410px}.tool-grid{grid-template-columns:1fr}.tool-card{min-height:112px}.stats{background:linear-gradient(110deg,#171d35,#102b38)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-  <div class="brand"><img class="brand-art" alt="شعار لُبّ والروبوت" src="assets/images/lubb-brand.webp"></div>
-  <div><div class="nav-label">القائمة الرئيسية</div><nav class="nav" id="nav">
-    <button class="active" data-page="home"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>الرئيسية</button>
-    <button data-page="assistant"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span>المساعد الذكي</button>
-    <button data-page="study"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h5M10 12h6M10 16h6"/></svg></span>أدوات الدراسة</button>
-    <button data-page="library"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>مكتبتي</button>
-  </nav></div>
-  <div><div class="nav-label">مساحة العمل</div><nav class="nav">
-    <button data-page="files"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 12h8M8 16h8"/></svg></span>ملفاتي</button>
-    <button data-page="mindmap"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M6 8v8m12-8v8M8 18h8"/></svg></span>الخرائط الذهنية</button>
-    <button data-page="settings"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-2 3.4-2.2-.5a8 8 0 0 1-1.8 1l-.7 2.1h-4l-.7-2.1a8 8 0 0 1-1.8-1l-2.2.5-2-3.4 1.1-1.9a8 8 0 0 1 0-2l-1.1-1.9 2-3.4 2.2.5a8 8 0 0 1 1.8-1L10 5h4l.7 2.1a8 8 0 0 1 1.8 1l2.2-.5 2 3.4-1.1 1.9a8 8 0 0 1-.2 2.1z" transform="translate(0 -2) scale(1 .95)"/></svg></span>الإعدادات</button>
-  </nav></div>
-  <div class="side-bottom"><div class="profile"><div class="avatar">ل</div><div><b>مساحة لُبّ</b><small>تلخيص أذكى.. معرفة أعمق</small></div></div></div>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <img class="brand-logo" src="assets/lubb-logo.png" alt="شعار لُبّ" onerror="this.style.display='none';document.getElementById('brandFallback').style.display='grid'">
+  <div class="brand-fallback" id="brandFallback" style="display:none">ل</div>
+  <h1>لُــبّ</h1><small>تلخيص أذكى.. معرفة أعمق</small>
+ </div>
+ <div class="side-label">مساحة العمل</div>
+ <button class="nav active" onclick="chooseTool('chat',this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.9-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>المحادثة</button>
+ <button class="nav" onclick="chooseTool('write',this)"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M3 21l4.5-1 12-12a3 3 0 0 0-4.5-4.5l-12 12Z"/></svg>الكتابة الذكية</button>
+ <button class="nav" onclick="chooseTool('analyze',this)"><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg>التحليل</button>
+ <button class="nav" onclick="chooseTool('translate',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>الترجمة</button>
+ <button class="nav" onclick="chooseTool('summarize',this)"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>تلخيص النصوص</button>
+ <button class="nav" onclick="chooseTool('study',this)"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6"/></svg>المساعد الأكاديمي</button>
+ <button class="nav" onclick="chooseTool('creative',this)"><svg viewBox="0 0 24 24"><path d="m4 20 5-1 11-11-4-4L5 15zM14 5l4 4"/></svg>التصميم الإبداعي</button>
+ <button class="nav" onclick="chooseTool('ideas',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/></svg>استخراج الأفكار</button>
+ <div class="side-bottom"><div class="side-label">مكتبتك</div>
+  <button class="nav" onclick="newChat()">＋ محادثة جديدة</button>
+  <button class="nav" onclick="showHistory()">◷ سجل المحادثات</button>
+  <button class="nav" onclick="showSettings()">⚙ الإعدادات</button>
+  <div class="profile"><div class="profile-orb"></div><div>مستخدم لُبّ<br><small style="color:#91b4c5">مساحة التعلم الذكية</small></div></div>
+ </div>
 </aside>
-<main>
-  <div class="topbar"><div class="crumb" id="breadcrumb">الرئيسية / لوحة المعرفة</div><div class="top-actions"><button class="icon-btn" id="themeBtn" title="تبديل المظهر">☼</button></div></div>
-  <section id="accountPanel" class="panel" style="margin:0 0 18px;padding:14px 16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <div><b style="font-size:13px">حسابك في لُبّ</b><div id="authStatus" class="notice" style="margin:3px 0 0">سجّل الدخول حتى تتمكن من مزامنة محادثاتك وإعداداتك.</div></div>
-      <div id="authActions" style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
-        <input id="authEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" style="width:190px;max-width:42vw;border:1px solid var(--line);border-radius:10px;background:#07152a;color:var(--txt);padding:10px;font-size:11px">
-        <input id="authPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور" style="width:150px;max-width:35vw;border:1px solid var(--line);border-radius:10px;background:#07152a;color:var(--txt);padding:10px;font-size:11px">
-        <button class="primary" id="signInBtn" type="button" style="flex:initial">دخول</button>
-        <button class="ghost" id="signUpBtn" type="button">إنشاء حساب</button>
-        <button class="ghost" id="resetPassBtn" type="button">نسيت كلمة المرور؟</button>
-        <button class="ghost" id="signOutBtn" type="button" hidden>تسجيل الخروج</button>
-      </div>
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px"><button class="circle-btn mobile-menu" onclick="toggleMenu()" aria-label="القائمة">☰</button><input class="search" id="searchBox" placeholder="⌕ ابحث في هذه المحادثة..." aria-label="بحث"></div>
+  <div class="top-slogan"><span>✦</span> المعرفة تبدأ من لُبّ الفكرة <span>✦</span></div>
+  <div class="top-actions"><button class="circle-btn" title="محادثة جديدة" onclick="newChat()">＋</button><button class="circle-btn" title="إعدادات" onclick="showSettings()">⚙</button></div>
+ </header>
+ <div class="page">
+  <section class="hero-grid">
+   <div class="hero"><div class="stars"></div><div class="hero-copy">
+    <div class="eyebrow">✦ YOUR SMART STUDY COMPANION</div><h2>مرحباً بك في <span>لُبّ</span></h2>
+    <p>مساحتك الذكية للتعلّم والتفكير والإبداع. اسأل، لخّص، حلّل، وطوّر أفكارك بخطوات واضحة.</p>
+    <button class="primary-btn" onclick="focusChat()">ابدأ محادثة جديدة　✦</button>
+   </div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+    <img class="hero-robot" src="assets/lubb-robot.png" alt="" onerror="this.style.display='none'">
+    <div class="orbit-dot"></div><div class="art-caption">LUBB INTELLIGENCE</div>
+   </div></div>
+   <section class="chat-panel" id="chatPanel">
+    <div class="panel-heading"><strong>المحادثة الذكية</strong><small>✦ LUBB AI</small></div>
+    <div class="chat-center" id="welcome"><div class="mini-orb"></div><h3>كيف يمكنني مساعدتك اليوم؟</h3><p>اكتب سؤالك أو اختر بداية سريعة.</p>
+     <div class="suggestions"><button class="suggestion" onclick="suggest('اشرح لي هذا الموضوع بطريقة مبسطة')">اشرح لي موضوعاً</button><button class="suggestion" onclick="suggest('لخّص لي النص التالي مع أهم النقاط:')">لخّص نصاً</button><button class="suggestion" onclick="suggest('ساعدني أرتب خطة مذاكرة')">رتّب مذاكرتي</button></div>
     </div>
-  </section>
-  <section class="page active" id="page-home">
-    <div class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">مساعدك الذكي للتعلّم</div><h1>أهلاً بك في <span>لُبّ</span></h1><p>مساحتك لفهم المعلومات، تنظيم أفكارك، والتعلّم بطريقة أوضح. ابدأ محادثة أو اختر أداة تساعدك على الإنجاز.</p><div class="hero-chip">✦ تلخيص أذكى.. معرفة أعمق</div></div><img class="hero-robot" src="assets/images/lubb-bot-1.webp" alt="روبوت لُبّ"></div></div>
-    <div class="section-head"><div><h2>أدواتك الذكية</h2><p>اختر الأداة المناسبة لمهمتك</p></div></div>
-    <div class="quick-grid">
-      <button class="tool-card" data-tool="summarize"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v5h5M10 12h6M10 16h6"/></svg></span><b>تلخيص ذكي</b><small>اختصر النصوص واستخرج الزبدة.</small></button>
-      <button class="tool-card" data-tool="explain"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span><b>شرح وتبسيط</b><small>افهم المواضيع الصعبة خطوة بخطوة.</small></button>
-      <button class="tool-card" data-tool="points"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 12h14M5 19h14"/><circle cx="3" cy="5" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="19" r="1"/></svg></span><b>أهم الأفكار</b><small>رتّب النقاط والمعلومات الأساسية.</small></button>
-      <button class="tool-card" data-tool="rewrite"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5z"/><path d="m13.8 6.7 3.5 3.5M4 4h7"/></svg></span><b>إعادة صياغة</b><small>حسّن النص مع الحفاظ على معناه.</small></button>
-      <button class="tool-card" data-tool="translate"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M12 4v2m-5 0c.5 5 3.5 8 8 10M17 6c-.5 5-3.5 8-8 10M5 20l5-8 5 8m-8-3h6"/></svg></span><b>ترجمة ذكية</b><small>ترجم النصوص ووضّح المصطلحات.</small></button>
-      <button class="tool-card" data-tool="quiz"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span><b>إنشاء اختبار</b><small>حوّل الدرس إلى أسئلة للمراجعة.</small></button>
-      <button class="tool-card" data-tool="flashcards"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>بطاقات مراجعة</b><small>جهّز سؤالاً وجواباً لتثبيت المعلومات.</small></button>
-      <button class="tool-card" data-tool="solve"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l8 8-8 8h12"/></svg></span><b>شرح المسائل</b><small>افهم طريقة الحل ومراحله.</small></button>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <div class="composer"><textarea id="prompt" placeholder="اكتب رسالتك هنا..." aria-label="رسالتك"></textarea>
+     <div class="composer-bottom"><div style="display:flex;gap:6px;flex-wrap:wrap">
+      <select id="dialect" aria-label="لغة الإجابة"><option value="اللهجة العراقية">عراقي</option><option value="العربية الفصحى">فصحى</option><option value="اللهجة المصرية">مصري</option><option value="اللهجة السعودية">سعودي</option><option value="اللهجة اللبنانية">لبناني</option><option value="اللهجة الفلسطينية">فلسطيني</option><option value="English">English</option></select>
+      <select id="length" aria-label="طول الإجابة"><option value="مختصرة">مختصر</option><option value="متوسطة" selected>متوسط</option><option value="مفصلة">مفصل</option></select>
+     </div><button class="send" id="send" onclick="sendMessage()" aria-label="إرسال">↑</button></div>
     </div>
-    <div class="section-head"><div><h2>ابدأ محادثة مع لُبّ</h2><p>اسأل، استفسر، أو اطلب شرح موضوع</p></div><a href="#" data-goto="assistant">فتح المساعد ←</a></div>
-    <div class="panel"><div class="panel-head"><b>مساعد لُبّ الذكي</b><small>مدعوم عبر Gemini</small></div><div class="editor"><textarea id="homePrompt" placeholder="مثلاً: اشرح لي قانون نيوتن الثاني بطريقة سهلة..." style="width:100%;min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#07152a;color:var(--txt);padding:14px;line-height:1.9;outline:none;font-size:12px"></textarea><div class="btn-row"><button class="primary" id="homeSend">ابدأ المحادثة ←</button></div></div></div>
-    <div class="section-head"><div><h2>مصمّم حتى يساعدك</h2><p>أدوات منظمة وتجربة استخدام هادئة</p></div></div>
-    <div class="feature-grid"><div class="feature"><b>فهم أوضح</b><p>حوّل المحتوى المعقد إلى شرح منظم وسهل المتابعة.</p></div><div class="feature"><b>تعلّم نشط</b><p>راجع معلوماتك بالأسئلة والبطاقات بدل القراءة فقط.</p></div><div class="feature"><b>مساحة مرتبة</b><p>اجمع أدواتك ونتائجك في مكان واحد.</p></div></div>
+   </section>
   </section>
-  <section class="page" id="page-assistant">
-    <div class="chat-wrap"><div class="chat-head"><img src="assets/images/lubb-bot-2.webp" alt="روبوت لُبّ"><div><b>لُبّ — مساعدك الذكي</b><small>● جاهز للمساعدة</small></div></div>
-      <div class="chat-messages" id="chatMessages"><div class="welcome"><img src="assets/images/lubb-bot-3.webp" alt="روبوت لُبّ"><h2>أهلاً! أنا <span style="color:#8bcaff">لُبّ</span></h2><p>شلون أگدر أساعدك اليوم؟ اسألني عن أي موضوع دراسي أو أرسل نصاً حتى ألخّصه أو أشرحه.</p></div></div>
-      <div class="chat-compose"><div class="compose-tools"><button data-chatmode="chat">محادثة</button><button data-chatmode="summarize">تلخيص</button><button data-chatmode="explain">شرح</button><button data-chatmode="translate">ترجمة</button><button data-chatmode="points">أهم الأفكار</button></div><div class="compose-row"><textarea id="chatInput" rows="1" placeholder="اكتب رسالتك إلى لُبّ..."></textarea><button class="send-btn" id="chatSend" aria-label="إرسال">➤</button></div><div class="chat-hint">قد يخطئ الذكاء الاصطناعي أحياناً؛ راجع المعلومات المهمة.</div><div class="notice" id="chatNotice"></div></div>
-    </div>
+  <div class="section-head"><h3>أدوات لُبّ الذكية <span>✦</span></h3><small style="color:var(--muted)">اختر الأداة وابدأ</small></div>
+  <section class="tool-grid">
+   <button class="tool-card" onclick="chooseTool('summarize')"><div class="tool-icon">▤</div><h4>تلخيص النصوص</h4><p>اختصر دروسك واستخرج أهم النقاط.</p><span class="tool-arrow">←</span></button>
+   <button class="tool-card" onclick="chooseTool('study')"><div class="tool-icon">🎓</div><h4>المساعد الأكاديمي</h4><p>افهم المفاهيم وتدرّب على المسائل.</p><span class="tool-arrow">←</span></button>
+   <button class="tool-card" onclick="chooseTool('translate')"><div class="tool-icon">文</div><h4>الترجمة المتقدمة</h4><p>ترجم النصوص مع مراعاة السياق.</p><span class="tool-arrow">←</span></button>
+   <button class="tool-card" onclick="chooseTool('analyze')"><div class="tool-icon">◈</div><h4>التحليل الذكي</h4><p>حلّل المعلومات واستخرج النتائج.</p><span class="tool-arrow">←</span></button>
+   <button class="tool-card" onclick="chooseTool('write')"><div class="tool-icon">✒</div><h4>الكتابة الذكية</h4><p>صغ أفكارك ونظّم نصوصك.</p><span class="tool-arrow">←</span></button>
+   <button class="tool-card" onclick="chooseTool('ideas')"><div class="tool-icon">✦</div><h4>استخراج الأفكار</h4><p>استخرج النقاط الرئيسية من النصوص.</p><span class="tool-arrow">←</span></button>
   </section>
-  <section class="page" id="page-study"><div class="hero"><div class="eyebrow">LEARNING STUDIO</div><h1>أدوات <span>الدراسة</span></h1><p>حوّل الدروس إلى أنشطة تساعدك على الفهم والمراجعة.</p></div><div class="quick-grid"><button class="tool-card" data-tool="quiz"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span><b>اختبارات ذكية</b><small>إنشاء أسئلة من محتوى الدرس.</small></button><button class="tool-card" data-tool="flashcards"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>بطاقات المراجعة</b><small>سؤال وجواب لتثبيت المعلومات.</small></button><button class="tool-card" data-tool="solve"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l8 8-8 8h12"/></svg></span><b>شرح المسائل</b><small>شرح خطوات الحل بوضوح.</small></button><button class="tool-card" data-tool="mindmap"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M6 8v8m12-8v8M8 18h8"/></svg></span><b>خريطة ذهنية</b><small>تنظيم الأفكار والعلاقات.</small></button></div><div class="section-head"><div><h2>مساحة الدراسة</h2><p>الأدوات الإضافية قيد التجهيز</p></div></div><div class="coming">✦<strong>مساحة الدراسة قيد التطوير</strong>يمكنك حالياً استخدام المحادثة لطلب أسئلة مراجعة أو بطاقات من أي درس.</div></section>
-  <section class="page" id="page-library"><div class="hero"><div class="eyebrow">YOUR KNOWLEDGE</div><h1>مكتبتي <span>الشخصية</span></h1><p>مكان واحد لتنظيم الملخصات والملاحظات التي تريد الرجوع إليها.</p></div><div class="coming">▣<strong>مكتبتك قيد التجهيز</strong>سيُضاف حفظ النتائج ومزامنتها في تحديث لاحق.</div></section>
-  <section class="page" id="page-files"><div class="hero"><div class="eyebrow">DOCUMENTS</div><h1>ملفاتي <span>ومستنداتي</span></h1><p>مساحة مخصصة للملفات والمستندات الدراسية.</p></div><div class="coming">▧<strong>رفع الملفات قيد التجهيز</strong>نعمل على تجهيز معالجة آمنة للملفات قبل تفعيلها.</div></section>
-  <section class="page" id="page-mindmap"><div class="hero"><div class="eyebrow">VISUAL THINKING</div><h1>الخرائط <span>الذهنية</span></h1><p>حوّل الأفكار الرئيسية إلى مخطط بصري مترابط.</p></div><div class="coming">⌘<strong>مولّد الخرائط الذهنية قيد التجهيز</strong>يمكنك طلب ترتيب أفكار الدرس كنقاط مترابطة من المساعد.</div></section>
-  <section class="page" id="page-settings">
-    <div class="hero"><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>خصّص طريقة ظهور لُبّ وأسلوب الإجابات بما يناسبك.</p><span class="hero-chip">✦ تغييراتك تُحفظ تلقائياً على هذا الجهاز</span></div>
-    <div class="settings-grid">
-      <div class="panel settings-panel"><div class="panel-head"><b>🎨 المظهر والقراءة</b><small>شكل المنصة</small></div><div class="settings-body">
-        <label class="setting-row" for="settingTheme"><span><b>المظهر</b><small>اختار الوضع اللي يناسبك</small></span><select id="settingTheme" class="setting-select"><option value="dark">ليلي</option><option value="light">نهاري</option></select></label>
-        <label class="setting-row" for="settingFont"><span><b>حجم الخط</b><small>تسهيل قراءة النصوص</small></span><select id="settingFont" class="setting-select"><option value="normal">عادي</option><option value="large">كبير</option></select></label>
-        <label class="setting-row" for="settingMotion"><span><b>الحركة والمؤثرات</b><small>تقليل الحركات داخل الموقع</small></span><input id="settingMotion" type="checkbox" class="setting-check"></label>
-      </div></div>
-      <div class="panel settings-panel"><div class="panel-head"><b>🌐 لغة إجابات لُبّ</b><small>أسلوب المحادثة</small></div><div class="settings-body">
-        <label class="setting-row" for="settingDialect"><span><b>لغة ولهجة الرد</b><small>يستخدمها المساعد عند الإجابة</small></span><select id="settingDialect" class="setting-select"><option value="iraqi">عراقي</option><option value="formal">العربية الفصحى</option><option value="egyptian">مصري</option><option value="saudi">سعودي</option><option value="lebanese">لبناني</option><option value="palestinian">فلسطيني</option><option value="english">English</option></select></label>
-        <div class="setting-note">هذا الاختيار يوجّه أسلوب ردود المساعد، ولا يغيّر لغة كل عناصر واجهة الموقع.</div>
-      </div></div>
-      <div class="panel settings-panel"><div class="panel-head"><b>🔗 الاتصال والخصوصية</b><small>خدمة الذكاء الاصطناعي</small></div><div class="settings-body">
-        <div class="setting-row"><span><b>خادم لُبّ</b><small>Cloudflare Worker</small></span><span class="connection-pill"><i></i> العنوان مضبوط</span></div>
-        <div class="setting-note">عنوان الخدمة محفوظ داخل الموقع. لا تضع مفتاح Gemini السري داخل هذا الملف أو في GitHub.</div>
-        <button class="ghost settings-reset" id="resetSettings" type="button">إعادة الإعدادات الافتراضية</button>
-        <div class="notice" id="settingsNotice" aria-live="polite">تُحفظ التغييرات تلقائياً على هذا الجهاز.</div>
-      </div></div>
-    </div>
-  </section>
-</main></div>
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+  <section class="stats"><div class="stats-slogan"><span>لُبّ</span> معك في كل فكرة<br><small style="color:var(--muted)">من الفكرة إلى الإنجاز</small></div><div class="stat"><strong>✦</strong><small>ذكاء يساعدك</small></div><div class="stat"><strong>∞</strong><small>أفكار وإمكانيات</small></div><div class="stat"><strong>24/7</strong><small>مساحة تعلمك</small></div></section>
+  <div class="footer">LUBB AI · تلخيص أذكى.. معرفة أعمق</div>
+ </div>
+</main>
+</div>
+<script>
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
-const labels={home:"الرئيسية",assistant:"المساعد الذكي",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
-let selectedMode="chat",latest="";
-const $=id=>document.getElementById(id);
-const SUPABASE_URL="https://srjwuobkhnfemgsrejpq.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a5AKTIzNw-fM9LiGqpuYHA_qptSPdb2";
-const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,restoringCloud=false;
-function authMessage(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9b9b":"var(--muted)";}}
-function supabaseErrorMessage(error,action){
- const message=error?.message||"خطأ غير معروف";
- const friendly={
-  "Invalid login credentials":"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "User already registered":"هذا البريد مسجّل مسبقاً.",
-  "Password should be at least 6 characters":"كلمة المرور لازم تكون 6 أحرف على الأقل.",
-  "Email not confirmed":"أكد بريدك الإلكتروني من الرسالة التي وصلتك أولاً.",
-  "Invalid email":"صيغة البريد الإلكتروني غير صحيحة."
- };
- return `تعذّر ${action}. ${friendly[message]||message}`;
-}
-async function saveCloudMessage(text,role,mode){
- if(!currentUser)return;
- const {error}=await supabase.from("chat_messages").insert({user_id:currentUser.id,text,role,mode:mode||"chat"});
- if(error)authMessage("تم تسجيل الدخول، لكن تعذّر حفظ المحادثة. تأكد من إعداد جداول Supabase.",true);
-}
-async function restoreCloudData(user){
- restoringCloud=true;
- try{
-  const pref=await supabase.from("user_settings").select("preferences").eq("user_id",user.id).maybeSingle();
-  if(pref.error)throw pref.error;
-  if(pref.data?.preferences){preferences={...defaultPreferences,...pref.data.preferences};applyPreferences();}
-  const result=await supabase.from("chat_messages").select("text,role,mode,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(100);
-  if(result.error)throw result.error;
-  if(result.data?.length){$("chatMessages").innerHTML="";result.data.forEach(m=>{if(typeof m.text==="string"&&["user","bot"].includes(m.role))addBubble(m.text,m.role);});}
- }catch(e){console.error("LUBB Supabase restore error:",e);authMessage("تم تسجيل الدخول، لكن مزامنة البيانات تحتاج إنشاء جداول Supabase. راجع خطوات الإعداد.",true);}
- finally{restoringCloud=false;}
-}
-
-function setPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("breadcrumb").textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
-document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();setPage(a.dataset.goto)}));
-function chooseMode(mode){selectedMode=mode;document.querySelectorAll("[data-chatmode]").forEach(b=>b.classList.toggle("active",b.dataset.chatmode===mode));}
-document.querySelectorAll("[data-chatmode]").forEach(b=>b.addEventListener("click",()=>chooseMode(b.dataset.chatmode)));
-function addBubble(text,who){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("chatMessages").appendChild(d);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;return d;}
-async function askLubb(text,mode="chat",noticeId="chatNotice"){
- if(!text.trim())return;
- const sendBtn=$("chatSend");sendBtn.disabled=true;
- if($("chatMessages").querySelector(".welcome"))$("chatMessages").innerHTML="";
- addBubble(text.trim(),"user");
- await saveCloudMessage(text.trim(),"user",mode);
- const pending=addBubble("لُبّ يفكر ويجهّز الإجابة...","bot");
- if(noticeId)$(noticeId).textContent="";
- try{
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:(dialectInstructions[preferences.dialect]||dialectInstructions.iraqi)+"\n\n"+text.trim(),mode})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
-  const result=data.result||data.summary||data.text||data.response||data.output;
-  if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
-  pending.textContent=result.trim();latest=result.trim();
-  await saveCloudMessage(result.trim(),"bot",mode);
- }catch(err){pending.textContent="ما كدرنا نحصل على إجابة هالمرة. "+(err.message||"تحقق من الاتصال وحاول مرة ثانية.");}
- finally{sendBtn.disabled=false;$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
-}
-$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chatInput").value="";askLubb(v,selectedMode);});
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
-$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value;if(!v.trim())return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
-document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage("assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}));
-$("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme==="light"?"dark":"light";savePreferences();});
-
-// User preferences: stored locally; no API secrets are stored here.
-const SETTINGS_KEY="lubb_user_preferences_v1";
-const defaultPreferences={theme:"dark",font:"normal",motion:false,dialect:"iraqi"};
-let preferences={...defaultPreferences};
-const dialectInstructions={
- iraqi:"أجب باللغة العربية باللهجة العراقية الواضحة والمفهومة.",
- formal:"أجب باللغة العربية الفصحى الواضحة.",
- egyptian:"أجب باللغة العربية باللهجة المصرية الواضحة.",
- saudi:"أجب باللغة العربية باللهجة السعودية الواضحة.",
- lebanese:"أجب باللغة العربية باللهجة اللبنانية الواضحة.",
- palestinian:"أجب باللغة العربية باللهجة الفلسطينية الواضحة.",
- english:"Answer in clear, natural English."
+const promptBox=document.getElementById("prompt"),messages=document.getElementById("messages"),sendButton=document.getElementById("send");
+let currentTool="chat";
+const tasks={
+ chat:"أجب عن سؤال المستخدم بوضوح ودقة.",
+ write:"ساعد المستخدم في الكتابة وصياغة الأفكار، وقدّم نصاً منظماً.",
+ analyze:"حلّل الموضوع أو النص واستخرج النتائج والنقاط المهمة.",
+ translate:"ترجم النص إلى اللغة المطلوبة أو اشرح معانيه مع الحفاظ على السياق.",
+ summarize:"لخّص النص الذي يقدمه المستخدم مع الاحتفاظ بالمعلومات الأساسية والعناوين والنقاط المهمة.",
+ study:"تصرف كمساعد أكاديمي. اشرح المفاهيم خطوة بخطوة وبأسلوب تعليمي واضح.",
+ creative:"ساعد في تطوير الأفكار الإبداعية واقترح حلولاً مبتكرة.",
+ ideas:"استخرج الأفكار الرئيسية والكلمات المفتاحية والنقاط المهمة من النص."
 };
-function applyPreferences(){
- document.body.classList.toggle("light",preferences.theme==="light");
- document.body.classList.toggle("large-text",preferences.font==="large");
- document.body.classList.toggle("reduce-motion",!!preferences.motion);
- document.documentElement.style.colorScheme=preferences.theme==="light"?"light":"dark";
- const theme=$("settingTheme"),font=$("settingFont"),motion=$("settingMotion"),dialect=$("settingDialect");
- if(theme)theme.value=preferences.theme;if(font)font.value=preferences.font;
- if(motion)motion.checked=!!preferences.motion;if(dialect)dialect.value=preferences.dialect;
+const placeholders={
+ chat:"اكتب سؤالك إلى لُبّ...",
+ write:"اكتب الفكرة أو النص الذي تريد تطويره...",
+ analyze:"أدخل النص أو الموضوع الذي تريد تحليله...",
+ translate:"أدخل النص الذي تريد ترجمته...",
+ summarize:"الصق الدرس أو النص الذي تريد تلخيصه...",
+ study:"اكتب سؤالك الدراسي...",
+ creative:"ما الفكرة الإبداعية التي تريد تطويرها؟",
+ ideas:"الصق النص لاستخراج أهم أفكاره..."
+};
+function chooseTool(tool,button){
+ currentTool=tasks[tool]?tool:"chat";
+ document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else {const nav=[...document.querySelectorAll(".nav")].find(x=>x.getAttribute("onclick")?.includes("'"+tool+"'"));if(nav)nav.classList.add("active");}
+ promptBox.placeholder=placeholders[currentTool];focusChat();
+ if(innerWidth<=650)document.getElementById("sidebar").classList.remove("open");
 }
-function savePreferences(){
- try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(preferences));}catch(e){}
- if(currentUser&&!restoringCloud){supabase.from("user_settings").upsert({user_id:currentUser.id,preferences},{onConflict:"user_id"}).then(({error})=>{if(error)authMessage("تعذّر مزامنة الإعدادات. تأكد من إعداد جداول Supabase.",true);});}
- applyPreferences();
- const notice=$("settingsNotice");if(notice)notice.textContent="✓ تم حفظ تفضيلاتك على هذا الجهاز.";
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
+function focusChat(){promptBox.focus();document.getElementById("chatPanel").scrollIntoView({behavior:"smooth",block:"center"})}
+function suggest(value){promptBox.value=value;focusChat()}
+function saveConversation(){
+ try{localStorage.setItem("lubb-chat-v2",JSON.stringify([...messages.children].map(el=>({text:el.dataset.text||el.textContent,type:el.classList.contains("user")?"user":"bot"}))))}catch(_){ }
 }
-try{const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(stored)preferences={...defaultPreferences,...stored};}catch(e){}
-applyPreferences();
-$("settingTheme").addEventListener("change",e=>{preferences.theme=e.target.value;savePreferences();});
-$("settingFont").addEventListener("change",e=>{preferences.font=e.target.value;savePreferences();});
-$("settingMotion").addEventListener("change",e=>{preferences.motion=e.target.checked;savePreferences();});
-$("settingDialect").addEventListener("change",e=>{preferences.dialect=e.target.value;savePreferences();});
-$("resetSettings").addEventListener("click",()=>{preferences={...defaultPreferences};savePreferences();});
-
-$("signInBtn").addEventListener("click",async()=>{
- const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||!password)return authMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);
- try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;}
- catch(e){console.error("LUBB Supabase sign-in error:",e);authMessage(supabaseErrorMessage(e,"تسجيل الدخول"),true);}
-});
-$("signUpBtn").addEventListener("click",async()=>{
- const email=$("authEmail").value.trim(),password=$("authPassword").value;
- if(!email||!password)return authMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);
- if(password.length<6)return authMessage("كلمة المرور لازم تكون 6 أحرف على الأقل.",true);
+function restoreConversation(){
+ try{const saved=JSON.parse(localStorage.getItem("lubb-chat-v2")||"[]");if(!Array.isArray(saved)||!saved.length)return;
+ document.getElementById("welcome").style.display="none";saved.forEach(item=>addMessage(item.text,item.type,false));
+ }catch(_){ }
+}
+function addMessage(text,type,persist=true){
+ const div=document.createElement("div");div.className="message "+type;div.dataset.text=text;
+ const content=document.createElement("span");content.textContent=text;div.appendChild(content);
+ if(type==="bot") {const copy=document.createElement("button");copy.type="button";copy.textContent="نسخ";copy.className="copy-answer";copy.style.cssText="display:block;margin-top:9px;border:1px solid #6571a0;background:#222b49;color:#d9dcff;border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer";copy.onclick=()=>{if(navigator.clipboard?.writeText){navigator.clipboard.writeText(text).then(()=>copy.textContent="تم النسخ").catch(()=>copy.textContent="انسخ يدوياً")}else copy.textContent="انسخ يدوياً"};div.appendChild(copy)}
+ messages.appendChild(div);div.scrollIntoView({behavior:"smooth",block:"nearest"});if(persist)saveConversation();return div;
+}
+function newChat(){messages.innerHTML="";localStorage.removeItem("lubb-chat-v2");document.getElementById("welcome").style.display="flex";promptBox.value="";currentTool="chat";promptBox.placeholder=placeholders.chat;promptBox.focus()}
+function showHistory(){const count=messages.children.length;alert(count?"المحادثة الحالية محفوظة على هذا الجهاز، وعدد الرسائل: "+count:"لا توجد رسائل محفوظة بعد. ابدأ محادثة حتى تظهر هنا.")}
+function showSettings(){alert("يمكنك تغيير اللهجة وطول الإجابة من القائمتين أسفل مربع الكتابة.")}
+async function sendMessage(){
+ const text=promptBox.value.trim();if(!text||sendButton.disabled)return;
+ document.getElementById("welcome").style.display="none";addMessage(text,"user");promptBox.value="";
+ sendButton.disabled=true;sendButton.textContent="…";const loading=addMessage("لُبّ يجهّز الإجابة...","bot");
+ const dialect=document.getElementById("dialect").value,length=document.getElementById("length").value;
+ const fullPrompt="أنت لُبّ، مساعد ذكي تعليمي ومفيد. أجب باستخدام "+dialect+
+ ". اجعل الإجابة "+length+"، وكن واضحاً ودقيقاً ومنظماً. لا تدّعِ أنك نفذت إجراءً أو فتحت ملفاً إذا لم تفعل. "+
+ (tasks[currentTool]||tasks.chat)+"\n\nرسالة المستخدم:\n"+text;
  try{
-  const {data,error}=await supabase.auth.signUp({email,password});
-  if(error)throw error;
-  if(data.session)authMessage("تم إنشاء حسابك وتسجيل الدخول بنجاح.");
-  else authMessage("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد، ثم ارجع وسجّل الدخول.");
- }catch(e){console.error("LUBB Supabase sign-up error:",e);authMessage(supabaseErrorMessage(e,"إنشاء الحساب"),true);}
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:fullPrompt})});
+  let data={};try{data=await response.json()}catch(_){}
+  if(!response.ok)throw new Error(data.error||("استجابة الخادم: "+response.status));
+  const answer=data.text||data.response||data.answer||data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if(typeof answer!=="string"||!answer.trim())throw new Error("لم تصل إجابة نصية من الخادم. تحقق من صيغة استجابة Worker.");
+  loading.textContent=answer;loading.dataset.text=answer;saveConversation();
+ }catch(error){
+  loading.textContent="تعذّر الاتصال بلُبّ حالياً.\n"+(error.message||"تحقق من الإنترنت وإعدادات Worker.");
+ }finally{sendButton.disabled=false;sendButton.textContent="↑";promptBox.focus()}
+}
+promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}});
+restoreConversation();
+document.getElementById("searchBox").addEventListener("keydown",e=>{
+ if(e.key==="Enter"){const q=e.target.value.trim();if(!q)return;const found=[...messages.children].some(m=>m.textContent.includes(q));alert(found?"تم العثور على النص داخل المحادثة.":"لم يتم العثور على النص داخل المحادثة.");}
 });
-$("resetPassBtn").addEventListener("click",async()=>{
- const email=$("authEmail").value.trim();
- if(!email)return authMessage("اكتب بريدك الإلكتروني أولاً حتى نرسل رابط الاستعادة.",true);
- try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});if(error)throw error;authMessage("إذا كان البريد مسجلاً، ستصلك رسالة لإعادة تعيين كلمة المرور.");}
- catch(e){console.error("LUBB Supabase password reset error:",e);authMessage(supabaseErrorMessage(e,"إرسال رسالة الاستعادة"),true);}
-});
-$("signOutBtn").addEventListener("click",async()=>{const {error}=await supabase.auth.signOut();if(error){console.error("LUBB Supabase sign-out error:",error);authMessage(supabaseErrorMessage(error,"تسجيل الخروج"),true);}});
-supabase.auth.onAuthStateChange(async(_event,session)=>{
- const user=session?.user||null;
- currentUser=user;
- $("signInBtn").hidden=!!user;$("signUpBtn").hidden=!!user;$("resetPassBtn").hidden=!!user;
- $("authEmail").hidden=!!user;$("authPassword").hidden=!!user;$("signOutBtn").hidden=!user;
- if(user){
-  authMessage("تم تسجيل الدخول: "+(user.email||"حسابك")+" — جارٍ مزامنة بياناتك...");
-  await restoreCloudData(user);
-  if($("authStatus").textContent.includes("جارٍ"))authMessage("تم تسجيل الدخول. بياناتك محفوظة ضمن حسابك.");
- }else{authMessage("سجّل الدخول حتى تتمكن من مزامنة محادثاتك وإعداداتك.");}
-});
-
-
 </script>
-</body></html>
+</body>
+</html>
