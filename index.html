@@ -535,7 +535,7 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
         <label class="setting-row" for="settingMotion"><span><b>الحركة والمؤثرات</b><small>تقليل الحركات داخل الموقع</small></span><input id="settingMotion" type="checkbox" class="setting-check"></label>
       </div></div>
       <div class="panel settings-panel"><div class="panel-head"><b>🌐 لغة إجابات لُبّ</b><small>أسلوب المحادثة</small></div><div class="settings-body">
-        <label class="setting-row" for="settingDialect"><span><b>لغة ولهجة الرد</b><small>يستخدمها المساعد عند الإجابة</small></span><select id="settingDialect" class="setting-select"><option value="iraqi">عراقي</option><option value="formal">العربية الفصحى</option><option value="egyptian">مصري</option><option value="saudi">سعودي</option><option value="lebanese">لبناني</option><option value="palestinian">فلسطيني</option><option value="english">English</option></select></label>
+        <label class="setting-row" for="settingDialect"><span><b>لغة ولهجة الرد</b><small>يستخدمها المساعد عند الإجابة</small></span><select id="settingDialect" class="setting-select"><option value="iraqi">🇮🇶 عراقي</option><option value="formal">العربية الفصحى</option><option value="english">English</option></select></label>
         <div class="setting-note">هذا الاختيار يوجّه أسلوب ردود المساعد، ولا يغيّر لغة كل عناصر واجهة الموقع.</div>
       </div></div>
       <div class="panel settings-panel"><div class="panel-head"><b>🔗 الاتصال والخصوصية</b><small>خدمة الذكاء الاصطناعي</small></div><div class="settings-body">
@@ -549,7 +549,6 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
 </main></div>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { dialectInstructions } from "./dialects.js";
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
 const IMAGE_API_URL="https://lubb-image-ai.lyy33446.workers.dev";
@@ -582,7 +581,7 @@ async function restoreCloudData(user){
  try{
   const pref=await supabase.from("user_settings").select("preferences").eq("user_id",user.id).maybeSingle();
   if(pref.error)throw pref.error;
-  if(pref.data?.preferences){preferences={...defaultPreferences,...pref.data.preferences};applyPreferences();}
+  if(pref.data?.preferences){preferences={...defaultPreferences,...pref.data.preferences};if(!["iraqi","formal","english"].includes(preferences.dialect))preferences.dialect="iraqi";applyPreferences();}
   const result=await supabase.from("chat_messages").select("text,role,mode,created_at").eq("user_id",user.id).order("created_at",{ascending:true}).limit(100);
   if(result.error)throw result.error;
   if(result.data?.length){$("chatMessages").innerHTML="";result.data.forEach(m=>{if(typeof m.text==="string"&&["user","bot"].includes(m.role))addBubble(m.text,m.role);});}
@@ -637,7 +636,7 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
    const btn=document.createElement("button");btn.type="button";btn.textContent="عرض الخريطة الذهنية";btn.className="primary";btn.style.marginTop="10px";btn.addEventListener("click",()=>setPage("mindmap"));pending.appendChild(btn);
    await saveCloudMessage("تم إنشاء خريطة ذهنية: "+(mapData.title||topic),"bot","mindmap");return;
   }
-  const chatPrompt=(dialectInstructions[preferences.dialect]||dialectInstructions.iraqi)+"\n\n"+text.trim();
+  const chatPrompt=text.trim();
   const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,mode,dialect:preferences.dialect,language:preferences.dialect})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
@@ -713,7 +712,11 @@ $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme=
 const SETTINGS_KEY="lubb_user_preferences_v1";
 const defaultPreferences={theme:"dark",font:"normal",motion:false,dialect:"iraqi"};
 let preferences={...defaultPreferences};
-
+const dialectInstructions={
+ iraqi:"أجب باللهجة العراقية الطبيعية والواضحة، من دون خلط لهجات أو حشر مفردات عامية. في الشرح الدراسي استخدم المصطلحات العلمية الصحيحة واشرحها بعراقي بسيط.",
+ formal:"أجب باللغة العربية الفصحى المعاصرة الواضحة والسليمة.",
+ english:"Answer in clear, natural English."
+};
 function applyPreferences(){
  document.body.classList.toggle("light",preferences.theme==="light");
  document.body.classList.toggle("large-text",preferences.font==="large");
@@ -729,7 +732,13 @@ function savePreferences(){
  applyPreferences();
  const notice=$("settingsNotice");if(notice)notice.textContent="✓ تم حفظ تفضيلاتك على هذا الجهاز.";
 }
-try{const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(stored)preferences={...defaultPreferences,...stored};}catch(e){}
+try{
+ const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");
+ if(stored){
+  preferences={...defaultPreferences,...stored};
+  if(!["iraqi","formal","english"].includes(preferences.dialect))preferences.dialect="iraqi";
+ }
+}catch(e){}
 applyPreferences();
 $("settingTheme").addEventListener("change",e=>{preferences.theme=e.target.value;savePreferences();});
 $("settingFont").addEventListener("change",e=>{preferences.font=e.target.value;savePreferences();});
