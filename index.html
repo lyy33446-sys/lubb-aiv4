@@ -602,14 +602,24 @@ function addImageBubble(dataUrl, prompt){
  const link=document.createElement("a");link.className="download-chat-image";link.href=dataUrl;link.download="lubb-generated-image.jpg";link.textContent="تنزيل الصورة";wrap.appendChild(link);
  $("chatMessages").appendChild(wrap);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-function isImageRequest(text){return /(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم).{0,35}(?:صورة|صور|تصميم|رسمة)|(?:صورة|صور|رسمة).{0,35}(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/i.test(text);}
+function isImageRequest(text){return /(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم|ابتكر|كوّن).{0,70}(?:صورة|صور|تصميم|رسمة)|(?:صورة|صور|رسمة|تصميم).{0,70}(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم|ابتكر|كوّن)/i.test(String(text||""));}
 function isMindmapRequest(text){return /(?:خريطة|خرائط).{0,20}(?:ذهنية|مفاهيم)|(?:ذهنية|مفاهيم).{0,20}(?:خريطة|خرائط)|سو[ّي]?لي.{0,20}خريطة/i.test(text);}
 function imagePromptFromChat(text){return text.replace(/^(?:يا\s*)?(?:لُبّ|لب|lubb)[،,:\s]*/i,"").replace(/(?:ممكن|رجاءً|رجاء|لو سمحت|اصنعلي|اصنع لي|أنشئ لي|انشئ لي|سويلي|سوّيلي|ارسملي|ارسم لي|صمملي|صمم لي|اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/gi," ").replace(/(?:صورة|صور|رسمة|تصميم)/gi," ").replace(/\s+/g," ").trim()||text.trim();}
+async function translateImagePromptToEnglish(prompt){
+ const instruction="Convert the user's image description into a detailed, faithful English prompt for an image-generation model. Preserve every requested subject, action, setting, style, colors, composition, and constraints. Do not invent extra subjects. Output ONLY the English prompt, with no explanation or quotation marks. User description: "+prompt;
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:instruction,message:instruction,text:instruction,mode:"image_prompt"})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذّر تحويل وصف الصورة إلى الإنجليزية.");
+ const translated=data.reply||data.result||data.response||data.text||data.output;
+ if(typeof translated!=="string"||!translated.trim())throw new Error("ما وصل وصف إنكليزي من خدمة الذكاء الاصطناعي.");
+ return translated.trim().replace(/^```(?:text)?\s*/i,"").replace(/```$/," ").trim();
+}
 async function generateImage(prompt, onStatus=()=>{}){
- const clean=prompt.trim();if(!clean)throw new Error("اكتب وصف الصورة أولاً.");
- // Keep the user's requested subject and details intact; add only quality/composition guidance.
- const enhanced=clean+". Follow the described subject and details closely. Do not add unrelated objects. Clear composition, coherent anatomy and perspective, high detail.";
+ const clean=String(prompt||"").trim();if(!clean)throw new Error("اكتب وصف الصورة أولاً.");
+ onStatus("لُبّ يترجم وصفك إلى الإنجليزية حتى يفهمه مولّد الصور...");
+ const englishPrompt=await translateImagePromptToEnglish(clean);
  onStatus("جارٍ إنشاء الصورة حسب وصفك...");
+ const enhanced=englishPrompt+". Follow the described subject and details closely. Do not add unrelated objects. Clear composition, coherent anatomy and perspective, high detail.";
  const response=await fetch(IMAGE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:enhanced})});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الصورة (HTTP "+response.status+").");
@@ -617,7 +627,8 @@ async function generateImage(prompt, onStatus=()=>{}){
  return data.image;
 }
 async function askLubb(text,mode="chat",noticeId="chatNotice"){
- if(!text.trim())return;
+ text=String(text??"").trim();
+ if(!text){if(noticeId&&$(noticeId))$(noticeId).textContent="اكتب رسالتك أولاً.";return;}
  const sendBtn=$("chatSend");sendBtn.disabled=true;
  if($("chatMessages").querySelector(".welcome"))$("chatMessages").innerHTML="";
  addBubble(text.trim(),"user");await saveCloudMessage(text.trim(),"user",mode);
@@ -631,11 +642,12 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
    pending.textContent="حتى أسوي خريطة دقيقة، الصق نص الدرس أو أهم نقاطه داخل صفحة الخرائط الذهنية.";
    const btn=document.createElement("button");btn.type="button";btn.textContent="فتح الخرائط الذهنية";btn.className="primary";btn.style.marginTop="10px";btn.addEventListener("click",()=>{setPage("mindmap");$("mindmapInput").value=text.replace(/.*?(?:خريطة|خرائط)\s*(?:ذهنية|مفاهيم)\s*(?:عن|لـ|حول)?/i,"").trim();});pending.appendChild(btn);return;
   }
-  const chatPrompt=(dialectInstructions[preferences.dialect]||dialectInstructions.iraqi)+"\n\n"+text.trim();
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,mode})});
+  const languageRule=dialectInstructions[preferences.dialect]||dialectInstructions.iraqi;
+  const chatPrompt="التزم باللغة/اللهجة التالية في كامل الإجابة: "+languageRule+"\nإذا كان السؤال بالعربية فأجب بالعربية وفق اللهجة المحددة، ولا تنتقل إلى الإنجليزية إلا إذا طلب المستخدم ذلك صراحة.\n\nرسالة الطالب: "+text;
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,content:chatPrompt,mode})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
-  const result=data.reply||data.result||data.summary||data.text||data.response||data.output;
+  const result=data.reply||data.result||data.summary||data.text||data.response||data.output||data.content;
   if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
   pending.textContent=result.trim();latest=result.trim();await saveCloudMessage(result.trim(),"bot",mode);
  }catch(err){
@@ -643,9 +655,9 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
   pending.textContent="ما كدرنا نحصل على إجابة هالمرة. "+msg;pending.classList.add("chat-error");
  }finally{sendBtn.disabled=false;$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
 }
-$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chatInput").value="";askLubb(v,selectedMode);});
+$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value.trim();if(!v){$("chatNotice").textContent="اكتب رسالتك أولاً.";return;}$("chatInput").value="";askLubb(v,selectedMode);});
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
-$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value;if(!v.trim())return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
+$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value.trim();if(!v)return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage(mode==="mindmap"?"mindmap":"assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};if(mode!=="mindmap"){chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}}));
 
 // Dedicated image generator and chat-integrated image requests share one function.
@@ -654,7 +666,7 @@ imageButton.addEventListener("click",async()=>{
  const prompt=$("imagePrompt").value.trim(),status=$("imageStatus"),resultBox=$("imageResult"),preview=$("generatedImage"),download=$("downloadGeneratedImage");
  if(!prompt){status.textContent="اكتب وصف الصورة أولاً.";return;}
  imageButton.disabled=true;imageButton.textContent="جارٍ إنشاء الصورة...";status.textContent="قد يستغرق إنشاء الصورة بضع لحظات.";resultBox.style.display="none";
- try{const image=await generateImage(prompt);preview.src=image;download.href=image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";}
+ try{const image=await generateImage(prompt,msg=>status.textContent=msg);preview.src=image;download.href=image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";}
  catch(error){status.textContent="تعذّر إنشاء الصورة: "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");}
  finally{imageButton.disabled=false;imageButton.textContent="✦ أنشئ الصورة";}
 });
