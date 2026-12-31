@@ -549,6 +549,7 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
 </main></div>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { getDialectContext } from "./dialects.js";
 "use strict";
 const API_URL="https://lubb-api.lyy33446.workers.dev";
 const IMAGE_API_URL="https://lubb-image-ai.lyy33446.workers.dev";
@@ -637,7 +638,7 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
    await saveCloudMessage("تم إنشاء خريطة ذهنية: "+(mapData.title||topic),"bot","mindmap");return;
   }
   const chatPrompt=text.trim();
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,mode,dialect:preferences.dialect,language:preferences.dialect})});
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,mode,dialect:preferences.dialect,language:preferences.dialect,dialectContext:getDialectContext(preferences.dialect)})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
   const result=data.reply||data.result||data.summary||data.text||data.response||data.output;
@@ -668,7 +669,7 @@ imageButton.addEventListener("click",async()=>{
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 async function requestMindmap(source){
  const prompt="حوّل الموضوع التالي إلى خريطة ذهنية تعليمية حقيقية ومنظمة. لا تكرر النص كما هو ولا تكتفِ بتقسيمه إلى جمل. استخرج الفكرة المركزية، ثم 4 إلى 7 فروع رئيسية، وتحت كل فرع من 2 إلى 4 نقاط فرعية قصيرة ودقيقة. إذا كان الموضوع عنواناً فقط، أنشئ محتوى تعليمياً صحيحاً من معرفتك ولا تطلب من الطالب لصق النص. أعد النتيجة حصراً بصيغة JSON صالحة دون Markdown وبهذا الشكل: {\"title\":\"عنوان الخريطة\",\"branches\":[{\"title\":\"اسم الفرع\",\"items\":[\"نقطة فرعية\",\"نقطة فرعية\"]}]}. الموضوع: "+source;
- const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,text:prompt,message:prompt,mode:"mindmap",dialect:preferences.dialect,language:preferences.dialect})});
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,text:prompt,message:prompt,mode:"mindmap",dialect:preferences.dialect,language:preferences.dialect,dialectContext:getDialectContext(preferences.dialect)})});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الخريطة (HTTP "+response.status+").");
  const raw=data.reply||data.response||data.text||data.result||"";
@@ -712,11 +713,7 @@ $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme=
 const SETTINGS_KEY="lubb_user_preferences_v1";
 const defaultPreferences={theme:"dark",font:"normal",motion:false,dialect:"iraqi"};
 let preferences={...defaultPreferences};
-const dialectInstructions={
- iraqi:"أجب باللهجة العراقية الطبيعية والواضحة، من دون خلط لهجات أو حشر مفردات عامية. في الشرح الدراسي استخدم المصطلحات العلمية الصحيحة واشرحها بعراقي بسيط.",
- formal:"أجب باللغة العربية الفصحى المعاصرة الواضحة والسليمة.",
- english:"Answer in clear, natural English."
-};
+
 function applyPreferences(){
  document.body.classList.toggle("light",preferences.theme==="light");
  document.body.classList.toggle("large-text",preferences.font==="large");
@@ -732,13 +729,7 @@ function savePreferences(){
  applyPreferences();
  const notice=$("settingsNotice");if(notice)notice.textContent="✓ تم حفظ تفضيلاتك على هذا الجهاز.";
 }
-try{
- const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");
- if(stored){
-  preferences={...defaultPreferences,...stored};
-  if(!["iraqi","formal","english"].includes(preferences.dialect))preferences.dialect="iraqi";
- }
-}catch(e){}
+try{const stored=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(stored){preferences={...defaultPreferences,...stored};if(!["iraqi","formal","english"].includes(preferences.dialect))preferences.dialect="iraqi";}}catch(e){}
 applyPreferences();
 $("settingTheme").addEventListener("change",e=>{preferences.theme=e.target.value;savePreferences();});
 $("settingFont").addEventListener("change",e=>{preferences.font=e.target.value;savePreferences();});
