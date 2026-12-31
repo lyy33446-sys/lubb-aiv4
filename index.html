@@ -166,6 +166,13 @@ main{padding:28px clamp(18px,3vw,48px) 52px}.topbar{margin-bottom:25px}.crumb{fo
 @media(max-width:390px){.hero-robot{width:68px;height:82px;flex-basis:68px}.hero h1{font-size:23px}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tool-card{padding:11px;min-height:124px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* LUBB upgrade: visual mind maps and chat media */
+.image-studio{max-width:1100px;margin:18px auto 0;padding:22px;border:1px solid rgba(165,185,226,.16);border-radius:22px;background:linear-gradient(145deg,rgba(23,34,57,.96),rgba(12,20,36,.98));box-shadow:0 18px 48px rgba(0,0,0,.16)}
+.image-studio textarea,.mindmap-input{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#091629;color:var(--txt);padding:14px;line-height:1.9;font:inherit}
+.image-studio h3{margin:0 0 7px}.image-studio p{color:var(--muted);font-size:12px;line-height:1.8}.image-result img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:15px;margin-top:15px}.mindmap-panel{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(22,32,54,.96),rgba(11,19,34,.98));margin-top:16px}.mindmap-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.mindmap-actions button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#9bf4d5,#70dff0 52%,#a5a0ff);color:#101a2c;font-weight:700}.mindmap-canvas{margin-top:18px;min-height:180px;display:none;gap:12px;flex-wrap:wrap;align-items:stretch;justify-content:center}.mindmap-center{width:100%;text-align:center;font-weight:800;color:#e9f5ff;padding:13px;border:1px solid #7d9cff55;border-radius:14px;background:#293b65}.mindmap-branch{flex:1 1 180px;min-width:140px;padding:14px;border:1px solid rgba(128,220,220,.25);border-radius:14px;background:rgba(42,76,94,.32);color:var(--txt);line-height:1.8;font-size:12px}.mindmap-branch b{display:block;color:#9debdc;margin-bottom:6px}.bubble .chat-generated-image{display:block;max-width:min(100%,420px);border-radius:14px;margin-top:10px}.bubble .download-chat-image{display:inline-block;margin-top:8px;color:#9ceee0;text-decoration:underline}.chat-error{color:#ffc3b8}.image-status{font-size:11px;color:var(--muted)}
+@media(max-width:700px){.image-studio,.mindmap-panel{padding:14px;border-radius:17px}.mindmap-branch{flex-basis:100%}.mindmap-actions button{width:100%}}
+
 </style>
 
 <style id="lubb-cosmic-editorial-v3">
@@ -487,12 +494,12 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
       <button class="tool-card" data-tool="solve"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l8 8-8 8h12"/></svg></span><b>شرح المسائل</b><small>افهم طريقة الحل ومراحله.</small></button>
     </div>
     <div class="section-head"><div><h2>ابدأ محادثة مع لُبّ</h2><p>اسأل، استفسر، أو اطلب شرح موضوع</p></div><a href="#" data-goto="assistant">فتح المساعد ←</a></div>
-    <div class="panel"><div class="panel-head"><b>مساعد لُبّ الذكي</b><small>مدعوم عبر Gemini</small></div><div class="editor"><textarea id="homePrompt" placeholder="مثلاً: اشرح لي قانون نيوتن الثاني بطريقة سهلة..." style="width:100%;min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#07152a;color:var(--txt);padding:14px;line-height:1.9;outline:none;font-size:12px"></textarea><div class="btn-row"><button class="primary" id="homeSend">ابدأ المحادثة ←</button></div></div></div>
+    <div class="panel"><div class="panel-head"><b>مساعد لُبّ الذكي</b><small>مساعد لُبّ الذكي</small></div><div class="editor"><textarea id="homePrompt" placeholder="مثلاً: اشرح لي قانون نيوتن الثاني بطريقة سهلة..." style="width:100%;min-height:90px;resize:vertical;border:1px solid var(--line);border-radius:13px;background:#07152a;color:var(--txt);padding:14px;line-height:1.9;outline:none;font-size:12px"></textarea><div class="btn-row"><button class="primary" id="homeSend">ابدأ المحادثة ←</button></div></div></div>
     <div class="section-head"><div><h2>مصمّم حتى يساعدك</h2><p>أدوات منظمة وتجربة استخدام هادئة</p></div></div>
     <div class="feature-grid"><div class="feature"><b>فهم أوضح</b><p>حوّل المحتوى المعقد إلى شرح منظم وسهل المتابعة.</p></div><div class="feature"><b>تعلّم نشط</b><p>راجع معلوماتك بالأسئلة والبطاقات بدل القراءة فقط.</p></div><div class="feature"><b>مساحة مرتبة</b><p>اجمع أدواتك ونتائجك في مكان واحد.</p></div></div>
   </section>
   <section class="page active" id="page-assistant">
-    <div class="chat-wrap"><div class="chat-head"><div class="chat-brandline"><span class="brand-orb">✦</span><div><b>LUBB <em>AI</em></b><small>مساحة تفكيرك ومعرفتك</small></div></div><div class="chat-head-separator"></div><div class="chat-head-status"><img src="assets/images/avatar-robot.png" alt="روبوت لُبّ"><div><b>لُبّ — مساعدك الذكي</b><small><span class="online-dot"></span> متصل وجاهز</small></div></div></div>
+    <div class="chat-wrap"><div class="chat-head"><div class="chat-brandline"><span class="brand-orb">✦</span><div><b>LUBB <em>AI</em></b><small>مساحة تفكيرك ومعرفتك</small></div></div><div class="chat-head-separator"></div><div class="chat-head-status"><img src="assets/images/avatar-robot.png" alt="روبوت لُبّ"><div><b>لُبّ — مساعدك الذكي</b><small><span class="online-dot"></span> جاهز للمساعدة</small></div></div></div>
       <div class="chat-messages" id="chatMessages"><div class="welcome">
 <img src="assets/images/avatar-robot.png" alt="روبوت لُبّ">
 <div class="welcome-kicker"><span class="online-dot"></span> مساعدك الذكي جاهز</div>
@@ -518,7 +525,7 @@ body>.app>main{display:block!important;visibility:visible!important;opacity:1!im
   <section class="page" id="page-study"><div class="hero"><div class="eyebrow">LEARNING STUDIO</div><h1>أدوات <span>الدراسة</span></h1><p>حوّل الدروس إلى أنشطة تساعدك على الفهم والمراجعة.</p></div><div class="quick-grid"><button class="tool-card" data-tool="quiz"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/><circle cx="12" cy="12" r="10"/></svg></span><b>اختبارات ذكية</b><small>إنشاء أسئلة من محتوى الدرس.</small></button><button class="tool-card" data-tool="flashcards"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>بطاقات المراجعة</b><small>سؤال وجواب لتثبيت المعلومات.</small></button><button class="tool-card" data-tool="solve"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l8 8-8 8h12"/></svg></span><b>شرح المسائل</b><small>شرح خطوات الحل بوضوح.</small></button><button class="tool-card" data-tool="mindmap"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h8M6 8v8m12-8v8M8 18h8"/></svg></span><b>خريطة ذهنية</b><small>تنظيم الأفكار والعلاقات.</small></button></div><div class="section-head"><div><h2>مساحة الدراسة</h2><p>الأدوات الإضافية قيد التجهيز</p></div></div><div class="coming">✦<strong>مساحة الدراسة قيد التطوير</strong>يمكنك حالياً استخدام المحادثة لطلب أسئلة مراجعة أو بطاقات من أي درس.</div></section>
   <section class="page" id="page-library"><div class="hero"><div class="eyebrow">YOUR KNOWLEDGE</div><h1>مكتبتي <span>الشخصية</span></h1><p>مكان واحد لتنظيم الملخصات والملاحظات التي تريد الرجوع إليها.</p></div><div class="coming">▣<strong>مكتبتك قيد التجهيز</strong>سيُضاف حفظ النتائج ومزامنتها في تحديث لاحق.</div></section>
   <section class="page" id="page-files"><div class="hero"><div class="eyebrow">DOCUMENTS</div><h1>ملفاتي <span>ومستنداتي</span></h1><p>مساحة مخصصة للملفات والمستندات الدراسية.</p></div><div class="coming">▧<strong>رفع الملفات قيد التجهيز</strong>نعمل على تجهيز معالجة آمنة للملفات قبل تفعيلها.</div></section>
-  <section class="page" id="page-mindmap"><div class="hero"><div class="eyebrow">VISUAL THINKING</div><h1>الخرائط <span>الذهنية</span></h1><p>حوّل الأفكار الرئيسية إلى مخطط بصري مترابط.</p></div><div class="coming">⌘<strong>مولّد الخرائط الذهنية قيد التجهيز</strong>يمكنك طلب ترتيب أفكار الدرس كنقاط مترابطة من المساعد.</div></section>
+  <section class="page" id="page-mindmap"><div class="hero"><div class="eyebrow">VISUAL THINKING</div><h1>الخرائط <span>الذهنية</span></h1><p>حوّل محتوى درسك إلى خريطة مرئية بفروع واضحة، ويمكنك أيضاً طلبها من محادثة لُبّ.</p></div><div class="mindmap-panel"><h3>🧠 أنشئ خريطة ذهنية</h3><p>اكتب عنوان الدرس أو الصق فقرة منه. الأفضل لصق محتوى الدرس حتى تكون الفروع مرتبطة بمعلوماتك.</p><textarea id="mindmapInput" class="mindmap-input" placeholder="مثال: الجهاز الهضمي: الفم، المريء، المعدة، الأمعاء الدقيقة، الأمعاء الغليظة..."></textarea><div class="mindmap-actions"><button type="button" id="buildMindmapBtn">✦ إنشاء الخريطة</button><button type="button" id="downloadMindmapBtn" class="ghost" disabled>تنزيل الخريطة SVG</button><span id="mindmapStatus" class="image-status">الخريطة تُرتّب النص إلى فروع مرئية.</span></div><div id="mindmapCanvas" class="mindmap-canvas" aria-live="polite"></div></div></section>
   <section class="page" id="page-settings">
     <div class="hero"><div class="eyebrow">PREFERENCES</div><h1>إعدادات <span>لُبّ</span></h1><p>خصّص طريقة ظهور لُبّ وأسلوب الإجابات بما يناسبك.</p><span class="hero-chip">✦ تغييراتك تُحفظ تلقائياً على هذا الجهاز</span></div>
     <div class="settings-grid">
@@ -588,45 +595,90 @@ document.querySelectorAll("[data-goto]").forEach(a=>a.addEventListener("click",e
 function chooseMode(mode){selectedMode=mode;document.querySelectorAll("[data-chatmode]").forEach(b=>b.classList.toggle("active",b.dataset.chatmode===mode));}
 document.querySelectorAll("[data-chatmode]").forEach(b=>b.addEventListener("click",()=>chooseMode(b.dataset.chatmode)));
 function addBubble(text,who){const d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("chatMessages").appendChild(d);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;return d;}
+function addImageBubble(dataUrl, prompt){
+ const wrap=document.createElement("div");wrap.className="bubble bot";
+ const label=document.createElement("div");label.textContent="✦ تم إنشاء الصورة حسب طلبك:";wrap.appendChild(label);
+ const img=document.createElement("img");img.className="chat-generated-image";img.alt="صورة أنشأها لُبّ";img.src=dataUrl;wrap.appendChild(img);
+ const link=document.createElement("a");link.className="download-chat-image";link.href=dataUrl;link.download="lubb-generated-image.jpg";link.textContent="تنزيل الصورة";wrap.appendChild(link);
+ $("chatMessages").appendChild(wrap);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
+}
+function isImageRequest(text){return /(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم).{0,35}(?:صورة|صور|تصميم|رسمة)|(?:صورة|صور|رسمة).{0,35}(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/i.test(text);}
+function isMindmapRequest(text){return /(?:خريطة|خرائط).{0,20}(?:ذهنية|مفاهيم)|(?:ذهنية|مفاهيم).{0,20}(?:خريطة|خرائط)|سو[ّي]?لي.{0,20}خريطة/i.test(text);}
+function imagePromptFromChat(text){return text.replace(/^(?:يا\s*)?(?:لُبّ|لب|lubb)[،,:\s]*/i,"").replace(/(?:ممكن|رجاءً|رجاء|لو سمحت|اصنعلي|اصنع لي|أنشئ لي|انشئ لي|سويلي|سوّيلي|ارسملي|ارسم لي|صمملي|صمم لي|اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/gi," ").replace(/(?:صورة|صور|رسمة|تصميم)/gi," ").replace(/\s+/g," ").trim()||text.trim();}
+async function generateImage(prompt, onStatus=()=>{}){
+ const clean=prompt.trim();if(!clean)throw new Error("اكتب وصف الصورة أولاً.");
+ // Keep the user's requested subject and details intact; add only quality/composition guidance.
+ const enhanced=clean+". Follow the described subject and details closely. Do not add unrelated objects. Clear composition, coherent anatomy and perspective, high detail.";
+ onStatus("جارٍ إنشاء الصورة حسب وصفك...");
+ const response=await fetch(IMAGE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:enhanced})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الصورة (HTTP "+response.status+").");
+ if(!data.success||typeof data.image!=="string"||!data.image.startsWith("data:image/"))throw new Error(data.error||"استجابة خادم الصور غير مكتملة.");
+ return data.image;
+}
 async function askLubb(text,mode="chat",noticeId="chatNotice"){
  if(!text.trim())return;
  const sendBtn=$("chatSend");sendBtn.disabled=true;
  if($("chatMessages").querySelector(".welcome"))$("chatMessages").innerHTML="";
- addBubble(text.trim(),"user");
- await saveCloudMessage(text.trim(),"user",mode);
- const pending=addBubble("لُبّ يفكر ويجهّز الإجابة...","bot");
- if(noticeId)$(noticeId).textContent="";
+ addBubble(text.trim(),"user");await saveCloudMessage(text.trim(),"user",mode);
+ const pending=addBubble("لُبّ يفكر ويجهّز الإجابة...","bot");if(noticeId)$(noticeId).textContent="";
  try{
+  if(isImageRequest(text)){
+   const prompt=imagePromptFromChat(text);pending.textContent="لُبّ يحوّل طلبك إلى مولّد الصور...";
+   const image=await generateImage(prompt);pending.remove();addImageBubble(image,prompt);await saveCloudMessage("تم إنشاء صورة: "+prompt,"bot","image");return;
+  }
+  if(isMindmapRequest(text)){
+   pending.textContent="حتى أسوي خريطة دقيقة، الصق نص الدرس أو أهم نقاطه داخل صفحة الخرائط الذهنية.";
+   const btn=document.createElement("button");btn.type="button";btn.textContent="فتح الخرائط الذهنية";btn.className="primary";btn.style.marginTop="10px";btn.addEventListener("click",()=>{setPage("mindmap");$("mindmapInput").value=text.replace(/.*?(?:خريطة|خرائط)\s*(?:ذهنية|مفاهيم)\s*(?:عن|لـ|حول)?/i,"").trim();});pending.appendChild(btn);return;
+  }
   const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:(dialectInstructions[preferences.dialect]||dialectInstructions.iraqi)+"\n\n"+text.trim(),mode})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
   const result=data.result||data.summary||data.text||data.response||data.output;
   if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
-  pending.textContent=result.trim();latest=result.trim();
-  await saveCloudMessage(result.trim(),"bot",mode);
- }catch(err){pending.textContent="ما كدرنا نحصل على إجابة هالمرة. "+(err.message||"تحقق من الاتصال وحاول مرة ثانية.");}
- finally{sendBtn.disabled=false;$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
+  pending.textContent=result.trim();latest=result.trim();await saveCloudMessage(result.trim(),"bot",mode);
+ }catch(err){
+  const msg=err instanceof TypeError?"تعذّر الاتصال بخادم لُبّ. غالباً عنوان الخادم أو إعدادات CORS تحتاج إصلاحاً.":(err.message||"تحقق من الاتصال وحاول مرة ثانية.");
+  pending.textContent="ما كدرنا نحصل على إجابة هالمرة. "+msg;pending.classList.add("chat-error");
+ }finally{sendBtn.disabled=false;$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
 }
 $("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chatInput").value="";askLubb(v,selectedMode);});
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
 $("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value;if(!v.trim())return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
-document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage("assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}));
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage(mode==="mindmap"?"mindmap":"assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};if(mode!=="mindmap"){chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}}));
 
-// Image generation uses its own Cloudflare Worker; the existing chat connection remains unchanged.
+// Dedicated image generator and chat-integrated image requests share one function.
 const imageButton=$("generateImageBtn");
 imageButton.addEventListener("click",async()=>{
- const prompt=$("imagePrompt").value.trim();
- const status=$("imageStatus"),resultBox=$("imageResult"),preview=$("generatedImage"),download=$("downloadGeneratedImage");
+ const prompt=$("imagePrompt").value.trim(),status=$("imageStatus"),resultBox=$("imageResult"),preview=$("generatedImage"),download=$("downloadGeneratedImage");
  if(!prompt){status.textContent="اكتب وصف الصورة أولاً.";return;}
  imageButton.disabled=true;imageButton.textContent="جارٍ إنشاء الصورة...";status.textContent="قد يستغرق إنشاء الصورة بضع لحظات.";resultBox.style.display="none";
- try{
-  const response=await fetch(IMAGE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الصورة (HTTP "+response.status+").");
-  if(!data.success||typeof data.image!=="string"||!data.image.startsWith("data:image/"))throw new Error(data.error||"وصلت استجابة غير متوقعة من خادم الصور.");
-  preview.src=data.image;download.href=data.image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";
- }catch(error){status.textContent="تعذّر إنشاء الصورة: "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");}
+ try{const image=await generateImage(prompt);preview.src=image;download.href=image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";}
+ catch(error){status.textContent="تعذّر إنشاء الصورة: "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");}
  finally{imageButton.disabled=false;imageButton.textContent="✦ أنشئ الصورة";}
+});
+
+// Client-side mind-map renderer: turns lesson text into a readable visual outline.
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function buildMindmap(text){
+ const raw=text.split(/\n|[؛;.!؟?]+|،|,/).map(x=>x.trim()).filter(x=>x.length>2);
+ const title=(raw.shift()||"أفكار الدرس").slice(0,90);
+ const items=[];for(const item of raw){const clean=item.replace(/^[-•*\d.)\s]+/,"").trim();if(clean&& !items.includes(clean))items.push(clean);if(items.length>=8)break;}
+ if(!items.length)throw new Error("أضف نقاط الدرس أو الصق فقرة حتى أبني الخريطة.");
+ const canvas=$("mindmapCanvas");canvas.innerHTML="";canvas.style.display="flex";
+ const center=document.createElement("div");center.className="mindmap-center";center.textContent=title;canvas.appendChild(center);
+ items.forEach((item,i)=>{const branch=document.createElement("div");branch.className="mindmap-branch";const heading=document.createElement("b");heading.textContent="فرع "+(i+1);const body=document.createElement("span");body.textContent=item;branch.append(heading,body);canvas.appendChild(branch);});
+ $("mindmapStatus").textContent="✓ تم إنشاء خريطة من "+items.length+" فروع.";$("downloadMindmapBtn").disabled=false;
+}
+$("buildMindmapBtn").addEventListener("click",()=>{try{buildMindmap($("mindmapInput").value.trim());}catch(e){$("mindmapStatus").textContent=e.message;}});
+$("downloadMindmapBtn").addEventListener("click",()=>{
+ const canvas=$("mindmapCanvas");if(!canvas.children.length)return;
+ const title=canvas.querySelector(".mindmap-center")?.textContent||"خريطة ذهنية";
+ const branches=[...canvas.querySelectorAll(".mindmap-branch")].map(x=>x.innerText);
+ const width=900,rowH=92,height=150+branches.length*rowH;
+ const esc=escapeHTML;let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#101a2d"/><rect x="170" y="24" width="560" height="70" rx="18" fill="#293b65" stroke="#8fa9ff"/><text x="450" y="67" fill="#fff" font-size="26" text-anchor="middle" font-family="Arial">${esc(title)}</text>`;
+ branches.forEach((b,i)=>{const y=125+i*rowH;svg+=`<path d="M450 94 V${y+24}" stroke="#70dff0" stroke-width="2"/><rect x="120" y="${y+20}" width="660" height="60" rx="14" fill="#1b3449" stroke="#70dff0"/><text x="450" y="${y+57}" fill="#eaf5ff" font-size="19" text-anchor="middle" font-family="Arial">${esc(b)}</text>`;});svg+="</svg>";
+ const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="lubb-mindmap.svg";a.click();URL.revokeObjectURL(url);
 });
 
 $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme==="light"?"dark":"light";savePreferences();});
