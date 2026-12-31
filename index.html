@@ -170,7 +170,7 @@ main{padding:28px clamp(18px,3vw,48px) 52px}.topbar{margin-bottom:25px}.crumb{fo
 /* LUBB upgrade: visual mind maps and chat media */
 .image-studio{max-width:1100px;margin:18px auto 0;padding:22px;border:1px solid rgba(165,185,226,.16);border-radius:22px;background:linear-gradient(145deg,rgba(23,34,57,.96),rgba(12,20,36,.98));box-shadow:0 18px 48px rgba(0,0,0,.16)}
 .image-studio textarea,.mindmap-input{width:100%;min-height:105px;resize:vertical;border:1px solid var(--line);border-radius:14px;background:#091629;color:var(--txt);padding:14px;line-height:1.9;font:inherit}
-.image-studio h3{margin:0 0 7px}.image-studio p{color:var(--muted);font-size:12px;line-height:1.8}.image-result img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:15px;margin-top:15px}.mindmap-panel{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(22,32,54,.96),rgba(11,19,34,.98));margin-top:16px}.mindmap-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.mindmap-actions button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#9bf4d5,#70dff0 52%,#a5a0ff);color:#101a2c;font-weight:700}.mindmap-canvas{margin-top:18px;min-height:180px;display:none;gap:12px;flex-wrap:wrap;align-items:stretch;justify-content:center}.mindmap-center{width:100%;text-align:center;font-weight:800;color:#e9f5ff;padding:13px;border:1px solid #7d9cff55;border-radius:14px;background:#293b65}.mindmap-branch{flex:1 1 180px;min-width:140px;padding:14px;border:1px solid rgba(128,220,220,.25);border-radius:14px;background:rgba(42,76,94,.32);color:var(--txt);line-height:1.8;font-size:12px}.mindmap-branch b{display:block;color:#9debdc;margin-bottom:6px}.bubble .chat-generated-image{display:block;max-width:min(100%,420px);border-radius:14px;margin-top:10px}.bubble .download-chat-image{display:inline-block;margin-top:8px;color:#9ceee0;text-decoration:underline}.chat-error{color:#ffc3b8}.image-status{font-size:11px;color:var(--muted)}
+.image-studio h3{margin:0 0 7px}.image-studio p{color:var(--muted);font-size:12px;line-height:1.8}.image-result img{display:block;max-width:100%;max-height:520px;object-fit:contain;border-radius:15px;margin-top:15px}.mindmap-panel{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(22,32,54,.96),rgba(11,19,34,.98));margin-top:16px}.mindmap-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.mindmap-actions button{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(110deg,#9bf4d5,#70dff0 52%,#a5a0ff);color:#101a2c;font-weight:700}.mindmap-canvas{margin-top:18px;min-height:180px;display:none;gap:12px;flex-wrap:wrap;align-items:stretch;justify-content:center}.mindmap-center{width:100%;text-align:center;font-weight:800;color:#e9f5ff;padding:13px;border:1px solid #7d9cff55;border-radius:14px;background:#293b65}.mindmap-branch{flex:1 1 180px;min-width:140px;padding:14px;border:1px solid rgba(128,220,220,.25);border-radius:14px;background:rgba(42,76,94,.32);color:var(--txt);line-height:1.8;font-size:12px}.mindmap-branch b{display:block;color:#9debdc;margin-bottom:8px}.mindmap-ai-result{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:stretch}.mindmap-ai-result .mindmap-center{grid-column:1/-1}.mindmap-ai-result .mindmap-branch{min-width:0}.mindmap-ai-result .mindmap-branch ul{margin:0;padding-inline-start:20px}.mindmap-ai-result .mindmap-branch li{margin:6px 0;line-height:1.8}.bubble .chat-generated-image{display:block;max-width:min(100%,420px);border-radius:14px;margin-top:10px}.bubble .download-chat-image{display:inline-block;margin-top:8px;color:#9ceee0;text-decoration:underline}.chat-error{color:#ffc3b8}.image-status{font-size:11px;color:var(--muted)}
 @media(max-width:700px){.image-studio,.mindmap-panel{padding:14px;border-radius:17px}.mindmap-branch{flex-basis:100%}.mindmap-actions button{width:100%}}
 
 </style>
@@ -602,24 +602,14 @@ function addImageBubble(dataUrl, prompt){
  const link=document.createElement("a");link.className="download-chat-image";link.href=dataUrl;link.download="lubb-generated-image.jpg";link.textContent="تنزيل الصورة";wrap.appendChild(link);
  $("chatMessages").appendChild(wrap);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;
 }
-function isImageRequest(text){return /(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم|ابتكر|كوّن).{0,70}(?:صورة|صور|تصميم|رسمة)|(?:صورة|صور|رسمة|تصميم).{0,70}(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم|ابتكر|كوّن)/i.test(String(text||""));}
+function isImageRequest(text){return /(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم).{0,35}(?:صورة|صور|تصميم|رسمة)|(?:صورة|صور|رسمة).{0,35}(?:اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/i.test(text);}
 function isMindmapRequest(text){return /(?:خريطة|خرائط).{0,20}(?:ذهنية|مفاهيم)|(?:ذهنية|مفاهيم).{0,20}(?:خريطة|خرائط)|سو[ّي]?لي.{0,20}خريطة/i.test(text);}
 function imagePromptFromChat(text){return text.replace(/^(?:يا\s*)?(?:لُبّ|لب|lubb)[،,:\s]*/i,"").replace(/(?:ممكن|رجاءً|رجاء|لو سمحت|اصنعلي|اصنع لي|أنشئ لي|انشئ لي|سويلي|سوّيلي|ارسملي|ارسم لي|صمملي|صمم لي|اصنع|أنشئ|انشئ|سوي|سوّي|ولد|ولّد|ارسم|صمم|صمّم)/gi," ").replace(/(?:صورة|صور|رسمة|تصميم)/gi," ").replace(/\s+/g," ").trim()||text.trim();}
-async function translateImagePromptToEnglish(prompt){
- const instruction="Convert the user's image description into a detailed, faithful English prompt for an image-generation model. Preserve every requested subject, action, setting, style, colors, composition, and constraints. Do not invent extra subjects. Output ONLY the English prompt, with no explanation or quotation marks. User description: "+prompt;
- const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:instruction,message:instruction,text:instruction,mode:"image_prompt"})});
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw new Error(data.error||"تعذّر تحويل وصف الصورة إلى الإنجليزية.");
- const translated=data.reply||data.result||data.response||data.text||data.output;
- if(typeof translated!=="string"||!translated.trim())throw new Error("ما وصل وصف إنكليزي من خدمة الذكاء الاصطناعي.");
- return translated.trim().replace(/^```(?:text)?\s*/i,"").replace(/```$/," ").trim();
-}
 async function generateImage(prompt, onStatus=()=>{}){
- const clean=String(prompt||"").trim();if(!clean)throw new Error("اكتب وصف الصورة أولاً.");
- onStatus("لُبّ يترجم وصفك إلى الإنجليزية حتى يفهمه مولّد الصور...");
- const englishPrompt=await translateImagePromptToEnglish(clean);
+ const clean=prompt.trim();if(!clean)throw new Error("اكتب وصف الصورة أولاً.");
+ // Keep the user's requested subject and details intact; add only quality/composition guidance.
+ const enhanced=clean+". Follow the described subject and details closely. Do not add unrelated objects. Clear composition, coherent anatomy and perspective, high detail.";
  onStatus("جارٍ إنشاء الصورة حسب وصفك...");
- const enhanced=englishPrompt+". Follow the described subject and details closely. Do not add unrelated objects. Clear composition, coherent anatomy and perspective, high detail.";
  const response=await fetch(IMAGE_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:enhanced})});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الصورة (HTTP "+response.status+").");
@@ -627,8 +617,7 @@ async function generateImage(prompt, onStatus=()=>{}){
  return data.image;
 }
 async function askLubb(text,mode="chat",noticeId="chatNotice"){
- text=String(text??"").trim();
- if(!text){if(noticeId&&$(noticeId))$(noticeId).textContent="اكتب رسالتك أولاً.";return;}
+ if(!text.trim())return;
  const sendBtn=$("chatSend");sendBtn.disabled=true;
  if($("chatMessages").querySelector(".welcome"))$("chatMessages").innerHTML="";
  addBubble(text.trim(),"user");await saveCloudMessage(text.trim(),"user",mode);
@@ -639,15 +628,19 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
    const image=await generateImage(prompt);pending.remove();addImageBubble(image,prompt);await saveCloudMessage("تم إنشاء صورة: "+prompt,"bot","image");return;
   }
   if(isMindmapRequest(text)){
-   pending.textContent="حتى أسوي خريطة دقيقة، الصق نص الدرس أو أهم نقاطه داخل صفحة الخرائط الذهنية.";
-   const btn=document.createElement("button");btn.type="button";btn.textContent="فتح الخرائط الذهنية";btn.className="primary";btn.style.marginTop="10px";btn.addEventListener("click",()=>{setPage("mindmap");$("mindmapInput").value=text.replace(/.*?(?:خريطة|خرائط)\s*(?:ذهنية|مفاهيم)\s*(?:عن|لـ|حول)?/i,"").trim();});pending.appendChild(btn);return;
+   const topic=text.replace(/^(?:يا\s*)?(?:لُبّ|لب|lubb)[،,:\s]*/i,"").replace(/(?:سو[ّي]?لي|اعمللي|أنشئ لي|انشئ لي|سوي لي|أريد|اريد)?\s*(?:خريطة|خرائط)\s*(?:ذهنية|مفاهيم)?\s*(?:عن|لـ|حول)?/i,"").trim()||text.trim();
+   pending.textContent="هسه لُبّ يرتّب أفكار الدرس ويسويلك خريطة فعلية...";
+   const mapData=await requestMindmap(topic);
+   buildMindmap(mapData);
+   pending.textContent="✓ جهزتلك خريطة ذهنية بفروع ونقاط مرتبطة بالموضوع.";
+   const btn=document.createElement("button");btn.type="button";btn.textContent="عرض الخريطة الذهنية";btn.className="primary";btn.style.marginTop="10px";btn.addEventListener("click",()=>setPage("mindmap"));pending.appendChild(btn);
+   await saveCloudMessage("تم إنشاء خريطة ذهنية: "+(mapData.title||topic),"bot","mindmap");return;
   }
-  const languageRule=dialectInstructions[preferences.dialect]||dialectInstructions.iraqi;
-  const chatPrompt="التزم باللغة/اللهجة التالية في كامل الإجابة: "+languageRule+"\nإذا كان السؤال بالعربية فأجب بالعربية وفق اللهجة المحددة، ولا تنتقل إلى الإنجليزية إلا إذا طلب المستخدم ذلك صراحة.\n\nرسالة الطالب: "+text;
-  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,content:chatPrompt,mode})});
+  const chatPrompt=(dialectInstructions[preferences.dialect]||dialectInstructions.iraqi)+"\n\n"+text.trim();
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:chatPrompt,text:chatPrompt,message:chatPrompt,mode,dialect:preferences.dialect,language:preferences.dialect})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||"تعذّر إكمال الطلب (HTTP "+response.status+").");
-  const result=data.reply||data.result||data.summary||data.text||data.response||data.output||data.content;
+  const result=data.reply||data.result||data.summary||data.text||data.response||data.output;
   if(typeof result!=="string"||!result.trim())throw new Error("وصل رد غير متوقع من الخادم.");
   pending.textContent=result.trim();latest=result.trim();await saveCloudMessage(result.trim(),"bot",mode);
  }catch(err){
@@ -655,9 +648,9 @@ async function askLubb(text,mode="chat",noticeId="chatNotice"){
   pending.textContent="ما كدرنا نحصل على إجابة هالمرة. "+msg;pending.classList.add("chat-error");
  }finally{sendBtn.disabled=false;$("chatMessages").scrollTop=$("chatMessages").scrollHeight;}
 }
-$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value.trim();if(!v){$("chatNotice").textContent="اكتب رسالتك أولاً.";return;}$("chatInput").value="";askLubb(v,selectedMode);});
+$("chatSend").addEventListener("click",()=>{const v=$("chatInput").value;$("chatInput").value="";askLubb(v,selectedMode);});
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatSend").click();}});
-$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value.trim();if(!v)return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
+$("homeSend").addEventListener("click",()=>{const v=$("homePrompt").value;if(!v.trim())return;$("homePrompt").value="";setPage("assistant");askLubb(v,"chat");});
 document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{const mode=b.dataset.tool;setPage(mode==="mindmap"?"mindmap":"assistant");const promptMap={summarize:"لخّص لي النص التالي بشكل واضح:\n",explain:"اشرح لي هذا الموضوع بطريقة سهلة ومبسطة:\n",points:"استخرج أهم الأفكار من النص التالي:\n",rewrite:"أعد صياغة النص التالي بشكل أفضل:\n",translate:"ترجم النص التالي مع توضيح المصطلحات:\n",quiz:"أنشئ أسئلة مراجعة من هذا الدرس:\n",flashcards:"حوّل هذا الدرس إلى بطاقات سؤال وجواب:\n",solve:"اشرح لي المسألة التالية خطوة بخطوة:\n"};if(mode!=="mindmap"){chooseMode(["summarize","explain","points","rewrite","translate"].includes(mode)?mode:"chat");$("chatInput").value=promptMap[mode]||"";$("chatInput").focus();}}));
 
 // Dedicated image generator and chat-integrated image requests share one function.
@@ -666,32 +659,51 @@ imageButton.addEventListener("click",async()=>{
  const prompt=$("imagePrompt").value.trim(),status=$("imageStatus"),resultBox=$("imageResult"),preview=$("generatedImage"),download=$("downloadGeneratedImage");
  if(!prompt){status.textContent="اكتب وصف الصورة أولاً.";return;}
  imageButton.disabled=true;imageButton.textContent="جارٍ إنشاء الصورة...";status.textContent="قد يستغرق إنشاء الصورة بضع لحظات.";resultBox.style.display="none";
- try{const image=await generateImage(prompt,msg=>status.textContent=msg);preview.src=image;download.href=image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";}
+ try{const image=await generateImage(prompt);preview.src=image;download.href=image;resultBox.style.display="block";status.textContent="✓ تم إنشاء الصورة بنجاح.";}
  catch(error){status.textContent="تعذّر إنشاء الصورة: "+(error.message||"تحقق من الاتصال وحاول مرة ثانية.");}
  finally{imageButton.disabled=false;imageButton.textContent="✦ أنشئ الصورة";}
 });
 
-// Client-side mind-map renderer: turns lesson text into a readable visual outline.
+// AI-powered mind maps: the model organizes concepts into a real hierarchy.
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function buildMindmap(text){
- const raw=text.split(/\n|[؛;.!؟?]+|،|,/).map(x=>x.trim()).filter(x=>x.length>2);
- const title=(raw.shift()||"أفكار الدرس").slice(0,90);
- const items=[];for(const item of raw){const clean=item.replace(/^[-•*\d.)\s]+/,"").trim();if(clean&& !items.includes(clean))items.push(clean);if(items.length>=8)break;}
- if(!items.length)throw new Error("أضف نقاط الدرس أو الصق فقرة حتى أبني الخريطة.");
- const canvas=$("mindmapCanvas");canvas.innerHTML="";canvas.style.display="flex";
- const center=document.createElement("div");center.className="mindmap-center";center.textContent=title;canvas.appendChild(center);
- items.forEach((item,i)=>{const branch=document.createElement("div");branch.className="mindmap-branch";const heading=document.createElement("b");heading.textContent="فرع "+(i+1);const body=document.createElement("span");body.textContent=item;branch.append(heading,body);canvas.appendChild(branch);});
- $("mindmapStatus").textContent="✓ تم إنشاء خريطة من "+items.length+" فروع.";$("downloadMindmapBtn").disabled=false;
+async function requestMindmap(source){
+ const prompt="حوّل الموضوع التالي إلى خريطة ذهنية تعليمية حقيقية ومنظمة. لا تكرر النص كما هو ولا تكتفِ بتقسيمه إلى جمل. استخرج الفكرة المركزية، ثم 4 إلى 7 فروع رئيسية، وتحت كل فرع من 2 إلى 4 نقاط فرعية قصيرة ودقيقة. إذا كان الموضوع عنواناً فقط، أنشئ محتوى تعليمياً صحيحاً من معرفتك ولا تطلب من الطالب لصق النص. أعد النتيجة حصراً بصيغة JSON صالحة دون Markdown وبهذا الشكل: {\"title\":\"عنوان الخريطة\",\"branches\":[{\"title\":\"اسم الفرع\",\"items\":[\"نقطة فرعية\",\"نقطة فرعية\"]}]}. الموضوع: "+source;
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt,text:prompt,message:prompt,mode:"mindmap",dialect:preferences.dialect,language:preferences.dialect})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذّر إنشاء الخريطة (HTTP "+response.status+").");
+ const raw=data.reply||data.response||data.text||data.result||"";
+ if(typeof raw!=="string"||!raw.trim())throw new Error("ما وصل محتوى الخريطة من الخادم.");
+ const clean=raw.trim().replace(/^```(?:json)?/i,"").replace(/```$/i,"").trim();
+ const a=clean.indexOf("{");const b=clean.lastIndexOf("}");
+ if(a<0||b<=a)throw new Error("الذكاء الاصطناعي ما رجّع خريطة بصيغة مفهومة. جرّب مرة ثانية.");
+ let parsed;try{parsed=JSON.parse(clean.slice(a,b+1));}catch(e){throw new Error("تنسيق الخريطة غير مكتمل. جرّب مرة ثانية.");}
+ if(!parsed.title||!Array.isArray(parsed.branches)||!parsed.branches.length)throw new Error("الخريطة الناتجة ما بيها فروع كافية.");
+ parsed.branches=parsed.branches.filter(x=>x&&x.title).slice(0,8).map(x=>({title:String(x.title),items:Array.isArray(x.items)?x.items.map(String).slice(0,5):[]}));
+ return parsed;
 }
-$("buildMindmapBtn").addEventListener("click",()=>{try{buildMindmap($("mindmapInput").value.trim());}catch(e){$("mindmapStatus").textContent=e.message;}});
+function buildMindmap(data){
+ if(typeof data==="string")throw new Error("اكتب عنوان الدرس أو فكرته حتى أبني الخريطة.");
+ const canvas=$("mindmapCanvas");canvas.innerHTML="";canvas.style.display="flex";canvas.classList.add("mindmap-ai-result");
+ const center=document.createElement("div");center.className="mindmap-center";center.textContent=data.title||"أفكار الدرس";canvas.appendChild(center);
+ data.branches.forEach((item,i)=>{const branch=document.createElement("section");branch.className="mindmap-branch";const heading=document.createElement("b");heading.textContent=item.title||("الفرع "+(i+1));branch.appendChild(heading);const list=document.createElement("ul");(item.items||[]).forEach(point=>{const li=document.createElement("li");li.textContent=point;list.appendChild(li);});branch.appendChild(list);canvas.appendChild(branch);});
+ $("mindmapStatus").textContent="✓ انبنت الخريطة بالذكاء الاصطناعي: "+data.branches.length+" فروع رئيسية.";$("downloadMindmapBtn").disabled=false;
+}
+$("buildMindmapBtn").addEventListener("click",async()=>{
+ const input=$("mindmapInput").value.trim(),status=$("mindmapStatus"),button=$("buildMindmapBtn");
+ if(!input){status.textContent="اكتب عنوان الدرس أو الصق محتواه أولاً.";return;}
+ button.disabled=true;button.textContent="جارٍ بناء الخريطة...";status.textContent="لُبّ يحلل الموضوع ويرتب الفروع والنقاط...";
+ try{const data=await requestMindmap(input);buildMindmap(data);}
+ catch(e){status.textContent="ما كدرنا ننشئ الخريطة: "+(e.message||"حاول مرة ثانية.");}
+ finally{button.disabled=false;button.textContent="✦ إنشاء الخريطة";}
+});
 $("downloadMindmapBtn").addEventListener("click",()=>{
  const canvas=$("mindmapCanvas");if(!canvas.children.length)return;
  const title=canvas.querySelector(".mindmap-center")?.textContent||"خريطة ذهنية";
- const branches=[...canvas.querySelectorAll(".mindmap-branch")].map(x=>x.innerText);
- const width=900,rowH=92,height=150+branches.length*rowH;
- const esc=escapeHTML;let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#101a2d"/><rect x="170" y="24" width="560" height="70" rx="18" fill="#293b65" stroke="#8fa9ff"/><text x="450" y="67" fill="#fff" font-size="26" text-anchor="middle" font-family="Arial">${esc(title)}</text>`;
- branches.forEach((b,i)=>{const y=125+i*rowH;svg+=`<path d="M450 94 V${y+24}" stroke="#70dff0" stroke-width="2"/><rect x="120" y="${y+20}" width="660" height="60" rx="14" fill="#1b3449" stroke="#70dff0"/><text x="450" y="${y+57}" fill="#eaf5ff" font-size="19" text-anchor="middle" font-family="Arial">${esc(b)}</text>`;});svg+="</svg>";
- const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="lubb-mindmap.svg";a.click();URL.revokeObjectURL(url);
+ const branches=[...canvas.querySelectorAll(".mindmap-branch")].map(x=>({title:x.querySelector("b")?.textContent||"",items:[...x.querySelectorAll("li")].map(li=>li.textContent)}));
+ const width=1100,cardW=310,gap=35,cols=3,rows=Math.ceil(branches.length/cols),rowH=220,height=170+rows*rowH;
+ const esc=escapeHTML;let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="#101a2d"/><rect x="220" y="22" width="660" height="76" rx="20" fill="#293b65" stroke="#8fa9ff"/><text x="550" y="70" fill="#fff" font-size="29" text-anchor="middle" font-family="Arial">${esc(title)}</text>`;
+ branches.forEach((branch,i)=>{const col=i%cols,row=Math.floor(i/cols),x=55+col*(cardW+gap),y=135+row*rowH;svg+=`<rect x="${x}" y="${y}" width="${cardW}" height="${rowH-20}" rx="16" fill="#1b3449" stroke="#70dff0"/><text x="${x+cardW/2}" y="${y+34}" fill="#9debdc" font-size="21" font-weight="bold" text-anchor="middle" font-family="Arial">${esc(branch.title)}</text>`;branch.items.forEach((item,j)=>{const yy=y+72+j*34;svg+=`<text x="${x+cardW/2}" y="${yy}" fill="#eaf5ff" font-size="16" text-anchor="middle" font-family="Arial">${esc(item.slice(0,42))}</text>`;});});svg+="</svg>";
+ const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="lubb-mindmap.svg";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
 $("themeBtn").addEventListener("click",()=>{preferences.theme=preferences.theme==="light"?"dark":"light";savePreferences();});
@@ -701,7 +713,7 @@ const SETTINGS_KEY="lubb_user_preferences_v1";
 const defaultPreferences={theme:"dark",font:"normal",motion:false,dialect:"iraqi"};
 let preferences={...defaultPreferences};
 const dialectInstructions={
- iraqi:"أجب باللغة العربية باللهجة العراقية الواضحة والمفهومة.",
+ iraqi:"جاوب باللهجة العراقية الطبيعية مثل كلام العراقيين بالحياة اليومية، مو فصحى متحوّلة ولا كلمات عراقية محشورة. استخدم تعابير عراقية بسلاسة مثل شلون، شنو، هسه، لأن، إذا تحتاج، وخلي الشرح واضح ومفهوم. لا تبالغ بالمفردات المحلية، ولا تخلط اللهجات. إذا الموضوع دراسي، حافظ على المصطلحات العلمية الصحيحة واشرحها بعراقي بسيط.",
  formal:"أجب باللغة العربية الفصحى الواضحة.",
  egyptian:"أجب باللغة العربية باللهجة المصرية الواضحة.",
  saudi:"أجب باللغة العربية باللهجة السعودية الواضحة.",
