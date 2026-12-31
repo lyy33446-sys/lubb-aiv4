@@ -404,6 +404,35 @@ main{min-width:0!important;padding:24px clamp(18px,4vw,56px) 34px!important;max-
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 
+<style id="lubb-final-layout-repair">
+/* Final repair: keep the application shell and navigation visible on every screen. */
+html,body{min-height:100%;background:#0b0d12!important;color:#edf2fb!important}
+body>.app{display:grid!important;grid-template-columns:258px minmax(0,1fr)!important;min-height:100vh!important;visibility:visible!important;opacity:1!important}
+body>.app>.sidebar{display:flex!important;visibility:visible!important;opacity:1!important}
+body>.app>main{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important;width:100%!important}
+.sidebar>.brand{display:flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;min-height:72px!important}
+.sidebar>div:nth-of-type(2),.sidebar>div:nth-of-type(3){display:block!important;visibility:visible!important}
+.sidebar .nav{display:grid!important;visibility:visible!important}
+.page{display:none!important}
+.page.active{display:block!important;visibility:visible!important;opacity:1!important}
+#page-assistant.active{display:block!important;min-height:calc(100vh - 150px)!important}
+#page-assistant.active .chat-wrap{display:flex!important;visibility:visible!important}
+#accountPanel,#authStatus{visibility:visible!important;opacity:1!important}
+@media(max-width:760px){
+ body>.app{display:flex!important;flex-direction:column!important;gap:0!important}
+ body>.app>.sidebar{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;height:auto!important;position:relative!important;padding:8px 12px!important;gap:7px!important}
+ .sidebar>.brand{display:flex!important;min-height:48px!important;height:48px!important;justify-content:flex-start!important;padding:0 5px!important;border:0!important}
+ .sidebar>.brand .brand-art{display:block!important;width:100px!important;height:46px!important;max-width:100px!important}
+ .sidebar>div:nth-of-type(2),.sidebar>div:nth-of-type(3){display:block!important;width:100%!important;min-width:0!important}
+ .sidebar .nav-label{display:block!important;padding:4px 8px!important}
+ .sidebar .nav{display:flex!important;flex-direction:row!important;overflow-x:auto!important;white-space:nowrap!important;gap:6px!important;padding:2px 0 5px!important}
+ .sidebar .nav button{display:flex!important;flex:0 0 auto!important;min-width:max-content!important;height:39px!important;padding:0 10px!important}
+ .sidebar>.side-bottom{display:none!important}
+ body>.app>main{display:block!important;width:100%!important;padding:12px 10px 20px!important}
+ #page-assistant.active{display:block!important;min-height:0!important}
+ #page-assistant.active .chat-wrap{height:calc(100dvh - 235px)!important;height:calc(100vh - 235px)!important;min-height:460px!important;max-height:none!important}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -508,7 +537,7 @@ const SUPABASE_URL="https://srjwuobkhnfemgsrejpq.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_a5AKTIzNw-fM9LiGqpuYHA_qptSPdb2";
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,restoringCloud=false;
-function authMessage(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.color=isError?"#ff9b9b":"var(--muted)";}}
+function authMessage(message,isError=false){const el=$("authStatus");if(el){el.textContent=message;el.style.display="block";el.style.visibility="visible";el.style.opacity="1";el.style.color=isError?"#ff9b9b":"var(--muted)";}}
 function supabaseErrorMessage(error,action){
  const message=error?.message||"خطأ غير معروف";
  const friendly={
@@ -616,6 +645,7 @@ $("signUpBtn").addEventListener("click",async()=>{
  const button=$("signUpBtn");
  if(!email||!password){authMessage("اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);return;}
  if(password.length<6){authMessage("كلمة المرور لازم تكون 6 أحرف على الأقل.",true);return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){authMessage("تأكد من كتابة بريد إلكتروني صحيح.",true);return;}
  button.disabled=true;
  authMessage("جارٍ إنشاء الحساب... انتظر قليلاً.");
  try{
@@ -652,6 +682,16 @@ supabase.auth.onAuthStateChange(async(_event,session)=>{
 </script>
 
 <script id="lubb-quick-prompts-v4">
+// Independent navigation fallback: the menu still works if the Supabase CDN is unavailable.
+document.querySelectorAll("[data-page]").forEach(function(button){
+ button.addEventListener("click",function(){
+  var name=button.getAttribute("data-page");
+  document.querySelectorAll(".page").forEach(function(page){page.classList.toggle("active",page.id==="page-"+name);});
+  document.querySelectorAll("[data-page]").forEach(function(item){item.classList.toggle("active",item===button);});
+  var labels={home:"الرئيسية",assistant:"المحادثة",study:"أدوات الدراسة",library:"مكتبتي",files:"ملفاتي",mindmap:"الخرائط الذهنية",settings:"الإعدادات"};
+  var crumb=document.getElementById("breadcrumb");if(crumb)crumb.textContent=(labels[name]||"لُبّ")+" / منصة المعرفة";
+ });
+});
 document.querySelectorAll("[data-prompt]").forEach(function(button){
  button.addEventListener("click",function(){
   var input=document.getElementById("chatInput");if(!input)return;
